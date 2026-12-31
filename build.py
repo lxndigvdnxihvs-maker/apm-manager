@@ -7,10 +7,11 @@ import zipfile
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, "dist")
-NAME = "apm-v1.0.0.zip"
+NAME = "apm-v1.1.0.zip"
 
 INCLUDE = [
     "module.prop",
+    "action.sh",
     "customize.sh",
     "update.json",
     "README.md",
@@ -18,7 +19,7 @@ INCLUDE = [
     "META-INF/com/google/android/updater-script",
     "webroot/index.html",
 ]
-EXECUTABLE = {"customize.sh", "META-INF/com/google/android/update-binary"}
+EXECUTABLE = {"action.sh", "customize.sh", "META-INF/com/google/android/update-binary"}
 
 
 def build():

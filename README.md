@@ -14,7 +14,7 @@ Magisk / KernelSU / APatch 通用的模块更新检测 + WebUI 模块商店。
 
 ## 安装
 
-1. 下载 `apm-v1.0.0.zip`。
+1. 下载 Release 里的 `apm-v1.1.0.zip`。
 2. Magisk：模块 → 从本地安装；KernelSU / APatch：模块 → 安装。
 3. 重启（本模块没有常驻脚本，其实不重启也能用，重启只是让状态栏干净些）。
 
@@ -27,6 +27,18 @@ Magisk / KernelSU / APatch 通用的模块更新检测 + WebUI 模块商店。
 
 - **KernelSU / APatch**：模块列表里找到「APM 模块中心」→ 打开。
 - **Magisk**：自身不带 WebUI，需要装 **MMRL** 或 **KsuWebUI**，在里面打开本模块。
+
+## 命令行更新（action.sh）
+
+Magisk / KernelSU / APatch 的模块页面里点击「操作 / Action」会执行 `action.sh`：
+
+1. 终端提示后，按 **音量上键** 继续，按 **音量下键** 取消。
+2. 自动扫描所有已安装模块声明的 `updateJson`，检查是否有新版本；检测失败时会启动 sing-box 代理后重试。
+3. 发现更新时启动 sing-box 代理，再访问 `update.json` 里的 `zipUrl` 下载模块 zip，终端显示下载进度。
+4. 自动调用 KernelSU (`/data/adb/ksud`)、APatch (`/data/adb/apd`) 或 Magisk (`magisk --install-module`) 安装模块，并在终端展示完整安装输出。
+
+代理应用使用 sing-box for Android（包名 `io.nekohasekai.sfa`，Activity `io.nekohasekai.sfa.compose.MainActivity`）；sing-box 项目地址：
+[https://github.com/sagernet/sing-box](https://github.com/sagernet/sing-box)
 
 ## 关于 updateJson
 
