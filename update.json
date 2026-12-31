@@ -1,6 +1,6 @@
 {
-  "version": "v1.2.1",
-  "versionCode": 6,
-  "zipUrl": "https://github.com/lxndigvdnxihvs-maker/apm-manager/releases/download/v1.2.1/apm-v1.2.1.zip",
-  "changelog": "LSPosed 的已安装模块和订阅卡片使用专属图标替换首字母 L。"
+  "version": "v1.2.2",
+  "versionCode": 7,
+  "zipUrl": "https://github.com/lxndigvdnxihvs-maker/apm-manager/releases/download/v1.2.2/apm-v1.2.2.zip",
+  "changelog": "https://raw.githubusercontent.com/lxndigvdnxihvs-maker/apm-manager/main/CHANGELOG.md"
 }

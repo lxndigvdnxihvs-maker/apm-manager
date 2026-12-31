@@ -7,7 +7,7 @@ import zipfile
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, "dist")
-NAME = "apm-v1.2.1.zip"
+NAME = "apm-v1.2.2.zip"
 
 INCLUDE = [
     "module.prop",
