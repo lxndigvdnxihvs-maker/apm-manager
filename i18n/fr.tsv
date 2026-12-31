@@ -1,0 +1,140 @@
+模块中心|Centre de modules
+已安装|Installés
+可更新|Mises à jour
+订阅|Sources
+设置|Réglages
+刷新|Actualiser
+已刷新|Actualisé
+添加模块|Ajouter un module
+输入 GitHub 仓库链接以获取模块信息|Collez un lien de dépôt GitHub pour récupérer les infos
+获取并添加|Récupérer et ajouter
+取消|Annuler
+保存|Enregistrer
+清除|Effacer
+知道了|Compris
+完成|Terminé
+现在安装|Installer maintenant
+移除|Retirer
+下载更新|Télécharger la mise à jour
+下载|Télécharger
+仓库|Dépôt
+复制 updateJson|Copier updateJson
+打开 Release|Ouvrir la release
+更新说明|Nouveautés
+在浏览器打开 changelog|Ouvrir le changelog dans le navigateur
+重新检测|Relancer le scan
+模块详情|Détails du module
+功能说明（README）|Description (README)
+模块 ID|ID du module
+版本号|Version
+最新版本|Dernière
+作者|Auteur
+路径|Chemin
+描述|Description
+模块版本|Version du module
+下载目录|Dossier de téléchargement
+清华镜像|Miroir TUNA
+GitHub 直连|GitHub direct
+GitHub API Token|Jeton d'API GitHub
+未配置|Non défini
+已配置|Défini
+剩余 |Restant : 
+ 次| requêtes
+未登录限流 60 次/小时|60 requêtes/heure sans jeton
+优先尝试，失败自动回退|Miroir d'abord, repli automatique
+优先走清华镜像，失败自动回退 GitHub 直连|Miroir d'abord, repli sur GitHub
+直接走 GitHub 直连|Via GitHub
+支持 github.com/owner/repo、owner/repo，或 update.json 链接 · 最多 999 个|Accepte github.com/owner/repo, owner/repo ou un lien update.json · jusqu'à 999
+最多只能添加 |Maximum 
+ 个模块| modules
+这个仓库已经在列表里了|Ce dépôt est déjà dans la liste
+这个更新源已经在列表里了|Cette source est déjà dans la liste
+链接格式不对，示例：|Lien invalide, par exemple : 
+获取失败：|Échec : 
+获取失败|Échec
+未知错误|Erreur inconnue
+未知|Inconnu
+未知作者|Auteur inconnu
+未知版本|Version inconnue
+未命名模块|Module sans nom
+未检测|Non vérifié
+未获取|Non récupéré
+未声明|Non déclaré
+无|Aucun
+已最新|À jour
+检测失败|Vérification échouée
+已禁用|Désactivé
+已归档|Archivé
+无更新源|Aucune source
+错误|Erreur
+更新源正常|Source OK
+有 Release|Release disponible
+新版本|Nouvelle version
+暂无 Release（|Aucune release (
+最新 |Dernière 
+正在下载|Téléchargement
+正在获取…|Récupération…
+正在读取…|Lecture…
+正在调用模块安装程序，请稍候…|Lancement de l'installeur…
+准备中…|Préparation…
+模块已下载完成|Téléchargement terminé
+模块已下载完成，请问您是否选择现在安装？|Téléchargement terminé. Installer maintenant ?
+取消不会做任何事，文件会保留在下载目录|Annuler ne change rien ; le fichier reste dans le dossier
+可以点“完成”关闭|Appuyez sur « Terminé » pour fermer
+文件仍然保留在下载目录|Le fichier reste dans le dossier de téléchargement
+安装中…|Installation…
+安装完成|Installé
+安装完成，重启后生效|Installé. Redémarrez pour appliquer.
+安装失败|Échec de l'installation
+大小：|Taille : 
+来源：|Source : 
+保存到：|Enregistré dans : 
+已复制|Copié
+已添加 |Ajouté : 
+已移除 |Retiré : 
+已清除 Token|Jeton effacé
+Token 已保存|Jeton enregistré
+先粘贴一个 Token|Collez d'abord un jeton
+Token 格式看起来不对|Le format du jeton semble incorrect
+Token 无效或已过期，请到设置里更新|Jeton invalide ou expiré, mettez-le à jour dans Réglages
+这台机器上没有可调用的模块安装程序，请到管理器里手动安装上面这个文件。|Aucun installeur disponible. Installez ce fichier manuellement dans votre gestionnaire.
+没有 Shell 桥接，无法自动安装|Pas de pont shell, installation automatique impossible
+没有 Shell 桥接，已改用浏览器下载|Pas de pont shell, téléchargement via le navigateur
+下载失败，改用浏览器打开|Échec du téléchargement, ouverture dans le navigateur
+已交给浏览器打开|Ouvert dans le navigateur
+未连接 Shell，请用 KernelSU / APatch / MMRL 的 WebUI 打开本模块|Pas de pont shell. Ouvrez cette WebUI depuis KernelSU / APatch / MMRL.
+没有找到已安装模块|Aucun module installé trouvé
+Shell 有响应，但没读到 /data/adb/modules 下的 module.prop|Le shell répond, mais aucun module.prop dans /data/adb/modules
+未检测到 Shell 桥接 · 演示数据|Pas de pont shell · données de démo
+ 个模块可更新| module(s) à mettre à jour
+已连接 Shell（|Shell connecté (
+接口限流，版本取自发布页|API limitée ; version lue sur la page de release
+这个模块没有 README 文件。|Ce module n'a pas de README.
+看不到说明：需要 KernelSU / MMRL 等 Shell 桥接才能读模块目录。|Illisible : un pont shell (KernelSU / MMRL) est requis.
+没读到 README（可能没有该文件，或接口被限流）。|README introuvable (absent ou API limitée).
+月|/
+日|
+外观|Apparence
+主题|Thème
+浅色|Clair
+深色|Sombre
+跟随系统|Suivre le système
+字体|Police
+字号|Taille du texte
+语言|Langue
+系统默认|Par défaut
+衬线|Serif
+等宽|Monospace
+圆体|Arrondie
+小|Petite
+标准|Normale
+大|Grande
+特大|Très grande
+数据来源：|Données : 
+下载保存到 |Enregistré dans 
+完成后可一键调起 |, puis installer en un geste via 
+下载地址：|Téléchargement : 
+更新源：|Source : 
+未检测到 KernelSU / Magisk / APatch 的命令行|CLI KernelSU / Magisk / APatch introuvable
+已通过 | via 
+安装结果|Résultat de l'installation

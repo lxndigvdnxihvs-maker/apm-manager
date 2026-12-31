@@ -1,0 +1,6 @@
+{
+  "version": "v1.0.0",
+  "versionCode": 1,
+  "zipUrl": "https://raw.githubusercontent.com/lxndigvdnxihvs-maker/apm-manager/main/dist/apm-v1.0.0.zip",
+  "changelog": "自动扫描已安装模块、读取 updateJson 比对版本、WebUI 模块商店（预置 4 个 + 最多添加 999 个）；README 支持 Markdown/图片/超链接，英文 README 支持微软翻译；自动监测更新、下载进度条。"
+}

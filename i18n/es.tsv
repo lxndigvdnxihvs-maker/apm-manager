@@ -1,0 +1,140 @@
+模块中心|Centro de módulos
+已安装|Instalados
+可更新|Actualizaciones
+订阅|Fuentes
+设置|Ajustes
+刷新|Actualizar
+已刷新|Actualizado
+添加模块|Añadir módulo
+输入 GitHub 仓库链接以获取模块信息|Pega un enlace de repositorio de GitHub
+获取并添加|Obtener y añadir
+取消|Cancelar
+保存|Guardar
+清除|Borrar
+知道了|Entendido
+完成|Hecho
+现在安装|Instalar ahora
+移除|Quitar
+下载更新|Descargar actualización
+下载|Descargar
+仓库|Repositorio
+复制 updateJson|Copiar updateJson
+打开 Release|Abrir release
+更新说明|Novedades
+在浏览器打开 changelog|Abrir changelog en el navegador
+重新检测|Volver a escanear
+模块详情|Detalles del módulo
+功能说明（README）|Descripción (README)
+模块 ID|ID del módulo
+版本号|Versión
+最新版本|Última
+作者|Autor
+路径|Ruta
+描述|Descripción
+模块版本|Versión del módulo
+下载目录|Carpeta de descargas
+清华镜像|Espejo TUNA
+GitHub 直连|GitHub directo
+GitHub API Token|Token de API de GitHub
+未配置|Sin definir
+已配置|Definido
+剩余 |Restante: 
+ 次| peticiones
+未登录限流 60 次/小时|60 peticiones/hora sin token
+优先尝试，失败自动回退|Primero el espejo, luego vuelta atrás
+优先走清华镜像，失败自动回退 GitHub 直连|Espejo primero, luego GitHub directo
+直接走 GitHub 直连|Directo por GitHub
+支持 github.com/owner/repo、owner/repo，或 update.json 链接 · 最多 999 个|Admite github.com/owner/repo, owner/repo o un enlace update.json · hasta 999
+最多只能添加 |Máximo 
+ 个模块| módulos
+这个仓库已经在列表里了|Este repositorio ya está en la lista
+这个更新源已经在列表里了|Esta fuente ya está en la lista
+链接格式不对，示例：|Enlace incorrecto, por ejemplo: 
+获取失败：|Error: 
+获取失败|Error
+未知错误|Error desconocido
+未知|Desconocido
+未知作者|Autor desconocido
+未知版本|Versión desconocida
+未命名模块|Módulo sin nombre
+未检测|Sin comprobar
+未获取|Sin obtener
+未声明|No declarado
+无|Ninguno
+已最新|Actualizado
+检测失败|Comprobación fallida
+已禁用|Desactivado
+已归档|Archivado
+无更新源|Sin fuente de actualización
+错误|Error
+更新源正常|Fuente correcta
+有 Release|Con release
+新版本|Nueva versión
+暂无 Release（|Sin release (
+最新 |Última 
+正在下载|Descargando
+正在获取…|Obteniendo…
+正在读取…|Leyendo…
+正在调用模块安装程序，请稍候…|Iniciando el instalador…
+准备中…|Preparando…
+模块已下载完成|Descarga completa
+模块已下载完成，请问您是否选择现在安装？|Descarga completa. ¿Instalar ahora?
+取消不会做任何事，文件会保留在下载目录|Cancelar no hace nada; el archivo se queda en la carpeta
+可以点“完成”关闭|Toca «Hecho» para cerrar
+文件仍然保留在下载目录|El archivo sigue en la carpeta de descargas
+安装中…|Instalando…
+安装完成|Instalado
+安装完成，重启后生效|Instalado. Reinicia para aplicar.
+安装失败|Fallo de instalación
+大小：|Tamaño: 
+来源：|Origen: 
+保存到：|Se guarda en: 
+已复制|Copiado
+已添加 |Añadido: 
+已移除 |Quitado: 
+已清除 Token|Token borrado
+Token 已保存|Token guardado
+先粘贴一个 Token|Pega primero un token
+Token 格式看起来不对|El formato del token no parece correcto
+Token 无效或已过期，请到设置里更新|Token no válido o caducado, actualízalo en Ajustes
+这台机器上没有可调用的模块安装程序，请到管理器里手动安装上面这个文件。|No hay instalador disponible. Instala el archivo manualmente en tu gestor.
+没有 Shell 桥接，无法自动安装|Sin puente de shell, no se puede instalar automáticamente
+没有 Shell 桥接，已改用浏览器下载|Sin puente de shell, se descarga en el navegador
+下载失败，改用浏览器打开|Fallo de descarga, se abre en el navegador
+已交给浏览器打开|Abierto en el navegador
+未连接 Shell，请用 KernelSU / APatch / MMRL 的 WebUI 打开本模块|Sin puente de shell. Abre esta WebUI desde KernelSU / APatch / MMRL.
+没有找到已安装模块|No se encontraron módulos instalados
+Shell 有响应，但没读到 /data/adb/modules 下的 module.prop|El shell responde, pero no hay module.prop en /data/adb/modules
+未检测到 Shell 桥接 · 演示数据|Sin puente de shell · datos de demo
+ 个模块可更新| módulo(s) actualizables
+已连接 Shell（|Shell conectado (
+接口限流，版本取自发布页|Límite de API; versión tomada de la página del release
+这个模块没有 README 文件。|Este módulo no tiene README.
+看不到说明：需要 KernelSU / MMRL 等 Shell 桥接才能读模块目录。|No se puede leer: hace falta un puente de shell (KernelSU / MMRL).
+没读到 README（可能没有该文件，或接口被限流）。|README no leído (falta el archivo o límite de API).
+月|/
+日|
+外观|Apariencia
+主题|Tema
+浅色|Claro
+深色|Oscuro
+跟随系统|Seguir al sistema
+字体|Fuente
+字号|Tamaño del texto
+语言|Idioma
+系统默认|Predeterminada
+衬线|Con serifa
+等宽|Monoespaciada
+圆体|Redondeada
+小|Pequeño
+标准|Normal
+大|Grande
+特大|Muy grande
+数据来源：|Datos de: 
+下载保存到 |Se guarda en 
+完成后可一键调起 |, luego instalar con un toque mediante 
+下载地址：|Descarga: 
+更新源：|Fuente: 
+未检测到 KernelSU / Magisk / APatch 的命令行|No se encontró la CLI de KernelSU / Magisk / APatch
+已通过 | mediante 
+安装结果|Resultado de la instalación

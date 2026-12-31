@@ -1,0 +1,140 @@
+模块中心|Central de módulos
+已安装|Instalados
+可更新|Atualizações
+订阅|Fontes
+设置|Configurações
+刷新|Atualizar
+已刷新|Atualizado
+添加模块|Adicionar módulo
+输入 GitHub 仓库链接以获取模块信息|Cole um link de repositório do GitHub
+获取并添加|Buscar e adicionar
+取消|Cancelar
+保存|Salvar
+清除|Limpar
+知道了|Entendi
+完成|Concluir
+现在安装|Instalar agora
+移除|Remover
+下载更新|Baixar atualização
+下载|Baixar
+仓库|Repositório
+复制 updateJson|Copiar updateJson
+打开 Release|Abrir release
+更新说明|Notas da versão
+在浏览器打开 changelog|Abrir changelog no navegador
+重新检测|Verificar de novo
+模块详情|Detalhes do módulo
+功能说明（README）|Descrição (README)
+模块 ID|ID do módulo
+版本号|Versão
+最新版本|Mais recente
+作者|Autor
+路径|Caminho
+描述|Descrição
+模块版本|Versão do módulo
+下载目录|Pasta de download
+清华镜像|Espelho TUNA
+GitHub 直连|GitHub direto
+GitHub API Token|Token da API do GitHub
+未配置|Não definido
+已配置|Definido
+剩余 |Restante: 
+ 次| requisições
+未登录限流 60 次/小时|60 requisições/hora sem token
+优先尝试，失败自动回退|Espelho primeiro, depois fallback
+优先走清华镜像，失败自动回退 GitHub 直连|Espelho primeiro, depois GitHub direto
+直接走 GitHub 直连|Somente GitHub
+支持 github.com/owner/repo、owner/repo，或 update.json 链接 · 最多 999 个|Aceita github.com/owner/repo, owner/repo ou um link update.json · até 999
+最多只能添加 |Máximo de 
+ 个模块| módulos
+这个仓库已经在列表里了|Este repositório já está na lista
+这个更新源已经在列表里了|Esta fonte já está na lista
+链接格式不对，示例：|Link inválido, por exemplo: 
+获取失败：|Falhou: 
+获取失败|Falhou
+未知错误|Erro desconhecido
+未知|Desconhecido
+未知作者|Autor desconhecido
+未知版本|Versão desconhecida
+未命名模块|Módulo sem nome
+未检测|Não verificado
+未获取|Não obtido
+未声明|Não declarado
+无|Nenhum
+已最新|Atualizado
+检测失败|Verificação falhou
+已禁用|Desativado
+已归档|Arquivado
+无更新源|Sem fonte de atualização
+错误|Erro
+更新源正常|Fonte OK
+有 Release|Tem release
+新版本|Nova versão
+暂无 Release（|Sem release (
+最新 |Mais recente 
+正在下载|Baixando
+正在获取…|Obtendo…
+正在读取…|Lendo…
+正在调用模块安装程序，请稍候…|Iniciando o instalador de módulos…
+准备中…|Preparando…
+模块已下载完成|Download concluído
+模块已下载完成，请问您是否选择现在安装？|Download concluído. Instalar agora?
+取消不会做任何事，文件会保留在下载目录|Cancelar não faz nada; o arquivo fica na pasta de download
+可以点“完成”关闭|Toque em «Concluir» para fechar
+文件仍然保留在下载目录|O arquivo permanece na pasta de download
+安装中…|Instalando…
+安装完成|Instalado
+安装完成，重启后生效|Instalado. Reinicie para aplicar.
+安装失败|Falha na instalação
+大小：|Tamanho: 
+来源：|Origem: 
+保存到：|Salvando em: 
+已复制|Copiado
+已添加 |Adicionado: 
+已移除 |Removido: 
+已清除 Token|Token apagado
+Token 已保存|Token salvo
+先粘贴一个 Token|Cole um token primeiro
+Token 格式看起来不对|O formato do token parece errado
+Token 无效或已过期，请到设置里更新|Token inválido ou expirado, atualize nas Configurações
+这台机器上没有可调用的模块安装程序，请到管理器里手动安装上面这个文件。|Nenhum instalador disponível. Instale o arquivo manualmente no gerenciador.
+没有 Shell 桥接，无法自动安装|Sem ponte de shell, não é possível instalar automaticamente
+没有 Shell 桥接，已改用浏览器下载|Sem ponte de shell, baixando pelo navegador
+下载失败，改用浏览器打开|Falha no download, abrindo no navegador
+已交给浏览器打开|Aberto no navegador
+未连接 Shell，请用 KernelSU / APatch / MMRL 的 WebUI 打开本模块|Sem ponte de shell. Abra esta WebUI pelo KernelSU / APatch / MMRL.
+没有找到已安装模块|Nenhum módulo instalado encontrado
+Shell 有响应，但没读到 /data/adb/modules 下的 module.prop|O shell respondeu, mas não há module.prop em /data/adb/modules
+未检测到 Shell 桥接 · 演示数据|Sem ponte de shell · dados de demonstração
+ 个模块可更新| módulo(s) podem ser atualizados
+已连接 Shell（|Shell conectado (
+接口限流，版本取自发布页|API limitada; versão lida da página da release
+这个模块没有 README 文件。|Este módulo não tem README.
+看不到说明：需要 KernelSU / MMRL 等 Shell 桥接才能读模块目录。|Não é possível ler: precisa de uma ponte de shell (KernelSU / MMRL).
+没读到 README（可能没有该文件，或接口被限流）。|README não lido (arquivo ausente ou API limitada).
+月|/
+日|
+外观|Aparência
+主题|Tema
+浅色|Claro
+深色|Escuro
+跟随系统|Seguir o sistema
+字体|Fonte
+字号|Tamanho do texto
+语言|Idioma
+系统默认|Padrão do sistema
+衬线|Com serifa
+等宽|Monoespaçada
+圆体|Arredondada
+小|Pequeno
+标准|Normal
+大|Grande
+特大|Muito grande
+数据来源：|Dados de: 
+下载保存到 |Salvo em 
+完成后可一键调起 |, depois instale com um toque via 
+下载地址：|Download: 
+更新源：|Fonte: 
+未检测到 KernelSU / Magisk / APatch 的命令行|CLI do KernelSU / Magisk / APatch não encontrada
+已通过 | via 
+安装结果|Resultado da instalação

@@ -1,0 +1,3634 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f2f3f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<title>APM 模块中心</title>
+<style>
+/* ===================================================================
+   MIUIX / HyperOS 风格皮肤
+   浅色为默认，深色跟随系统（prefers-color-scheme）
+   =================================================================== */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.hidden{display:none !important}
+
+:root{
+  color-scheme:light dark;
+  --bg:#f2f3f5;--card:#ffffff;--card-2:#ffffff;--fill:rgba(0,0,0,.05);
+  --fill-2:rgba(0,0,0,.035);
+  --txt:#000000;--txt-2:rgba(0,0,0,.62);--dim:rgba(0,0,0,.42);
+  --line:rgba(0,0,0,.07);
+  --accent:#3482ff;--accent-ink:#ffffff;--accent-soft:rgba(52,130,255,.10);
+  --good:#2ba24c;--warn:#e8890c;--bad:#e34d59;
+  --good-soft:rgba(43,162,76,.12);--warn-soft:rgba(232,137,12,.14);--bad-soft:rgba(227,77,89,.12);
+  --r-lg:22px;--r-md:14px;--r-pill:999px;
+  --shadow:0 2px 12px rgba(0,0,0,.045);
+  --dock-bg:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.5));
+  --glass-edge:rgba(255,255,255,.85);
+  --dock-shadow:0 12px 32px rgba(0,0,0,.16),0 3px 10px rgba(0,0,0,.08);
+  --lens:radial-gradient(circle at 50% 36%,rgba(255,255,255,.5),rgba(255,255,255,.18) 58%,rgba(255,255,255,.06) 76%,transparent);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#000000;--card:#1a1a1a;--card-2:#1f1f1f;--fill:rgba(255,255,255,.08);
+    --fill-2:rgba(255,255,255,.06);
+    --txt:#ffffff;--txt-2:rgba(255,255,255,.72);--dim:rgba(255,255,255,.42);
+    --line:rgba(255,255,255,.10);
+    --accent:#4c8dff;--accent-soft:rgba(76,141,255,.18);
+    --good:#4ccc6a;--warn:#ffb340;--bad:#ff6b6b;
+    --good-soft:rgba(76,204,106,.18);--warn-soft:rgba(255,179,64,.20);--bad-soft:rgba(255,107,107,.18);
+    --shadow:none;
+    --dock-bg:linear-gradient(180deg,rgba(40,40,40,.72),rgba(18,18,18,.55));
+    --glass-edge:rgba(255,255,255,.14);
+    --dock-shadow:0 12px 32px rgba(0,0,0,.5),0 3px 10px rgba(0,0,0,.3);
+    --lens:radial-gradient(circle at 50% 36%,rgba(255,255,255,.34),rgba(255,255,255,.12) 58%,rgba(255,255,255,.04) 76%,transparent);
+  }
+}
+
+html,body{margin:0;min-height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--txt);
+  font:15px/1.5 var(--font);
+  padding:0 0 calc(112px + env(safe-area-inset-bottom));
+  overflow-x:hidden;
+}
+.wrap{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 16px}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:20;
+  padding:calc(14px + env(safe-area-inset-top)) 16px 8px;
+  background:var(--dock-bg);
+  backdrop-filter:blur(28px) saturate(180%);
+  -webkit-backdrop-filter:blur(28px) saturate(180%);
+}
+.brandbar{display:flex;align-items:center;gap:12px;max-width:640px;margin:0 auto}
+.logo{
+  width:44px;height:44px;border-radius:14px;flex:0 0 auto;display:grid;place-items:center;
+  font-weight:700;font-size:13px;letter-spacing:.6px;
+  color:var(--accent-ink);background:var(--accent);
+  box-shadow:0 4px 12px rgba(52,130,255,.28);
+}
+.titles{flex:1;min-width:0}
+.titles h1{margin:0;font-size:23px;font-weight:700;letter-spacing:-.2px}
+.titles p{margin:1px 0 0;font-size:12px;color:var(--dim);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{
+  width:38px;height:38px;border-radius:var(--r-pill);flex:0 0 auto;border:0;
+  background:var(--fill);color:var(--txt);font-size:17px;line-height:1;
+  display:grid;place-items:center;transition:.18s;cursor:pointer;
+}
+.icon-btn:active{transform:scale(.9);background:rgba(127,127,127,.18)}
+.icon-btn.spin{animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:640px;margin:12px auto 0}
+.stat{
+  border-radius:16px;padding:10px 12px 11px;background:var(--card);box-shadow:var(--shadow);
+}
+.stat b{display:block;font-size:21px;font-weight:700;letter-spacing:-.3px;line-height:1.2}
+.stat span{font-size:11.5px;color:var(--dim)}
+.stat.hot b{color:var(--warn)}
+
+/* ---------- tabs (分段控件) ---------- */
+.tabs{
+  display:flex;gap:0;padding:3px;margin:14px auto 4px;max-width:640px;
+  border-radius:12px;background:rgba(127,127,127,.14);
+}
+.tab{
+  flex:1;border:0;background:transparent;color:var(--txt-2);font-size:13.5px;font-weight:600;
+  padding:8px 6px;border-radius:10px;cursor:pointer;transition:.18s;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.tab .n{
+  font-size:11px;font-weight:600;padding:1px 6px;border-radius:var(--r-pill);
+  background:var(--fill);color:var(--txt-2);
+}
+.tab.active{background:var(--card);color:var(--accent);box-shadow:0 1px 4px rgba(0,0,0,.10)}
+.tab.active .n{background:var(--accent-soft);color:var(--accent)}
+
+/* ---------- banner ---------- */
+.banner{
+  margin:12px auto 0;max-width:640px;border-radius:16px;padding:11px 13px;font-size:12.5px;
+  background:rgba(232,137,12,.10);color:var(--warn);
+  display:flex;gap:9px;align-items:flex-start;line-height:1.5;
+}
+.banner b{color:inherit;font-weight:700}
+
+/* ---------- cards ---------- */
+main{padding-top:12px;min-height:40vh}
+.panel.hidden{display:none}
+.card{
+  border-radius:var(--r-lg);margin:0 0 10px;overflow:hidden;
+  background:var(--card);box-shadow:var(--shadow);
+  transition:transform .12s,background .2s;
+}
+.card.upd{background:var(--card);box-shadow:inset 0 0 0 1.5px rgba(255,179,64,.55),var(--shadow)}
+.card-main{display:flex;gap:12px;padding:14px 16px 12px;min-width:0}
+.avatar{
+  width:42px;height:42px;border-radius:13px;flex:0 0 auto;display:grid;place-items:center;
+  font-weight:700;font-size:16px;color:var(--accent);overflow:hidden;
+  background:var(--accent-soft);
+}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.info{flex:1;min-width:0}
+.l1{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.l1 h3{margin:0;font-size:16px;font-weight:600;letter-spacing:0;min-width:0;
+  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta{margin-top:3px;font-size:12.5px;color:var(--txt-2);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta.dim{color:var(--dim)}
+.meta b{color:var(--txt);font-weight:600}
+
+.badge{
+  font-size:11px;font-weight:600;letter-spacing:0;padding:2px 8px;border-radius:var(--r-pill);
+  border:0;white-space:nowrap;
+}
+.badge.ok{color:var(--good);background:var(--good-soft)}
+.badge.upd{color:var(--warn);background:var(--warn-soft)}
+.badge.off{color:var(--txt-2);background:var(--fill)}
+.badge.bad{color:var(--bad);background:var(--bad-soft)}
+
+.updline{
+  margin-top:8px;display:flex;align-items:center;gap:7px;font-size:12px;
+  color:var(--warn);background:rgba(232,137,12,.10);
+  border-radius:10px;padding:7px 10px;line-height:1.4;
+}
+.updline.err{color:var(--bad);background:var(--bad-soft)}
+.updline span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.actions{display:flex;gap:8px;padding:0 16px 14px;flex-wrap:wrap}
+.btn{
+  border:0;background:var(--fill);color:var(--txt);
+  font-size:13px;font-weight:600;padding:0 15px;height:34px;border-radius:var(--r-pill);
+  cursor:pointer;transition:.16s;display:inline-flex;align-items:center;gap:5px;
+}
+.btn:active{transform:scale(.95);background:rgba(127,127,127,.2)}
+.btn.primary{color:var(--accent-ink);background:var(--accent)}
+.btn.primary:active{background:var(--accent);filter:brightness(.93)}
+.btn.warn{color:var(--warn);background:rgba(232,137,12,.13)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.ghost:active{background:var(--accent-soft)}
+.btn:disabled{opacity:.4;pointer-events:none}
+
+details{border-top:1px solid var(--line);padding:0 16px}
+summary{
+  list-style:none;cursor:pointer;font-size:12.5px;color:var(--txt-2);
+  padding:10px 0;display:flex;align-items:center;gap:6px;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"›";margin-left:auto;transform:rotate(90deg);transition:.2s;color:var(--dim)}
+details[open] summary::after{transform:rotate(-90deg)}
+.kv{display:grid;grid-template-columns:78px 1fr;gap:6px 10px;font-size:12.5px;padding:0 0 12px}
+.kv dt{color:var(--dim)}
+.kv dd{margin:0;color:var(--txt-2);word-break:break-all}
+
+/* ---------- empty / skeleton ---------- */
+.empty{
+  text-align:center;padding:52px 20px;color:var(--dim);font-size:13px;line-height:1.8;
+}
+.empty .big{font-size:34px;display:block;margin-bottom:10px;opacity:.35}
+.skel{
+  height:88px;border-radius:var(--r-lg);margin-bottom:10px;background:var(--card);
+  background:linear-gradient(100deg,var(--card) 30%,var(--fill) 50%,var(--card) 70%);
+  background-size:220% 100%;animation:sh 1.3s linear infinite;box-shadow:var(--shadow);
+}
+@keyframes sh{to{background-position:-120% 0}}
+
+/* ---------- dock ---------- */
+.dock{
+  position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));
+  z-index:75;
+  display:flex;align-items:stretch;justify-content:space-around;
+  padding:6px 10px;
+  background:var(--dock-bg);
+  backdrop-filter:blur(32px) saturate(190%);
+  -webkit-backdrop-filter:blur(32px) saturate(190%);
+  border:1px solid var(--glass-edge);
+  border-radius:32px;
+  box-shadow:var(--dock-shadow),inset 0 1px 0 var(--glass-edge);
+}
+.dock-btn{
+  flex:1;border:0;background:transparent;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:7px 0 5px;border-radius:14px;color:var(--dim);
+  font-size:11px;font-weight:600;transition:.18s;position:relative;
+}
+.dock-btn .ico{font-size:19px;line-height:1}
+.dock-btn.active{color:var(--accent)}
+.dock-btn.active .ico{color:var(--accent)}
+.dock-btn:active{transform:scale(.94)}
+/* 选中项液态玻璃透镜 */
+.dock-btn.active::before{
+  content:"";position:absolute;top:-2px;left:50%;transform:translateX(-50%);
+  width:46px;height:46px;border-radius:50%;
+  background:var(--lens);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.35),inset 0 -8px 12px rgba(255,255,255,.06);
+  pointer-events:none;
+}
+
+/* ---------- settings ---------- */
+.set-body{padding:0 16px 16px}
+.set-row{display:flex;gap:9px;margin-top:12px}
+.set-row .btn{flex:1;justify-content:center;height:40px;font-size:14px}
+.set-input{
+  width:100%;padding:0 14px;height:44px;border-radius:var(--r-md);border:0;
+  background:var(--fill);color:var(--txt);font-size:14px;outline:none;
+  font-family:ui-monospace,Menlo,monospace;letter-spacing:.4px;
+  box-shadow:inset 0 0 0 1.5px transparent;transition:.18s;
+}
+.set-input:focus{box-shadow:inset 0 0 0 1.5px var(--accent);background:var(--card)}
+.set-hint{margin:10px 0 0;font-size:12px;color:var(--dim);line-height:1.65}
+.set-hint code{background:var(--fill);padding:1px 5px;border-radius:5px;font-size:11.5px}
+.set-kv{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;
+  padding:13px 16px;font-size:13.5px;border-top:1px solid var(--line)}
+.set-kv:first-child{border-top:0}
+.set-kv span{color:var(--txt-2);flex:0 0 auto;white-space:nowrap}
+.set-kv b{flex:1;min-width:0;font-weight:600;color:var(--txt);text-align:right;word-break:break-all}
+
+/* ---------- fab ---------- */
+.fab{
+  position:fixed;right:18px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:30;
+  width:58px;height:58px;border-radius:20px;border:0;cursor:pointer;
+  font-size:30px;font-weight:300;line-height:1;color:var(--accent-ink);
+  background:var(--accent);
+  box-shadow:0 10px 26px -8px rgba(52,130,255,.6),0 2px 8px rgba(0,0,0,.12);
+  display:grid;place-items:center;transition:.18s;
+}
+.fab:active{transform:scale(.92);filter:brightness(.93)}
+
+/* ---------- sheet ---------- */
+.sheet{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end}
+.sheet.hidden{display:none}
+.sheet-bd{position:absolute;inset:0;background:rgba(0,0,0,.4);
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:fade .2s ease}
+@keyframes fade{from{opacity:0}}
+.sheet-panel{
+  position:relative;width:100%;max-width:640px;margin:0 auto;
+  background:var(--card-2);border-radius:24px 24px 0 0;
+  padding:10px 20px calc(22px + env(safe-area-inset-bottom));
+  animation:up .26s cubic-bezier(.2,.9,.3,1);
+}
+@keyframes up{from{transform:translateY(100%)}}
+.handle{width:36px;height:4px;border-radius:4px;background:rgba(127,127,127,.35);margin:2px auto 16px}
+.sheet-panel h2{margin:0 0 5px;font-size:20px;font-weight:700;letter-spacing:-.2px}
+.sheet-tip{margin:0 0 14px;font-size:13px;color:var(--txt-2)}
+.sheet-panel input{
+  width:100%;padding:0 14px;height:46px;border-radius:var(--r-md);border:0;
+  background:var(--fill);color:var(--txt);font-size:14px;outline:none;
+  font-family:ui-monospace,Menlo,monospace;
+  box-shadow:inset 0 0 0 1.5px transparent;transition:.18s;
+}
+.sheet-panel input:focus{box-shadow:inset 0 0 0 1.5px var(--accent);background:var(--card)}
+.sheet-row{display:flex;gap:10px;margin-top:16px}
+.sheet-row .btn{flex:1;justify-content:center;height:46px;font-size:15px}
+.sheet-hint{margin:12px 0 0;font-size:12px;color:var(--dim);text-align:center}
+.sheet-msg{margin-top:10px;font-size:12.5px;min-height:18px;text-align:center;color:var(--bad)}
+.sheet-msg.ok{color:var(--good)}
+
+/* ---------- toast ---------- */
+#toast{
+  position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));z-index:80;
+  transform:translate(-50%,14px);opacity:0;pointer-events:none;
+  max-width:78vw;padding:11px 18px;border-radius:var(--r-pill);font-size:13.5px;
+  background:rgba(0,0,0,.82);color:#fff;
+  box-shadow:0 8px 24px rgba(0,0,0,.28);transition:.22s;
+}
+@media (prefers-color-scheme:dark){
+  #toast{background:rgba(250,250,250,.94);color:#000}
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- download / install ---------- */
+.dlbar{height:4px;border-radius:4px;background:rgba(127,127,127,.2);overflow:hidden;margin:16px 0 10px}
+.dlbar i{display:block;height:100%;width:0;border-radius:4px;
+  background:var(--accent);transition:width .35s ease}
+.dlbar.indet i{width:38%;transition:none;animation:dlrun 1.15s ease-in-out infinite}
+@keyframes dlrun{0%{margin-left:-38%}100%{margin-left:100%}}
+.dlmeta{
+  margin:14px 0 4px;padding:12px 14px;border-radius:var(--r-md);
+  background:var(--fill);font-size:12px;line-height:1.7;color:var(--txt-2);
+  word-break:break-all;font-family:ui-monospace,Menlo,monospace;max-height:34vh;overflow:auto;
+}
+.dlmeta b{color:var(--txt);font-weight:600}
+.srcchip{
+  display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;
+  padding:2px 9px;border-radius:var(--r-pill);color:var(--txt-2);background:var(--fill);
+}
+.srcchip.on{color:var(--accent);background:var(--accent-soft)}
+
+.probe{
+  margin:14px auto 0;max-width:100%;text-align:left;white-space:pre-wrap;word-break:break-all;
+  font-size:11px;line-height:1.6;color:var(--dim);background:var(--fill);
+  border-radius:12px;padding:10px 12px;max-height:36vh;overflow:auto;
+}
+
+.rd-body{
+  white-space:normal;font-size:12.5px;line-height:1.75;color:var(--txt-2);
+  max-height:46vh;overflow:auto;padding:0 0 14px;word-break:break-word;
+  -webkit-overflow-scrolling:touch;
+}
+.rd-body p{margin:0 0 10px}
+.rd-body h1,.rd-body h2,.rd-body h3,.rd-body h4,.rd-body h5,.rd-body h6{
+  margin:14px 0 8px;color:var(--txt);line-height:1.35;font-weight:700;
+}
+.rd-body h1{font-size:18px}
+.rd-body h2{font-size:16px}
+.rd-body h3{font-size:14.5px}
+.rd-body h4,.rd-body h5,.rd-body h6{font-size:13px}
+.rd-body ul,.rd-body ol{margin:4px 0 10px;padding-left:22px}
+.rd-body li{margin:2px 0}
+.rd-body a{color:var(--accent);text-decoration:none}
+.rd-body img{max-width:100%;height:auto;border-radius:6px;vertical-align:middle}
+.rd-body .rd-center{text-align:center}
+.rd-body .rd-center img{margin:4px 2px}
+.rd-body code{
+  font-family:ui-monospace,Menlo,monospace;font-size:11.5px;
+  background:var(--fill);padding:1px 5px;border-radius:5px;
+}
+.rd-body pre{
+  margin:8px 0 10px;padding:10px 12px;border-radius:10px;
+  background:var(--fill);overflow:auto;white-space:pre;
+}
+.rd-body pre code{background:transparent;padding:0}
+.rd-body blockquote{
+  margin:8px 0 10px;padding:2px 10px;border-left:3px solid var(--line);color:var(--dim);
+}
+.rd-body hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+.rd-body table{border-collapse:collapse;margin:8px 0 10px}
+.rd-body th,.rd-body td{border:1px solid var(--line);padding:5px 8px}
+.rd-body .rd-nav{margin:0 0 10px;font-size:12px}
+.rd-body .rd-tools{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.rd-body .rd-tools .btn{margin:0;height:30px;padding:0 12px;font-size:12px;justify-content:center}
+.rd-body .rd-tools .rd-tip{font-size:11px;color:var(--dim)}
+.rd-body:empty{display:none}
+.rd-body.empty{color:var(--dim)}
+
+.errbar{
+  position:fixed;left:8px;right:8px;bottom:calc(150px + env(safe-area-inset-bottom));z-index:90;
+  background:rgba(227,77,89,.94);color:#fff;font-size:11.5px;line-height:1.5;
+  padding:8px 12px;border-radius:12px;word-break:break-all;
+}
+
+/* ---------- 主题 / 字体 / 字号（设置页可控） ---------- */
+:root[data-theme="light"]{
+  color-scheme:light dark;
+  --bg:#f2f3f5;--card:#ffffff;--card-2:#ffffff;--fill:rgba(0,0,0,.05);
+  --fill-2:rgba(0,0,0,.035);
+  --txt:#000000;--txt-2:rgba(0,0,0,.62);--dim:rgba(0,0,0,.42);
+  --line:rgba(0,0,0,.07);
+  --accent:#3482ff;--accent-ink:#ffffff;--accent-soft:rgba(52,130,255,.10);
+  --good:#2ba24c;--warn:#e8890c;--bad:#e34d59;
+  --good-soft:rgba(43,162,76,.12);--warn-soft:rgba(232,137,12,.14);--bad-soft:rgba(227,77,89,.12);
+  --r-lg:22px;--r-md:14px;--r-pill:999px;
+  --shadow:0 2px 12px rgba(0,0,0,.045);
+  --dock-bg:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.55));
+  --glass-edge:rgba(255,255,255,.9);
+  --dock-shadow:0 12px 32px rgba(0,0,0,.18),0 3px 10px rgba(0,0,0,.10);
+  --lens:radial-gradient(circle at 50% 36%,rgba(255,255,255,.55),rgba(255,255,255,.2) 58%,rgba(255,255,255,.06) 76%,transparent);
+}
+:root[data-theme="dark"]{
+  --bg:#000000;--card:#1a1a1a;--card-2:#1f1f1f;--fill:rgba(255,255,255,.08);
+  --fill-2:rgba(255,255,255,.06);
+  --txt:#ffffff;--txt-2:rgba(255,255,255,.72);--dim:rgba(255,255,255,.42);
+  --line:rgba(255,255,255,.10);
+  --accent:#4c8dff;--accent-soft:rgba(76,141,255,.18);
+  --good:#4ccc6a;--warn:#ffb340;--bad:#ff6b6b;
+  --good-soft:rgba(76,204,106,.18);--warn-soft:rgba(255,179,64,.20);--bad-soft:rgba(255,107,107,.18);
+  --shadow:none;
+  --dock-bg:linear-gradient(180deg,rgba(42,42,42,.75),rgba(16,16,16,.55));
+  --glass-edge:rgba(255,255,255,.14);
+  --dock-shadow:0 12px 32px rgba(0,0,0,.55),0 3px 10px rgba(0,0,0,.32);
+  --lens:radial-gradient(circle at 50% 36%,rgba(255,255,255,.34),rgba(255,255,255,.12) 58%,rgba(255,255,255,.04) 76%,transparent);
+}
+:root{ --font: -apple-system,"Noto Sans SC","Source Han Sans SC","MiSans",system-ui,Roboto,sans-serif; }
+:root[data-font="serif"]{ --font: "Noto Serif SC",Georgia,"Times New Roman",serif; }
+:root[data-font="mono"]{ --font: ui-monospace,Menlo,"Roboto Mono",monospace; }
+:root[data-font="round"]{ --font: "MiSans","Noto Sans SC",system-ui,sans-serif; letter-spacing:.2px; }
+:root[data-fs="s"]{ --zoom:.92 }
+:root[data-fs="m"]{ --zoom:1 }
+:root[data-fs="l"]{ --zoom:1.08 }
+:root[data-fs="xl"]{ --zoom:1.16 }
+
+/* ---------- 设置页控件 ---------- */
+.set-title{font-size:15px;font-weight:600;padding:14px 16px 6px}
+.set-field{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 16px;border-top:1px solid var(--line)}
+.set-field>span{color:var(--txt-2);flex:0 0 auto;white-space:nowrap}
+.seg{display:flex;gap:2px;padding:2px;border-radius:10px;background:rgba(127,127,127,.16);flex-wrap:wrap}
+.seg button{
+  border:0;background:transparent;color:var(--txt-2);font-size:12.5px;font-weight:600;
+  padding:6px 10px;border-radius:8px;cursor:pointer;transition:.16s;font-family:inherit;
+}
+.seg button.on{background:var(--card);color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.set-field.col{display:block;padding:0 16px}
+.set-rowline{
+  display:flex;align-items:center;gap:10px;padding:13px 0;cursor:pointer;
+  font-size:13.5px;-webkit-tap-highlight-color:transparent;
+}
+.set-rowline>span{color:var(--txt-2);flex:0 0 auto}
+.set-rowline>b{font-weight:600;color:var(--txt);margin-left:auto;text-align:right;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.set-rowline .chev{
+  color:var(--dim);font-style:normal;font-size:17px;flex:0 0 auto;
+  transition:transform .26s cubic-bezier(.2,.9,.3,1);
+}
+.set-rowline.open .chev{transform:rotate(90deg);color:var(--accent)}
+.ex{
+  overflow:hidden;max-height:0;opacity:0;transform:translateY(-8px);
+  transition:max-height .3s cubic-bezier(.2,.9,.3,1),opacity .22s ease,
+             transform .3s cubic-bezier(.2,.9,.3,1);
+}
+.ex.open{opacity:1;transform:translateY(0)}
+.ex .opt{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  width:100%;border:0;background:transparent;color:var(--txt);font-family:inherit;
+  font-size:13.5px;text-align:left;padding:11px 12px;border-radius:12px;cursor:pointer;
+  transition:background .16s;
+}
+.ex .opt:active{background:var(--fill)}
+.ex .opt.on{color:var(--accent);background:var(--accent-soft)}
+.ex .opt .tick{opacity:0;font-size:14px;font-weight:700}
+.ex .opt.on .tick{opacity:1}
+.ex .opt:last-child{margin-bottom:8px}
+
+/* ================= Miuix 组件 ================= */
+/* 分组标题 */
+.sect{font-size:14px;color:var(--dim);font-weight:500;padding:18px 6px 8px;letter-spacing:.2px}
+/* 卡片式分组（Miuix：16dp 圆角，行间 1px 分隔线，无外边距内边距跳动） */
+.mcard{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.mrow{display:flex;align-items:center;gap:14px;padding:14px 16px;position:relative;cursor:default}
+.mrow+.mrow::before{
+  content:"";position:absolute;left:16px;right:0;top:0;height:1px;background:var(--line);
+}
+.mrow .mtext{flex:1;min-width:0}
+.mrow .mt{font-size:16px;font-weight:500;color:var(--txt);line-height:1.35}
+.mrow .ms{font-size:13px;color:var(--dim);line-height:1.4;margin-top:2px}
+.mrow .mv{font-size:15px;color:var(--dim);flex:0 0 auto}
+.mrow.tap{cursor:pointer}
+.mrow.tap:active{background:var(--fill-2)}
+
+/* 开关：Miuix 51x31 轨道 + 27 圆点 */
+.sw{
+  width:51px;height:31px;border-radius:16px;background:rgba(127,127,127,.34);
+  position:relative;flex:0 0 auto;border:0;cursor:pointer;transition:background .22s;
+  -webkit-tap-highlight-color:transparent;
+}
+.sw::after{
+  content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;
+  background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.24);
+  transition:transform .22s cubic-bezier(.2,.9,.3,1);
+}
+.sw.on{background:var(--accent)}
+.sw.on::after{transform:translateX(20px)}
+
+/* 滑块：Miuix 圆角胶囊轨道 + 白色大圆点 + 刻度 */
+.slider{padding:0 2px 14px 16px}
+.slider .track{position:relative;height:24px;border-radius:12px;background:rgba(127,127,127,.28);overflow:visible}
+.slider .fill{position:absolute;left:0;top:0;bottom:0;border-radius:12px;background:var(--accent);opacity:.85}
+.slider .dot{
+  position:absolute;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;
+  background:rgba(255,255,255,.55);pointer-events:none;
+}
+.slider input[type="range"]{
+  -webkit-appearance:none;appearance:none;position:absolute;inset:0;width:100%;height:24px;
+  background:transparent;margin:0;outline:none;
+}
+.slider input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;
+  box-shadow:0 1px 4px rgba(0,0,0,.3);cursor:pointer;
+}
+.slider input[type="range"]::-moz-range-thumb{
+  width:20px;height:20px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);
+}
+
+/* 选择行：右值 + 上下箭头，展开内联选项 */
+.selrow .chev2{
+  display:flex;flex-direction:column;gap:1px;color:var(--dim);flex:0 0 auto;
+  transition:transform .26s cubic-bezier(.2,.9,.3,1);
+}
+.selrow.open .chev2{transform:rotate(180deg);color:var(--accent)}
+.selrow .chev2 i{font-style:normal;font-size:11px;line-height:7px}
+
+/* 二级页面（从右侧滑入） */
+.page{
+  position:fixed;inset:0;z-index:70;bottom:0;background:var(--bg);
+  transform:translateX(100%);transition:transform .32s cubic-bezier(.2,.9,.3,1);
+  display:flex;flex-direction:column;visibility:hidden;
+}
+.page.open{transform:translateX(0);visibility:visible}
+.page-head{
+  position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;
+  padding:calc(12px + env(safe-area-inset-top)) 16px 12px;
+  background:var(--dock-bg);
+  backdrop-filter:blur(28px) saturate(180%);
+  -webkit-backdrop-filter:blur(28px) saturate(180%);
+}
+.page-head h2{
+  margin:0;position:absolute;left:0;right:0;text-align:center;font-size:20px;font-weight:600;
+  pointer-events:none;
+}
+.backbtn{
+  width:40px;height:40px;border-radius:50%;border:0;background:var(--fill);color:var(--txt);
+  font-size:20px;line-height:1;display:grid;place-items:center;cursor:pointer;z-index:1;
+  -webkit-tap-highlight-color:transparent;
+}
+.backbtn:active{transform:scale(.92)}
+.page-body{flex:1;overflow-y:auto;padding:0 16px calc(96px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+
+/* 界面缩放：作用在内容容器上（fixed 元素不吃 body 的 zoom） */
+.wrap, .page-body, header .brandbar, header .stats, .sheet-panel { zoom: var(--zoom, 1); }
+
+/* 页面切换手势 */
+.page{ opacity:1; }
+:root[data-trans="cross"] .page{ transform:translateY(28px) scale(.985); opacity:0; }
+:root[data-trans="slide"] .page{ transform:translateX(100%); }
+:root[data-trans="none"] .page{ transition:none; }
+:root[data-trans="cross"] .page{ transition:transform .3s cubic-bezier(.2,.9,.3,1), opacity .26s ease; }
+.page.open{ transform:none !important; opacity:1 !important; }
+
+/* 模糊总开关 */
+:root[data-blur="off"] header,
+:root[data-blur="off"] .dock,
+:root[data-blur="off"] .page-head{
+  backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+  background:var(--bg) !important;
+}
+/* 全宽底栏（贴底） */
+:root[data-dock="full"] .dock{
+  left:0;right:0;bottom:0;border-radius:0;border:0;
+  border-top:1px solid var(--line);
+  box-shadow:none;padding:6px 10px calc(6px + env(safe-area-inset-bottom));
+}
+:root[data-dock="full"] body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+/* 底栏角标 */
+.dock-btn .cnt{
+  position:absolute;top:0;right:50%;margin-right:-26px;min-width:16px;height:16px;
+  border-radius:9px;background:var(--bad);color:#fff;font-size:10px;font-weight:700;
+  display:none;place-items:center;padding:0 4px;
+}
+:root[data-badge="on"] .dock-btn .cnt:not(:empty){display:grid}
+/* 描述行数 */
+.card .meta.dim.desc{
+  display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;
+  -webkit-line-clamp:var(--desc-lines,4);
+}
+.card.expanded .meta.dim.desc{-webkit-line-clamp:unset;display:block;overflow:visible}
+
+footer{max-width:640px;margin:22px auto 0;padding:0 8px;text-align:center;
+  font-size:11.5px;color:var(--dim);line-height:1.7}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brandbar">
+    <div class="logo">APM</div>
+    <div class="titles">
+      <h1>模块中心</h1>
+      <p id="subtitle">正在读取…</p>
+    </div>
+    <button class="icon-btn" id="sfaBtn" aria-label="启动sign-box代理" title="启动sign-box代理"
+            style="width:auto;padding:0 10px;border-radius:var(--r-pill);font-size:11px;font-weight:700;white-space:nowrap">启动sign-box代理</button>
+    <button class="icon-btn" id="refreshBtn" aria-label="刷新">⟳</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="stInstalled">–</b><span>已安装</span></div>
+    <div class="stat hot"><b id="stUpdates">–</b><span>可更新</span></div>
+    <div class="stat"><b id="stSubs">–</b><span>订阅</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div id="banner"></div>
+  <main id="panel-installed" class="panel"></main>
+  <main id="panel-subs" class="panel hidden"></main>
+  <main id="panel-settings" class="panel hidden">
+    <section class="card">
+      <div class="mrow tap" id="openPrefPage">
+        <div class="mtext"><div class="mt">个性化</div>
+          <div class="ms">主题、模糊、界面缩放、导航手势、描述行数</div></div>
+        <div class="mv">›</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="set-title">外观</div>
+      <div class="set-field"><span>主题</span>
+        <div class="seg" id="segTheme">
+          <button data-theme-opt="auto">跟随系统</button>
+          <button data-theme-opt="light">浅色</button>
+          <button data-theme-opt="dark">深色</button>
+        </div>
+      </div>
+      <div class="set-field col">
+        <div class="set-rowline" id="fontRow" data-ex-toggle="fontList">
+          <span>字体</span><b id="fontNow">系统默认</b><i class="chev">›</i>
+        </div>
+        <div class="ex" id="fontList" data-row="fontRow"></div>
+      </div>
+      <div class="set-field"><span>字号</span>
+        <div class="seg" id="segFs">
+          <button data-fs-opt="s">小</button>
+          <button data-fs-opt="m">标准</button>
+          <button data-fs-opt="l">大</button>
+          <button data-fs-opt="xl">特大</button>
+        </div>
+      </div>
+      <div class="set-field col">
+        <div class="set-rowline" id="langRow" data-ex-toggle="langList">
+          <span>语言</span><b id="langNow">简体中文</b><i class="chev">›</i>
+        </div>
+        <div class="ex" id="langList" data-row="langRow"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-main">
+        <div class="avatar">G</div>
+        <div class="info">
+          <div class="l1"><h3>GitHub API Token</h3><span class="badge off" id="tokenState">未配置</span></div>
+          <div class="meta" id="tokenRate">未登录限流 60 次/小时</div>
+        </div>
+      </div>
+      <div class="set-body">
+        <input class="set-input" id="tokenInput" type="password" autocomplete="off"
+               autocapitalize="off" spellcheck="false" placeholder="ghp_xxxxxxxxxxxxxxxx">
+        <div class="set-row">
+          <button class="btn" id="tokenClear">清除</button>
+          <button class="btn primary" id="tokenSave">保存</button>
+        </div>
+        <p class="set-hint" id="tokenHint">配置后 GitHub API 额度从 60 次/小时提到 5000 次/小时；只存在本机 <code>/data/adb/apm/config.json</code>，且只用于 GitHub 接口。</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="set-kv"><span>下载目录</span><b>/sdcard/Download/ModuleAutoDownload</b></div>
+      <div class="set-kv"><span>清华镜像</span><b>优先尝试，失败自动回退</b></div>
+      <div class="set-kv"><span>模块版本</span><b id="setVersion">v1.0.0</b></div>
+    </section>
+  </main>
+  <footer>
+    下载保存到 /sdcard/Download/ModuleAutoDownload，完成后可一键调起 KernelSU / Magisk / APatch 安装。<br>
+    数据来源：已安装模块的 module.prop · GitHub Releases
+  </footer>
+</div>
+
+<button class="fab" id="fab" aria-label="添加模块">+</button>
+
+<nav class="dock" id="dock">
+  <button class="dock-btn active" data-tab="installed"><span class="ico">▦</span><span>已安装</span></button>
+  <button class="dock-btn" data-tab="subs"><span class="ico">◈</span><span>订阅</span></button>
+  <button class="dock-btn" data-tab="settings"><span class="ico">⚙</span><span>设置</span></button>
+</nav>
+
+<div class="sheet hidden" id="sheet">
+  <div class="sheet-bd" data-close></div>
+  <div class="sheet-panel">
+    <div class="handle"></div>
+    <h2>添加模块</h2>
+    <p class="sheet-tip">输入 GitHub 仓库链接以获取模块信息</p>
+    <input id="repoInput" type="text" inputmode="url" autocomplete="off"
+           autocapitalize="off" spellcheck="false" placeholder="https://github.com/owner/repo">
+    <div class="sheet-row">
+      <button class="btn ghost" data-close>取消</button>
+      <button class="btn primary" id="addBtn">获取并添加</button>
+    </div>
+    <p class="sheet-hint">支持 github.com/owner/repo、owner/repo，或 update.json 链接 · 最多 999 个</p>
+    <div class="sheet-msg" id="sheetMsg"></div>
+  </div>
+</div>
+
+<div class="sheet hidden" id="dlSheet">
+  <div class="sheet-bd"></div>
+  <div class="sheet-panel">
+    <div class="handle"></div>
+    <h2>正在下载</h2>
+    <p class="sheet-tip" id="dlName">—</p>
+    <div class="dlbar indet"><i></i></div>
+    <p class="sheet-hint" id="dlPct">正在连接下载源…</p>
+    <p class="sheet-hint" id="dlHint">准备中…</p>
+  </div>
+</div>
+
+<div class="sheet hidden" id="doneSheet">
+  <div class="sheet-bd"></div>
+  <div class="sheet-panel">
+    <div class="handle"></div>
+    <h2 id="doneTitle">模块已下载完成</h2>
+    <p class="sheet-tip" id="doneTip">模块已下载完成，请问您是否选择现在安装？</p>
+    <div class="dlmeta" id="doneMeta"></div>
+    <div class="sheet-row">
+      <button class="btn ghost" id="doneCancel">取消</button>
+      <button class="btn primary" id="doneInstall">现在安装</button>
+    </div>
+    <p class="sheet-hint" id="doneHint">取消不会做任何事，文件会保留在下载目录</p>
+  </div>
+</div>
+
+
+<section class="page" id="prefPage">
+  <div class="page-head">
+    <button class="backbtn" id="prefBack" aria-label="返回">‹</button>
+    <h2>主题设置</h2>
+  </div>
+  <div class="page-body">
+    <div class="sect">界面</div>
+    <div class="mcard">
+      <div class="mrow">
+        <div class="mtext"><div class="mt">模糊</div>
+          <div class="ms">启用顶栏和底栏的模糊效果</div></div>
+        <button class="sw" data-sw="blur"></button>
+      </div>
+      <div class="mrow tap" id="zoomRow">
+        <div class="mtext"><div class="mt">界面缩放</div>
+          <div class="ms">调整全局显示比例</div></div>
+        <div class="mv" id="zoomVal">100%</div>
+        <div class="mv">›</div>
+      </div>
+      <div class="slider">
+        <div class="track" id="zoomTrack">
+          <div class="fill" id="zoomFill"></div>
+          <input type="range" id="zoomRange" min="80" max="120" step="5" value="100">
+        </div>
+      </div>
+    </div>
+
+    <div class="sect">导航</div>
+    <div class="mcard">
+      <div class="mrow tap selrow" id="dockRow" data-ex-toggle="dockList">
+        <div class="mtext"><div class="mt">底栏样式</div>
+          <div class="ms">胶囊：悬浮玻璃圆角 · 全宽：贴底传统样式</div></div>
+        <div class="mv" id="dockVal">默认</div>
+        <div class="chev2"><i>⌃</i><i>⌄</i></div>
+      </div>
+      <div class="ex" id="dockList" data-row="dockRow"></div>
+      <div class="mrow">
+        <div class="mtext"><div class="mt">导航栏角标</div>
+          <div class="ms">在导航栏显示已授权应用和已启用模块数量</div></div>
+        <button class="sw" data-sw="badge"></button>
+      </div>
+      <div class="mrow">
+        <div class="mtext"><div class="mt">横移返回手势</div>
+          <div class="ms">从屏幕边缘横移返回上一页</div></div>
+        <button class="sw" data-sw="swipeBack"></button>
+      </div>
+      <div class="mrow tap selrow" id="transRow" data-ex-toggle="transList">
+        <div class="mtext"><div class="mt">页面切换手势</div></div>
+        <div class="mv" id="transVal">跨轴拦截</div>
+        <div class="chev2"><i>⌃</i><i>⌄</i></div>
+      </div>
+      <div class="ex" id="transList" data-row="transRow"></div>
+    </div>
+
+    <div class="sect">模块</div>
+    <div class="mcard">
+      <div class="mrow">
+        <div class="mtext"><div class="mt">自动监测更新</div>
+          <div class="ms">定时检测已安装模块是否有更新；需要代理时点右上角「启动sign-box代理」</div></div>
+        <button class="sw" data-sw="autoCheck"></button>
+      </div>
+      <div class="mrow">
+        <div class="mtext"><div class="mt">模块描述最大行数</div>
+          <div class="ms">超出行数的描述自动折叠，点按卡片展开全文</div></div>
+        <div class="mv" id="descVal">4 行</div>
+      </div>
+      <div class="slider">
+        <div class="track" id="descTrack">
+          <div class="fill" id="descFill"></div>
+          <input type="range" id="descRange" min="2" max="6" step="1" value="4">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="toast"></div>
+
+<script>
+var I18N_KEYS = ["模块中心", "已安装", "可更新", "订阅", "设置", "刷新", "已刷新", "添加模块", "输入 GitHub 仓库链接以获取模块信息", "获取并添加", "取消", "保存", "清除", "知道了", "完成", "现在安装", "移除", "下载更新", "下载", "仓库", "复制 updateJson", "打开 Release", "更新说明", "在浏览器打开 changelog", "重新检测", "模块详情", "功能说明（README）", "模块 ID", "版本号", "最新版本", "作者", "路径", "描述", "模块版本", "下载目录", "清华镜像", "GitHub 直连", "GitHub API Token", "未配置", "已配置", "剩余 ", " 次", "未登录限流 60 次/小时", "优先尝试，失败自动回退", "优先走清华镜像，失败自动回退 GitHub 直连", "直接走 GitHub 直连", "支持 github.com/owner/repo、owner/repo，或 update.json 链接 · 最多 999 个", "最多只能添加 ", " 个模块", "这个仓库已经在列表里了", "这个更新源已经在列表里了", "链接格式不对，示例：", "获取失败：", "获取失败", "未知错误", "未知", "未知作者", "未知版本", "未命名模块", "未检测", "未获取", "未声明", "无", "已最新", "检测失败", "已禁用", "已归档", "无更新源", "错误", "更新源正常", "有 Release", "新版本", "暂无 Release（", "最新 ", "正在下载", "正在获取…", "正在读取…", "正在调用模块安装程序，请稍候…", "准备中…", "模块已下载完成", "模块已下载完成，请问您是否选择现在安装？", "取消不会做任何事，文件会保留在下载目录", "可以点“完成”关闭", "文件仍然保留在下载目录", "安装中…", "安装完成", "安装完成，重启后生效", "安装失败", "大小：", "来源：", "保存到：", "已复制", "已添加 ", "已移除 ", "已清除 Token", "Token 已保存", "先粘贴一个 Token", "Token 格式看起来不对", "Token 无效或已过期，请到设置里更新", "这台机器上没有可调用的模块安装程序，请到管理器里手动安装上面这个文件。", "没有 Shell 桥接，无法自动安装", "没有 Shell 桥接，已改用浏览器下载", "下载失败，改用浏览器打开", "已交给浏览器打开", "未连接 Shell，请用 KernelSU / APatch / MMRL 的 WebUI 打开本模块", "没有找到已安装模块", "Shell 有响应，但没读到 /data/adb/modules 下的 module.prop", "未检测到 Shell 桥接 · 演示数据", " 个模块可更新", "已连接 Shell（", "接口限流，版本取自发布页", "这个模块没有 README 文件。", "看不到说明：需要 KernelSU / MMRL 等 Shell 桥接才能读模块目录。", "没读到 README（可能没有该文件，或接口被限流）。", "外观", "主题", "浅色", "深色", "跟随系统", "字体", "字号", "语言", "系统默认", "衬线", "等宽", "圆体", "小", "标准", "大", "特大", "数据来源：", "下载保存到 ", "完成后可一键调起 ", "下载地址：", "更新源：", "未检测到 KernelSU / Magisk / APatch 的命令行", "已通过 ", "安装结果"];
+var I18N_VALS = {"zh-TW": ["模組中心", "已安裝", "可更新", "訂閱", "設定", "重新整理", "已重新整理", "新增模組", "輸入 GitHub 儲存庫連結以取得模組資訊", "取得並新增", "取消", "儲存", "清除", "知道了", "完成", "立即安裝", "移除", "下載更新", "下載", "儲存庫", "複製 updateJson", "開啟 Release", "更新說明", "在瀏覽器開啟 changelog", "重新偵測", "模組詳情", "功能說明（README）", "模組 ID", "版本號", "最新版本", "作者", "路徑", "描述", "模組版本", "下載目錄", "清華鏡像", "GitHub 直連", "GitHub API Token", "未設定", "已設定", "剩餘 ", " 次", "未登入限流 60 次/小時", "優先嘗試，失敗自動回退", "優先走清華鏡像，失敗自動回退 GitHub 直連", "直接走 GitHub 直連", "支援 github.com/owner/repo、owner/repo，或 update.json 連結 · 最多 999 個", "最多只能新增 ", " 個模組", "這個儲存庫已經在清單裡了", "這個更新來源已經在清單裡了", "連結格式不對，例如：", "取得失敗：", "取得失敗", "未知錯誤", "未知", "未知作者", "未知版本", "未命名模組", "未偵測", "未取得", "未宣告", "無", "已最新", "偵測失敗", "已停用", "已封存", "無更新來源", "錯誤", "更新來源正常", "有 Release", "新版本", "暫無 Release（", "最新 ", "正在下載", "正在取得…", "正在讀取…", "正在呼叫模組安裝程式，請稍候…", "準備中…", "模組已下載完成", "模組已下載完成，請問您是否要現在安裝？", "取消不會有任何動作，檔案會保留在下載目錄", "可以點「完成」關閉", "檔案仍然保留在下載目錄", "安裝中…", "安裝完成", "安裝完成，重新開機後生效", "安裝失敗", "大小：", "來源：", "儲存到：", "已複製", "已新增 ", "已移除 ", "已清除 Token", "Token 已儲存", "請先貼上 Token", "Token 格式看起來不對", "Token 無效或已過期，請到設定中更新", "這台機器上沒有可用的模組安裝程式，請到管理器中手動安裝上面這個檔案。", "沒有 Shell 橋接，無法自動安裝", "沒有 Shell 橋接，已改用瀏覽器下載", "下載失敗，改用瀏覽器開啟", "已交給瀏覽器開啟", "未連接 Shell，請用 KernelSU / APatch / MMRL 的 WebUI 開啟本模組", "沒有找到已安裝模組", "Shell 有回應，但沒讀到 /data/adb/modules 下的 module.prop", "未偵測到 Shell 橋接 · 示範資料", " 個模組可更新", "已連接 Shell（", "介面限流，版本取自發佈頁", "這個模組沒有 README 檔案。", "看不到說明：需要 KernelSU / MMRL 等 Shell 橋接才能讀取模組目錄。", "沒讀到 README（可能沒有該檔案，或介面被限流）。", "外觀", "主題", "淺色", "深色", "跟隨系統", "字型", "字級", "語言", "系統預設", "襯線", "等寬", "圓體", "小", "標準", "大", "特大", "資料來源：", "下載儲存到 ", "完成後可一鍵啟動 ", "下載位址：", "更新來源：", "未偵測到 KernelSU / Magisk / APatch 的命令列", "已透過 ", "安裝結果"], "en-US": ["Module center", "Installed", "Updates", "Sources", "Settings", "Refresh", "Refreshed", "Add module", "Paste a GitHub repo link to fetch module info", "Fetch and add", "Cancel", "Save", "Clear", "Got it", "Done", "Install now", "Remove", "Get update", "Download", "Repo", "Copy updateJson", "Open release", "Changelog", "Open changelog in browser", "Re-scan", "Module details", "About (README)", "Module ID", "Version", "Latest", "Author", "Path", "Description", "Module version", "Download folder", "TUNA mirror", "GitHub direct", "GitHub API token", "Not set", "Set", "Remaining ", " requests", "60 requests/hour without a token", "Try the mirror first, fall back automatically", "Mirror first, fall back to GitHub", "GitHub direct", "Accepts github.com/owner/repo, owner/repo, or an update.json link · up to 999", "You can add at most ", " modules", "This repo is already in the list", "This source is already in the list", "Bad link, for example: ", "Failed: ", "Failed", "Unknown error", "Unknown", "Unknown author", "Unknown version", "Unnamed module", "Not checked", "Not fetched", "Not declared", "None", "Up to date", "Check failed", "Disabled", "Archived", "No update source", "Error", "Source OK", "Has release", "New version", "No release (", "Latest ", "Downloading", "Fetching…", "Reading…", "Starting the module installer…", "Preparing…", "Download complete", "Download complete. Install it now?", "Cancel does nothing; the file stays in the download folder", "Tap Done to close", "The file stays in the download folder", "Installing…", "Installed", "Installed. Reboot to take effect.", "Install failed", "Size: ", "Source: ", "Saving to: ", "Copied", "Added ", "Removed ", "Token cleared", "Token saved", "Paste a token first", "That token format looks wrong", "Token invalid or expired, update it in Settings", "No module installer available. Install this file manually in your manager.", "No shell bridge, cannot auto-install", "No shell bridge, downloading in the browser instead", "Download failed, opening in the browser", "Opened in the browser", "No shell bridge. Open this WebUI from KernelSU / APatch / MMRL.", "No installed modules found", "Shell responded, but no module.prop under /data/adb/modules", "No shell bridge · demo data", " module(s) can update", "Shell connected (", "Rate-limited; version read from the release page", "This module has no README.", "Cannot read it: a shell bridge (KernelSU / MMRL) is required.", "No README (missing file, or the API is rate-limited).", "Appearance", "Theme", "Light", "Dark", "Follow system", "Font", "Text size", "Language", "System default", "Serif", "Monospace", "Rounded", "Small", "Normal", "Large", "Extra large", "Data from: ", "Saved to ", ", then install with one tap via ", "Download: ", "Source: ", "KernelSU / Magisk / APatch CLI not found", " via ", "Install result"], "en-GB": ["Module centre", "Installed", "Updates", "Sources", "Settings", "Refresh", "Refreshed", "Add module", "Paste a GitHub repo link to fetch module info", "Fetch and add", "Cancel", "Save", "Clear", "Got it", "Done", "Install now", "Remove", "Get update", "Download", "Repo", "Copy updateJson", "Open release", "Changelog", "Open changelog in browser", "Re-scan", "Module details", "About (README)", "Module ID", "Version", "Latest", "Author", "Path", "Description", "Module version", "Download folder", "TUNA mirror", "GitHub direct", "GitHub API token", "Not set", "Set", "Remaining ", " requests", "60 requests/hour without a token", "Try the mirror first, fall back automatically", "Mirror first, fall back to GitHub", "GitHub direct", "Accepts github.com/owner/repo, owner/repo, or an update.json link · up to 999", "You can add at most ", " modules", "This repo is already in the list", "This source is already in the list", "Bad link, for example: ", "Failed: ", "Failed", "Unknown error", "Unknown", "Unknown author", "Unknown version", "Unnamed module", "Not checked", "Not fetched", "Not declared", "None", "Up to date", "Check failed", "Disabled", "Archived", "No update source", "Error", "Source OK", "Has release", "New version", "No release (", "Latest ", "Downloading", "Fetching…", "Reading…", "Starting the module installer…", "Preparing…", "Download complete", "Download complete. Install it now?", "Cancel does nothing; the file stays in the download folder", "Tap Done to close", "The file stays in the download folder", "Installing…", "Installed", "Installed. Reboot to take effect.", "Install failed", "Size: ", "Source: ", "Saving to: ", "Copied", "Added ", "Removed ", "Token cleared", "Token saved", "Paste a token first", "That token format looks wrong", "Token invalid or expired, update it in Settings", "No module installer available. Install this file manually in your manager.", "No shell bridge, cannot auto-install", "No shell bridge, downloading in the browser instead", "Download failed, opening in the browser", "Opened in the browser", "No shell bridge. Open this WebUI from KernelSU / APatch / MMRL.", "No installed modules found", "Shell responded, but no module.prop under /data/adb/modules", "No shell bridge · demo data", " module(s) can update", "Shell connected (", "Rate-limited; version read from the release page", "This module has no README.", "Cannot read it: a shell bridge (KernelSU / MMRL) is required.", "No README (missing file, or the API is rate-limited).", "Appearance", "Theme", "Light", "Dark", "Follow system", "Font", "Text size", "Language", "System default", "Serif", "Monospace", "Rounded", "Small", "Normal", "Large", "Extra large", "Data from: ", "Saved to ", ", then install with one tap via ", "Download: ", "Source: ", "KernelSU / Magisk / APatch CLI not found", " via ", "Install result"], "ja": ["モジュールセンター", "インストール済み", "更新あり", "購読", "設定", "更新", "更新しました", "モジュールを追加", "GitHub リポジトリのリンクを入力して情報を取得", "取得して追加", "キャンセル", "保存", "クリア", "了解", "完了", "今すぐインストール", "削除", "更新をダウンロード", "ダウンロード", "リポジトリ", "updateJson をコピー", "Release を開く", "更新履歴", "changelog をブラウザで開く", "再スキャン", "モジュール詳細", "機能説明（README）", "モジュール ID", "バージョン", "最新バージョン", "作者", "パス", "説明", "モジュールのバージョン", "ダウンロード先", "清華ミラー", "GitHub 直結", "GitHub API トークン", "未設定", "設定済み", "残り ", " 回", "未ログイン時は 60 回/時間", "まずミラーを試し、失敗したら自動で切り替え", "ミラー優先、失敗時は GitHub 直結", "GitHub 直結", "github.com/owner/repo、owner/repo、update.json のリンクに対応 · 最大 999 件", "追加できるのは最大 ", " 件です", "このリポジトリは既に一覧にあります", "このソースは既に一覧にあります", "リンク形式が正しくありません。例：", "取得に失敗：", "取得に失敗", "不明なエラー", "不明", "不明な作者", "不明なバージョン", "名称未設定のモジュール", "未確認", "未取得", "未宣言", "なし", "最新です", "確認に失敗", "無効", "アーカイブ済み", "更新元なし", "エラー", "更新元は正常", "Release あり", "新しいバージョン", "Release なし（", "最新 ", "ダウンロード中", "取得中…", "読み込み中…", "モジュールインストーラを起動しています…", "準備中…", "ダウンロード完了", "ダウンロードが完了しました。今すぐインストールしますか？", "キャンセルしても何も起こりません。ファイルは保存されます", "「完了」で閉じられます", "ファイルはダウンロード先に残ります", "インストール中…", "インストール完了", "インストール完了。再起動で有効になります", "インストール失敗", "サイズ：", "取得元：", "保存先：", "コピーしました", "追加しました：", "削除しました：", "トークンをクリアしました", "トークンを保存しました", "先にトークンを貼り付けてください", "トークンの形式が正しくないようです", "トークンが無効か期限切れです。設定で更新してください", "この端末にはモジュールインストーラがありません。マネージャーで手動インストールしてください。", "Shell ブリッジがないため自動インストールできません", "Shell ブリッジがないためブラウザでダウンロードします", "ダウンロードに失敗したためブラウザで開きます", "ブラウザで開きました", "Shell 未接続です。KernelSU / APatch / MMRL の WebUI から開いてください", "インストール済みモジュールが見つかりません", "Shell は応答しましたが /data/adb/modules に module.prop がありません", "Shell ブリッジ未検出 · デモデータ", " 件更新可能", "Shell 接続済み（", "API 制限中のためリリースページから取得", "このモジュールには README がありません。", "表示できません：KernelSU / MMRL などの Shell ブリッジが必要です。", "README を読めませんでした（ファイルがないか API 制限）。", "外観", "テーマ", "ライト", "ダーク", "システムに従う", "フォント", "文字サイズ", "言語", "システム標準", "セリフ", "等幅", "丸ゴシック", "小", "標準", "大", "特大", "データ提供：", "保存先 ", "完了後ワンタップで ", "ダウンロード：", "更新元：", "KernelSU / Magisk / APatch のコマンドが見つかりません", "経由：", "インストール結果"], "ko": ["모듈 센터", "설치됨", "업데이트", "구독", "설정", "새로고침", "새로고침됨", "모듈 추가", "GitHub 저장소 링크를 입력해 정보 가져오기", "가져와서 추가", "취소", "저장", "지우기", "확인", "완료", "지금 설치", "삭제", "업데이트 다운로드", "다운로드", "저장소", "updateJson 복사", "Release 열기", "변경 사항", "브라우저에서 changelog 열기", "다시 검사", "모듈 상세", "기능 설명(README)", "모듈 ID", "버전", "최신", "작성자", "경로", "설명", "모듈 버전", "다운로드 폴더", "칭화 미러", "GitHub 직접", "GitHub API 토큰", "설정 안 됨", "설정됨", "남음 ", "회", "로그인 없이 시간당 60회", "미러 먼저, 실패 시 자동 대체", "미러 우선, 실패하면 GitHub 직접", "GitHub 직접", "github.com/owner/repo, owner/repo 또는 update.json 링크 지원 · 최대 999개", "최대 ", "개까지 추가할 수 있습니다", "이 저장소는 이미 목록에 있습니다", "이 소스는 이미 목록에 있습니다", "링크 형식이 잘못되었습니다. 예:", "실패: ", "실패", "알 수 없는 오류", "알 수 없음", "알 수 없는 작성자", "알 수 없는 버전", "이름 없는 모듈", "확인 안 됨", "가져오지 못함", "선언되지 않음", "없음", "최신 상태", "검사 실패", "비활성화됨", "보관됨", "업데이트 소스 없음", "오류", "소스 정상", "Release 있음", "새 버전", "Release 없음 (", "최신 ", "다운로드 중", "가져오는 중…", "읽는 중…", "모듈 설치 프로그램을 실행하는 중…", "준비 중…", "다운로드 완료", "다운로드가 완료되었습니다. 지금 설치할까요?", "취소해도 아무 일도 없으며 파일은 다운로드 폴더에 남습니다", "완료를 눌러 닫으세요", "파일은 다운로드 폴더에 남아 있습니다", "설치 중…", "설치 완료", "설치 완료. 재부팅하면 적용됩니다.", "설치 실패", "크기: ", "출처: ", "저장 위치: ", "복사됨", "추가됨: ", "삭제됨: ", "토큰을 지웠습니다", "토큰을 저장했습니다", "먼저 토큰을 붙여넣으세요", "토큰 형식이 올바르지 않은 것 같습니다", "토큰이 유효하지 않거나 만료되었습니다. 설정에서 갱신하세요.", "이 기기에는 모듈 설치 프로그램이 없습니다. 관리자 앱에서 직접 설치하세요.", "Shell 브리지가 없어 자동 설치할 수 없습니다", "Shell 브리지가 없어 브라우저로 다운로드합니다", "다운로드 실패, 브라우저로 엽니다", "브라우저에서 열었습니다", "Shell이 연결되지 않았습니다. KernelSU / APatch / MMRL의 WebUI에서 여세요.", "설치된 모듈을 찾지 못했습니다", "Shell은 응답했지만 /data/adb/modules에 module.prop이 없습니다", "Shell 브리지 없음 · 데모 데이터", "개 모듈 업데이트 가능", "Shell 연결됨 (", "API 제한 중, 버전은 릴리스 페이지에서 가져옴", "이 모듈에는 README가 없습니다.", "볼 수 없습니다: KernelSU / MMRL 같은 Shell 브리지가 필요합니다.", "README를 읽지 못했습니다(파일 없음 또는 API 제한).", "화면", "테마", "라이트", "다크", "시스템 설정 따르기", "글꼴", "글자 크기", "언어", "시스템 기본", "명조체", "고정폭", "둥근 글꼴", "작게", "보통", "크게", "아주 크게", "데이터 출처: ", "저장 위치 ", "완료 후 한 번에 실행: ", "다운로드: ", "소스: ", "KernelSU / Magisk / APatch 명령줄을 찾지 못했습니다", "경유: ", "설치 결과"], "fr": ["Centre de modules", "Installés", "Mises à jour", "Sources", "Réglages", "Actualiser", "Actualisé", "Ajouter un module", "Collez un lien de dépôt GitHub pour récupérer les infos", "Récupérer et ajouter", "Annuler", "Enregistrer", "Effacer", "Compris", "Terminé", "Installer maintenant", "Retirer", "Télécharger la mise à jour", "Télécharger", "Dépôt", "Copier updateJson", "Ouvrir la release", "Nouveautés", "Ouvrir le changelog dans le navigateur", "Relancer le scan", "Détails du module", "Description (README)", "ID du module", "Version", "Dernière", "Auteur", "Chemin", "Description", "Version du module", "Dossier de téléchargement", "Miroir TUNA", "GitHub direct", "Jeton d'API GitHub", "Non défini", "Défini", "Restant : ", " requêtes", "60 requêtes/heure sans jeton", "Miroir d'abord, repli automatique", "Miroir d'abord, repli sur GitHub", "Via GitHub", "Accepte github.com/owner/repo, owner/repo ou un lien update.json · jusqu'à 999", "Maximum ", " modules", "Ce dépôt est déjà dans la liste", "Cette source est déjà dans la liste", "Lien invalide, par exemple : ", "Échec : ", "Échec", "Erreur inconnue", "Inconnu", "Auteur inconnu", "Version inconnue", "Module sans nom", "Non vérifié", "Non récupéré", "Non déclaré", "Aucun", "À jour", "Vérification échouée", "Désactivé", "Archivé", "Aucune source", "Erreur", "Source OK", "Release disponible", "Nouvelle version", "Aucune release (", "Dernière ", "Téléchargement", "Récupération…", "Lecture…", "Lancement de l'installeur…", "Préparation…", "Téléchargement terminé", "Téléchargement terminé. Installer maintenant ?", "Annuler ne change rien ; le fichier reste dans le dossier", "Appuyez sur « Terminé » pour fermer", "Le fichier reste dans le dossier de téléchargement", "Installation…", "Installé", "Installé. Redémarrez pour appliquer.", "Échec de l'installation", "Taille : ", "Source : ", "Enregistré dans : ", "Copié", "Ajouté : ", "Retiré : ", "Jeton effacé", "Jeton enregistré", "Collez d'abord un jeton", "Le format du jeton semble incorrect", "Jeton invalide ou expiré, mettez-le à jour dans Réglages", "Aucun installeur disponible. Installez ce fichier manuellement dans votre gestionnaire.", "Pas de pont shell, installation automatique impossible", "Pas de pont shell, téléchargement via le navigateur", "Échec du téléchargement, ouverture dans le navigateur", "Ouvert dans le navigateur", "Pas de pont shell. Ouvrez cette WebUI depuis KernelSU / APatch / MMRL.", "Aucun module installé trouvé", "Le shell répond, mais aucun module.prop dans /data/adb/modules", "Pas de pont shell · données de démo", " module(s) à mettre à jour", "Shell connecté (", "API limitée ; version lue sur la page de release", "Ce module n'a pas de README.", "Illisible : un pont shell (KernelSU / MMRL) est requis.", "README introuvable (absent ou API limitée).", "Apparence", "Thème", "Clair", "Sombre", "Suivre le système", "Police", "Taille du texte", "Langue", "Par défaut", "Serif", "Monospace", "Arrondie", "Petite", "Normale", "Grande", "Très grande", "Données : ", "Enregistré dans ", ", puis installer en un geste via ", "Téléchargement : ", "Source : ", "CLI KernelSU / Magisk / APatch introuvable", " via ", "Résultat de l'installation"], "de": ["Modulzentrum", "Installiert", "Updates", "Quellen", "Einstellungen", "Aktualisieren", "Aktualisiert", "Modul hinzufügen", "GitHub-Repo-Link einfügen, um Modulinfos zu laden", "Laden und hinzufügen", "Abbrechen", "Speichern", "Löschen", "Verstanden", "Fertig", "Jetzt installieren", "Entfernen", "Update laden", "Herunterladen", "Repo", "updateJson kopieren", "Release öffnen", "Änderungen", "Changelog im Browser öffnen", "Neu prüfen", "Moduldetails", "Beschreibung (README)", "Modul-ID", "Version", "Neueste", "Autor", "Pfad", "Beschreibung", "Modulversion", "Downloadordner", "TUNA-Mirror", "GitHub direkt", "GitHub-API-Token", "Nicht gesetzt", "Gesetzt", "Übrig ", " Anfragen", "60 Anfragen/Stunde ohne Token", "Erst Mirror, dann automatisch Fallback", "Mirror zuerst, dann GitHub direkt", "Direkt über GitHub", "Akzeptiert github.com/owner/repo, owner/repo oder update.json · bis 999", "Maximal ", " Module möglich", "Dieses Repo ist bereits in der Liste", "Diese Quelle ist bereits in der Liste", "Ungültiger Link, z. B. ", "Fehlgeschlagen: ", "Fehlgeschlagen", "Unbekannter Fehler", "Unbekannt", "Unbekannter Autor", "Unbekannte Version", "Unbenanntes Modul", "Nicht geprüft", "Nicht geladen", "Nicht angegeben", "Keine", "Aktuell", "Prüfung fehlgeschlagen", "Deaktiviert", "Archiviert", "Keine Update-Quelle", "Fehler", "Quelle OK", "Release vorhanden", "Neue Version", "Kein Release (", "Neueste ", "Wird geladen", "Wird geladen…", "Wird gelesen…", "Modulinstaller wird gestartet…", "Vorbereitung…", "Download fertig", "Download fertig. Jetzt installieren?", "Abbrechen ändert nichts; die Datei bleibt im Downloadordner", "Zum Schließen „Fertig“ tippen", "Die Datei bleibt im Downloadordner", "Wird installiert…", "Installiert", "Installiert. Neustart zum Aktivieren.", "Installation fehlgeschlagen", "Größe: ", "Quelle: ", "Speichern unter: ", "Kopiert", "Hinzugefügt: ", "Entfernt: ", "Token gelöscht", "Token gespeichert", "Zuerst ein Token einfügen", "Token-Format sieht falsch aus", "Token ungültig oder abgelaufen, bitte in den Einstellungen erneuern", "Kein Modulinstaller vorhanden. Die Datei bitte im Manager manuell installieren.", "Keine Shell-Bridge, keine automatische Installation", "Keine Shell-Bridge, Download im Browser", "Download fehlgeschlagen, wird im Browser geöffnet", "Im Browser geöffnet", "Keine Shell-Bridge. Diese WebUI über KernelSU / APatch / MMRL öffnen.", "Keine installierten Module gefunden", "Shell antwortet, aber keine module.prop unter /data/adb/modules", "Keine Shell-Bridge · Demodaten", " Modul(e) aktualisierbar", "Shell verbunden (", "Rate-Limit; Version von der Release-Seite", "Dieses Modul hat keine README.", "Nicht lesbar: Shell-Bridge (KernelSU / MMRL) erforderlich.", "Keine README (fehlt oder API-Limit).", "Darstellung", "Design", "Hell", "Dunkel", "System folgen", "Schriftart", "Schriftgröße", "Sprache", "Systemstandard", "Serif", "Monospace", "Rund", "Klein", "Normal", "Groß", "Sehr groß", "Daten von: ", "Gespeichert in ", ", dann mit einem Tipp installieren über ", "Download: ", "Quelle: ", "KernelSU / Magisk / APatch CLI nicht gefunden", " über ", "Installationsergebnis"], "ru": ["Центр модулей", "Установлено", "Обновления", "Источники", "Настройки", "Обновить", "Обновлено", "Добавить модуль", "Вставьте ссылку на репозиторий GitHub", "Получить и добавить", "Отмена", "Сохранить", "Очистить", "Понятно", "Готово", "Установить сейчас", "Удалить", "Скачать обновление", "Скачать", "Репозиторий", "Копировать updateJson", "Открыть релиз", "Изменения", "Открыть changelog в браузере", "Проверить снова", "Детали модуля", "Описание (README)", "ID модуля", "Версия", "Последняя", "Автор", "Путь", "Описание", "Версия модуля", "Папка загрузок", "Зеркало TUNA", "GitHub напрямую", "Токен GitHub API", "Не задан", "Задан", "Осталось: ", " запросов", "60 запросов/час без токена", "Сначала зеркало, затем резерв", "Зеркало, затем GitHub напрямую", "Только GitHub", "Поддерживает github.com/owner/repo, owner/repo или ссылку update.json · до 999", "Можно добавить не более ", " модулей", "Этот репозиторий уже в списке", "Этот источник уже в списке", "Неверная ссылка, например: ", "Ошибка: ", "Ошибка", "Неизвестная ошибка", "Неизвестно", "Неизвестный автор", "Неизвестная версия", "Модуль без имени", "Не проверено", "Не получено", "Не указано", "Нет", "Актуально", "Проверка не удалась", "Отключено", "В архиве", "Нет источника обновлений", "Ошибка", "Источник в порядке", "Есть релиз", "Новая версия", "Нет релиза (", "Последняя ", "Загрузка", "Получение…", "Чтение…", "Запуск установщика…", "Подготовка…", "Загрузка завершена", "Загрузка завершена. Установить сейчас?", "Отмена ничего не делает; файл останется в папке загрузок", "Нажмите «Готово», чтобы закрыть", "Файл остался в папке загрузок", "Установка…", "Установлено", "Установлено. Перезагрузите устройство.", "Ошибка установки", "Размер: ", "Источник: ", "Сохраняется в: ", "Скопировано", "Добавлено: ", "Удалено: ", "Токен очищен", "Токен сохранён", "Сначала вставьте токен", "Похоже, формат токена неверен", "Токен недействителен или истёк, обновите его в настройках", "Установщик модулей недоступен. Установите файл вручную в менеджере.", "Нет моста оболочки, автоустановка невозможна", "Нет моста оболочки, скачивание в браузере", "Ошибка загрузки, открываю в браузере", "Открыто в браузере", "Нет моста оболочки. Откройте этот WebUI в KernelSU / APatch / MMRL.", "Установленные модули не найдены", "Оболочка отвечает, но module.prop в /data/adb/modules нет", "Нет моста оболочки · демо-данные", " модулей можно обновить", "Оболочка подключена (", "Лимит API; версия взята со страницы релиза", "У этого модуля нет README.", "Не читается: нужен мост оболочки (KernelSU / MMRL).", "README не прочитан (нет файла или лимит API).", "Оформление", "Тема", "Светлая", "Тёмная", "Как в системе", "Шрифт", "Размер текста", "Язык", "Системный", "С засечками", "Моноширинный", "Округлый", "Мелкий", "Обычный", "Крупный", "Очень крупный", "Данные: ", "Сохраняется в ", ", затем установка одним нажатием через ", "Загрузка: ", "Источник: ", "KernelSU / Magisk / APatch CLI не найдена", " через ", "Результат установки"], "es": ["Centro de módulos", "Instalados", "Actualizaciones", "Fuentes", "Ajustes", "Actualizar", "Actualizado", "Añadir módulo", "Pega un enlace de repositorio de GitHub", "Obtener y añadir", "Cancelar", "Guardar", "Borrar", "Entendido", "Hecho", "Instalar ahora", "Quitar", "Descargar actualización", "Descargar", "Repositorio", "Copiar updateJson", "Abrir release", "Novedades", "Abrir changelog en el navegador", "Volver a escanear", "Detalles del módulo", "Descripción (README)", "ID del módulo", "Versión", "Última", "Autor", "Ruta", "Descripción", "Versión del módulo", "Carpeta de descargas", "Espejo TUNA", "GitHub directo", "Token de API de GitHub", "Sin definir", "Definido", "Restante: ", " peticiones", "60 peticiones/hora sin token", "Primero el espejo, luego vuelta atrás", "Espejo primero, luego GitHub directo", "Directo por GitHub", "Admite github.com/owner/repo, owner/repo o un enlace update.json · hasta 999", "Máximo ", " módulos", "Este repositorio ya está en la lista", "Esta fuente ya está en la lista", "Enlace incorrecto, por ejemplo: ", "Error: ", "Error", "Error desconocido", "Desconocido", "Autor desconocido", "Versión desconocida", "Módulo sin nombre", "Sin comprobar", "Sin obtener", "No declarado", "Ninguno", "Actualizado", "Comprobación fallida", "Desactivado", "Archivado", "Sin fuente de actualización", "Error", "Fuente correcta", "Con release", "Nueva versión", "Sin release (", "Última ", "Descargando", "Obteniendo…", "Leyendo…", "Iniciando el instalador…", "Preparando…", "Descarga completa", "Descarga completa. ¿Instalar ahora?", "Cancelar no hace nada; el archivo se queda en la carpeta", "Toca «Hecho» para cerrar", "El archivo sigue en la carpeta de descargas", "Instalando…", "Instalado", "Instalado. Reinicia para aplicar.", "Fallo de instalación", "Tamaño: ", "Origen: ", "Se guarda en: ", "Copiado", "Añadido: ", "Quitado: ", "Token borrado", "Token guardado", "Pega primero un token", "El formato del token no parece correcto", "Token no válido o caducado, actualízalo en Ajustes", "No hay instalador disponible. Instala el archivo manualmente en tu gestor.", "Sin puente de shell, no se puede instalar automáticamente", "Sin puente de shell, se descarga en el navegador", "Fallo de descarga, se abre en el navegador", "Abierto en el navegador", "Sin puente de shell. Abre esta WebUI desde KernelSU / APatch / MMRL.", "No se encontraron módulos instalados", "El shell responde, pero no hay module.prop en /data/adb/modules", "Sin puente de shell · datos de demo", " módulo(s) actualizables", "Shell conectado (", "Límite de API; versión tomada de la página del release", "Este módulo no tiene README.", "No se puede leer: hace falta un puente de shell (KernelSU / MMRL).", "README no leído (falta el archivo o límite de API).", "Apariencia", "Tema", "Claro", "Oscuro", "Seguir al sistema", "Fuente", "Tamaño del texto", "Idioma", "Predeterminada", "Con serifa", "Monoespaciada", "Redondeada", "Pequeño", "Normal", "Grande", "Muy grande", "Datos de: ", "Se guarda en ", ", luego instalar con un toque mediante ", "Descarga: ", "Fuente: ", "No se encontró la CLI de KernelSU / Magisk / APatch", " mediante ", "Resultado de la instalación"], "it": ["Centro moduli", "Installati", "Aggiornamenti", "Sorgenti", "Impostazioni", "Aggiorna", "Aggiornato", "Aggiungi modulo", "Incolla un link di repository GitHub", "Recupera e aggiungi", "Annulla", "Salva", "Cancella", "Ho capito", "Fatto", "Installa ora", "Rimuovi", "Scarica aggiornamento", "Scarica", "Repository", "Copia updateJson", "Apri release", "Note di rilascio", "Apri il changelog nel browser", "Riscansiona", "Dettagli modulo", "Descrizione (README)", "ID modulo", "Versione", "Ultima", "Autore", "Percorso", "Descrizione", "Versione modulo", "Cartella download", "Mirror TUNA", "GitHub diretto", "Token API GitHub", "Non impostato", "Impostato", "Rimanenti: ", " richieste", "60 richieste/ora senza token", "Prima il mirror, poi fallback automatico", "Mirror prima, poi GitHub diretto", "Solo GitHub", "Accetta github.com/owner/repo, owner/repo o un link update.json · fino a 999", "Massimo ", " moduli", "Questo repository è già in elenco", "Questa sorgente è già in elenco", "Link non valido, ad esempio: ", "Errore: ", "Errore", "Errore sconosciuto", "Sconosciuto", "Autore sconosciuto", "Versione sconosciuta", "Modulo senza nome", "Non verificato", "Non recuperato", "Non dichiarato", "Nessuno", "Aggiornato", "Verifica non riuscita", "Disattivato", "Archiviato", "Nessuna sorgente", "Errore", "Sorgente OK", "Release presente", "Nuova versione", "Nessuna release (", "Ultima ", "Download in corso", "Recupero…", "Lettura…", "Avvio dell'installer…", "Preparazione…", "Download completato", "Download completato. Installare ora?", "Annullare non fa nulla; il file resta nella cartella", "Tocca «Fatto» per chiudere", "Il file resta nella cartella dei download", "Installazione…", "Installato", "Installato. Riavvia per applicare.", "Installazione non riuscita", "Dimensione: ", "Origine: ", "Salvato in: ", "Copiato", "Aggiunto: ", "Rimosso: ", "Token cancellato", "Token salvato", "Incolla prima un token", "Il formato del token sembra errato", "Token non valido o scaduto, aggiornalo nelle Impostazioni", "Nessun installer disponibile. Installa il file manualmente nel gestore.", "Nessun bridge shell, installazione automatica impossibile", "Nessun bridge shell, download dal browser", "Download non riuscito, apro nel browser", "Aperto nel browser", "Nessun bridge shell. Apri questa WebUI da KernelSU / APatch / MMRL.", "Nessun modulo installato", "La shell risponde, ma nessun module.prop in /data/adb/modules", "Nessun bridge shell · dati demo", " modulo/i aggiornabili", "Shell connessa (", "API limitata; versione dalla pagina della release", "Questo modulo non ha un README.", "Non leggibile: serve un bridge shell (KernelSU / MMRL).", "README non letto (file assente o API limitata).", "Aspetto", "Tema", "Chiaro", "Scuro", "Segui il sistema", "Carattere", "Dimensione testo", "Lingua", "Predefinito", "Con grazie", "Monospazio", "Arrotondato", "Piccolo", "Normale", "Grande", "Molto grande", "Dati da: ", "Salvato in ", ", poi installa con un tocco tramite ", "Download: ", "Sorgente: ", "CLI di KernelSU / Magisk / APatch non trovata", " tramite ", "Esito installazione"], "pt-BR": ["Central de módulos", "Instalados", "Atualizações", "Fontes", "Configurações", "Atualizar", "Atualizado", "Adicionar módulo", "Cole um link de repositório do GitHub", "Buscar e adicionar", "Cancelar", "Salvar", "Limpar", "Entendi", "Concluir", "Instalar agora", "Remover", "Baixar atualização", "Baixar", "Repositório", "Copiar updateJson", "Abrir release", "Notas da versão", "Abrir changelog no navegador", "Verificar de novo", "Detalhes do módulo", "Descrição (README)", "ID do módulo", "Versão", "Mais recente", "Autor", "Caminho", "Descrição", "Versão do módulo", "Pasta de download", "Espelho TUNA", "GitHub direto", "Token da API do GitHub", "Não definido", "Definido", "Restante: ", " requisições", "60 requisições/hora sem token", "Espelho primeiro, depois fallback", "Espelho primeiro, depois GitHub direto", "Somente GitHub", "Aceita github.com/owner/repo, owner/repo ou um link update.json · até 999", "Máximo de ", " módulos", "Este repositório já está na lista", "Esta fonte já está na lista", "Link inválido, por exemplo: ", "Falhou: ", "Falhou", "Erro desconhecido", "Desconhecido", "Autor desconhecido", "Versão desconhecida", "Módulo sem nome", "Não verificado", "Não obtido", "Não declarado", "Nenhum", "Atualizado", "Verificação falhou", "Desativado", "Arquivado", "Sem fonte de atualização", "Erro", "Fonte OK", "Tem release", "Nova versão", "Sem release (", "Mais recente ", "Baixando", "Obtendo…", "Lendo…", "Iniciando o instalador de módulos…", "Preparando…", "Download concluído", "Download concluído. Instalar agora?", "Cancelar não faz nada; o arquivo fica na pasta de download", "Toque em «Concluir» para fechar", "O arquivo permanece na pasta de download", "Instalando…", "Instalado", "Instalado. Reinicie para aplicar.", "Falha na instalação", "Tamanho: ", "Origem: ", "Salvando em: ", "Copiado", "Adicionado: ", "Removido: ", "Token apagado", "Token salvo", "Cole um token primeiro", "O formato do token parece errado", "Token inválido ou expirado, atualize nas Configurações", "Nenhum instalador disponível. Instale o arquivo manualmente no gerenciador.", "Sem ponte de shell, não é possível instalar automaticamente", "Sem ponte de shell, baixando pelo navegador", "Falha no download, abrindo no navegador", "Aberto no navegador", "Sem ponte de shell. Abra esta WebUI pelo KernelSU / APatch / MMRL.", "Nenhum módulo instalado encontrado", "O shell respondeu, mas não há module.prop em /data/adb/modules", "Sem ponte de shell · dados de demonstração", " módulo(s) podem ser atualizados", "Shell conectado (", "API limitada; versão lida da página da release", "Este módulo não tem README.", "Não é possível ler: precisa de uma ponte de shell (KernelSU / MMRL).", "README não lido (arquivo ausente ou API limitada).", "Aparência", "Tema", "Claro", "Escuro", "Seguir o sistema", "Fonte", "Tamanho do texto", "Idioma", "Padrão do sistema", "Com serifa", "Monoespaçada", "Arredondada", "Pequeno", "Normal", "Grande", "Muito grande", "Dados de: ", "Salvo em ", ", depois instale com um toque via ", "Download: ", "Fonte: ", "CLI do KernelSU / Magisk / APatch não encontrada", " via ", "Resultado da instalação"], "la": ["Centrum modulorum", "Installata", "Renovationes", "Fontes", "Optiones", "Renovare", "Renovatum", "Modulum addere", "Inserere nexum repositorii GitHub", "Petere et addere", "Abrogare", "Servare", "Purgare", "Intellexi", "Perfectum", "Nunc installare", "Removere", "Renovationem deponere", "Deponere", "Repositorium", "updateJson exscribere", "Release aperire", "Notae renovationis", "Changelog in navigatro aperire", "Iterum inspicere", "Singula moduli", "Descriptio (README)", "ID moduli", "Versio", "Novissima", "Auctor", "Iter", "Descriptio", "Versio moduli", "Scrinium depositorium", "Speculum TUNA", "GitHub directe", "Signum API GitHub", "Non statutum", "Statutum", "Reliqua: ", " postulationes", "60 postulationes per horam sine signo", "Speculum primum, deinde receptus", "Speculum primum, deinde GitHub directe", "GitHub directe", "Accipit github.com/owner/repo, owner/repo vel nexum update.json · usque 999", "Adicere licet non plus ", " modulos", "Hoc repositorium iam in indice est", "Hic fons iam in indice est", "Nexus malus, exempli gratia: ", "Defecit: ", "Defecit", "Error ignotus", "Ignotum", "Auctor ignotus", "Versio ignota", "Modulus sine nomine", "Non inspectum", "Non petitum", "Non declaratum", "Nullum", "Recens", "Inspectio defecit", "Inactivum", "Archivatum", "Fons renovationis nullus", "Error", "Fons sanus", "Release est", "Nova versio", "Nulla release (", "Novissima ", "Deponitur", "Petitur…", "Legitur…", "Installer moduli incipitur…", "Praeparatur…", "Depositio perfecta", "Depositio perfecta. Nunc installare vis?", "Abrogatio nihil facit; fasciculus in scrinio manet", "Tange «Perfectum» ut claudas", "Fasciculus in scrinio depositorio manet", "Installatur…", "Installatum", "Installatum. Machinam rursus incipe.", "Installatio defecit", "Magnitudo: ", "Origo: ", "Servatur in: ", "Exscriptum", "Additum: ", "Remotum: ", "Signum purgatum", "Signum servatum", "Prius signum inserere", "Forma signi mala videtur", "Signum invalidum vel vetustum, in Optionibus renovas", "Installer moduli deest. Fasciculum in administro manu installa.", "Pons testae deest, installatio automatica non potest", "Pons testae deest, in navigatro deponitur", "Depositio defecit, in navigatro aperitur", "In navigatro apertum", "Pons testae deest. Hoc WebUI ex KernelSU / APatch / MMRL aperi.", "Nulli moduli installati inventi", "Testa respondit, sed module.prop in /data/adb/modules deest", "Pons testae non inventus · data exempli", " moduli renovabiles", "Testa conexa (", "API limitata; versio ex pagina release", "Hic modulus README non habet.", "Legi non potest: ponte testae opus est (KernelSU / MMRL).", "README non lectum (fasciculus deest vel API limitata).", "Species", "Thema", "Lucida", "Obscura", "Systema sequi", "Typus litterarum", "Magnitudo textus", "Lingua", "Systema praedefinitum", "Serif", "Monospatium", "Rotundum", "Parvum", "Normale", "Magnum", "Maximum", "Data ex: ", "Servatur in ", ", deinde uno tactu installa per ", "Depositio: ", "Fons: ", "Mandatum KernelSU / Magisk / APatch non inventum", " per ", "Eventus installationis"]};
+var I18N_LANGS = [["zh-CN", "简体中文"], ["zh-TW", "繁體中文"], ["en-US", "English (US)"], ["en-GB", "English (UK)"], ["ja", "日本語"], ["ko", "한국어"], ["fr", "Français"], ["de", "Deutsch"], ["ru", "Русский"], ["es", "Español"], ["it", "Italiano"], ["pt-BR", "Português (BR)"], ["la", "Latina"]];
+
+var i18nLang = 'zh-CN', i18nMap = null, i18nRe = null, i18nLocalizing = false;
+
+function i18nEsc(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+function buildI18n(lang) {
+  i18nLang = lang || 'zh-CN';
+  i18nMap = {};
+  var en = I18N_VALS['en-US'] || [];
+  var cur = I18N_VALS[i18nLang] || null;
+  for (var i = 0; i < I18N_KEYS.length; i++) {
+    var k = I18N_KEYS[i], v = null;
+    if (i18nLang === 'zh-CN') v = k;
+    else {
+      if (cur && cur[i] != null && cur[i] !== '') v = cur[i];
+      else if (en[i] != null && en[i] !== '') v = en[i];
+      else v = k;
+    }
+    i18nMap[k] = v;
+  }
+  if (i18nLang === 'zh-CN') { i18nRe = null; return; }
+  var list = I18N_KEYS.filter(function (k) { return k.length >= 2; })
+    .sort(function (a, b) { return b.length - a.length; });
+  i18nRe = new RegExp(list.map(i18nEsc).join('|'), 'g');
+}
+
+function i18nText(s) {
+  if (!i18nMap || i18nLang === 'zh-CN' || !s) return s;
+  var m = /^(\s*)([\s\S]*?)(\s*)$/.exec(s);
+  var lead = m[1], core = m[2], tail = m[3];
+  if (!core) return s;
+  if (i18nMap[core] != null && i18nMap[core] !== core) return lead + i18nMap[core] + tail;
+  if (i18nRe && /[\u4e00-\u9fff]/.test(core)) {
+    return lead + core.replace(i18nRe, function (k) {
+      return i18nMap[k] != null ? i18nMap[k] : k;
+    }) + tail;
+  }
+  return s;
+}
+
+function i18nDate(s) {
+  if (i18nLang === 'zh-CN') return s;
+  return String(s).replace(/(\d+)\s*月\s*(\d+)\s*日/g, '$1/$2')
+                  .replace(/(\d+)\s*月/g, '$1');
+}
+
+function restoreTree(root) {
+  if (!root || !root.querySelectorAll) return;
+  var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+  var n;
+  while ((n = walker.nextNode())) {
+    if (n.__src != null && n.nodeValue !== n.__src) n.nodeValue = n.__src;
+  }
+}
+
+function localizeTree(root) {
+  if (!root || i18nLang === 'zh-CN' || i18nLocalizing) return;
+  i18nLocalizing = true;
+  try {
+    var nodes = [];
+    if (root.nodeType === 3) nodes.push(root);
+    else if (root.querySelectorAll) {
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      var n;
+      while ((n = walker.nextNode())) nodes.push(n);
+    }
+    for (var i = 0; i < nodes.length; i++) {
+      var v = nodes[i].nodeValue;
+      if (!v || !/[\u4e00-\u9fff]/.test(v)) continue;
+      if (nodes[i].__src == null) nodes[i].__src = v;
+      var nv = i18nText(i18nDate(v));
+      if (nv !== v) nodes[i].nodeValue = nv;
+    }
+    var els = root.querySelectorAll ? root.querySelectorAll('[placeholder],[title],[aria-label]') : [];
+    for (var j = 0; j < els.length; j++) {
+      ['placeholder', 'title', 'aria-label'].forEach(function (a) {
+        var v = els[j].getAttribute(a);
+        if (v && /[\u4e00-\u9fff]/.test(v)) els[j].setAttribute(a, i18nText(v));
+      });
+    }
+  } catch (e) { /* 忽略 */ }
+  i18nLocalizing = false;
+}
+
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  var API = 'https://api.github.com';
+  var MAX_SUBS = 999;
+  var LS_SUBS = 'apm.subs.v1';
+  var LS_CACHE = 'apm.cache.v1';
+  var CACHE_TTL = 10 * 60 * 1000;
+  var AUTO_CHECK_MS = 5 * 60 * 1000;         // 自动监测间隔
+  var SFA_PKG = 'io.nekohasekai.sfa';
+  var SFA_ACTIVITY = 'io.nekohasekai.sfa.compose.MainActivity';
+  var LSPOSED_UPDATE_JSON = 'https://lsposed.zip/update.json';
+  var LSPOSED_CHANGELOG = 'https://lsposed.zip/changelog.md';
+
+  // 预置模块：四个常用模块，装好即有
+  // LSPosed 已不在 GitHub 发版，官方更新源是 lsposed.zip 的 update.json
+  var SEED = [
+    { type: 'updatejson', url: LSPOSED_UPDATE_JSON, name: 'LSPosed', tag: 'Xposed 框架',
+      changelog: LSPOSED_CHANGELOG },
+    { type: 'github', owner: 'Dr-TSNG',   repo: 'ZygiskNext', tag: 'Zygisk 提供者' },
+    { type: 'github', owner: 'frknkrc44', repo: 'HMA-OSS',    tag: '隐藏应用列表' },
+    { type: 'github', owner: 'maxsteeel', repo: 'nomount',    tag: '隐藏挂载痕迹' }
+  ];
+
+  function subKey(s) {
+    return s.type === 'updatejson' ? String(s.url) : (s.owner + '/' + s.repo).toLowerCase();
+  }
+
+  var state = {
+    bridge: null,        // 'ksu' | 'mmrl' | null
+    tab: 'installed',
+    installed: [],
+    subs: [],
+    cache: {},
+    pending: null,
+    shellInfo: '',
+    curlAllow: 0,
+    readmeCache: null,
+    execApi: null,
+    execMode: '',
+    execChecked: false,
+    execOk: false,
+    execLog: [],
+    token: '',
+    loaded: { installed: false, subs: false },
+    busy: false,
+    autoBusy: false,
+    autoLastRun: 0,
+    autoTimer: null
+  };
+
+  var $ = function (s) { return document.querySelector(s); };
+  window.__apm = state;   // 调试用：控制台可看扫描/桥接状态
+
+  function showErr(msg) {
+    try {
+      var b = document.getElementById('errbar');
+      if (!b) {
+        b = document.createElement('div');
+        b.id = 'errbar';
+        b.className = 'errbar';
+        document.body.appendChild(b);
+      }
+      b.textContent = '页面报错：' + String(msg).slice(0, 160);
+    } catch (e) { /* 忽略 */ }
+  }
+  window.addEventListener('error', function (e) {
+    showErr((e && e.message) || '脚本错误');
+  });
+  window.addEventListener('unhandledrejection', function (e) {
+    var r = e && e.reason;
+    showErr((r && (r.message || r)) || 'Promise 未处理');
+  });
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  /* ---------------- toast ---------------- */
+  var toastTimer;
+  function toast(msg) {
+    var el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
+  }
+
+  /* ---------------- shell bridge ---------------- */
+  function norm(r) {
+    if (r == null) return '';
+    if (typeof r === 'string') return r;
+    if (typeof r === 'object') {
+      var keys = ['stdout', 'output', 'out', 'result', 'data', 'text', 'message', 'msg'];
+      for (var i = 0; i < keys.length; i++) {
+        if (r[keys[i]] != null && typeof r[keys[i]] !== 'object') return String(r[keys[i]]);
+      }
+      return '';
+    }
+    return String(r);
+  }
+
+  /* ---------------- shell 桥接 ----------------
+     各家 WebUI 的 exec 形态不一：有的返回字符串，有的返回 Promise，
+     有的回调，有的只接受 (cmd, options, cb)。先用 echo 探一次，
+     认准可用的那一组并记住，之后所有命令都走它。            */
+
+  var EXEC_MODES = ['plain', 'cb', 'opts', 'optsStr'];
+
+  function tryExec(api, cmd, mode, ms) {
+    return new Promise(function (resolve) {
+      var settled = false, timer = null;
+      function fin(v) {
+        if (settled) return;
+        settled = true;
+        if (timer) clearTimeout(timer);
+        resolve(v);
+      }
+      function from(v) {
+        if (v == null) return fin('');
+        if (typeof v === 'object') return fin(norm(v));
+        fin(String(v));
+      }
+      var cb = function (a, b, c) {
+        // 兼容 cb(stdout) 与 cb(errno, stdout, stderr)
+        if (c !== undefined || typeof a === 'number') return fin(b == null ? '' : String(b));
+        from(a);
+      };
+      timer = setTimeout(function () { fin(''); }, ms || 1500);
+      var r;
+      try {
+        if (mode === 'cb') r = api(cmd, cb);
+        else if (mode === 'opts') r = api(cmd, { cwd: '/' }, cb);
+        else if (mode === 'optsStr') r = api(cmd, '{"cwd":"/"}', cb);
+        else r = api(cmd);
+      } catch (e) { return fin(''); }
+      if (r && typeof r.then === 'function') {
+        r.then(from, function () { fin(''); });
+      } else if (typeof r === 'string' || typeof r === 'number') {
+        from(r);
+      } else if (r && typeof r === 'object' && norm(r)) {
+        // 有些桥接直接返回 {stdout:...}；其它对象（比如定时器句柄）忽略，等回调
+        from(r);
+      }
+      // 剩下情况：等回调触发，或到超时为止
+    });
+  }
+
+  function shellApis() {
+    var list = [];
+    function add(name) {
+      list.push({
+        name: name,
+        exec: function () { return window[name].exec.apply(window[name], arguments); }
+      });
+    }
+    ['ksu', 'kernelsu', 'apatch', 'mmrl'].forEach(function (n) {
+      if (window[n] && typeof window[n].exec === 'function') add(n);
+    });
+    return list;
+  }
+
+  // 探针：哪种 api + 哪种调用方式真的能执行命令
+  async function ensureExec(force) {
+    if (state.execOk && state.execApi) return true;
+    var now = Date.now();
+    if (!force) {
+      // 桥接可能注入得比较晚：失败后允许隔一会儿重试，但别无限重试
+      if (now - (state.execTryAt || 0) < 800) return false;
+      if ((state.execTries || 0) >= 8) return false;
+    }
+    state.execTryAt = now;
+    state.execTries = (state.execTries || 0) + 1;
+    state.execLog = [];
+    var apis = shellApis();
+    for (var a = 0; a < apis.length; a++) {
+      for (var m = 0; m < EXEC_MODES.length; m++) {
+        var out = await tryExec(apis[a].exec, 'echo @@APMOK', EXEC_MODES[m], 900);
+        var label = apis[a].name + '.' + EXEC_MODES[m];
+        state.execLog.push(label + ' → ' + (out === '' ? '空' : JSON.stringify(String(out).slice(0, 40))));
+        if (out && String(out).indexOf('@@APMOK') >= 0) {
+          state.execApi = apis[a];
+          state.execMode = EXEC_MODES[m];
+          state.execOk = true;
+          state.execLog.push('选用 ' + label);
+          return true;
+        }
+      }
+    }
+    state.execOk = false;
+    return false;
+  }
+
+  function resetExec() {
+    state.execApi = null;
+    state.execMode = '';
+    state.execOk = false;
+    state.execChecked = false;
+    state.execTries = 0;
+    state.execTryAt = 0;
+    state.shellInfo = '';
+  }
+
+  // 有些桥接只把「最后一行」交回来（多行输出会丢），所以统一把
+  // stdout 压成一行 base64 再取回，本地解码。
+  function b64wrap(cmd) {
+    return "{ " + cmd + " ; } 2>&1 | base64 | tr -d '\\n'";
+  }
+
+  async function sh(cmd) {
+    if (!state.execApi && !(await ensureExec())) return '';
+    var enc = await tryExec(state.execApi.exec, b64wrap(cmd), state.execMode, 12000);
+    if (enc && /^[A-Za-z0-9+/=]+$/.test(enc)) {
+      var dec = b64dec(enc);
+      if (dec) return dec;
+    }
+    // base64 不可用或解码失败：退回原始命令（可能只拿到最后一行）
+    var raw = await tryExec(state.execApi.exec, cmd, state.execMode, 12000);
+    return raw == null ? '' : raw;
+  }
+
+  // 把 window 上可用/可疑的接口摊出来：名字、类型、函数参数个数
+  function describeBridge() {
+    var keys, out = [];
+    try { keys = Object.keys(window); } catch (e) { keys = []; }
+    keys.filter(function (k) {
+      return /^(ksu|mmrl|apatch|kernelsu|webui|shell|exec|run|root)/i.test(k);
+    }).sort().forEach(function (k) {
+      var v;
+      try { v = window[k]; } catch (e) { return; }
+      var t = typeof v;
+      if (t === 'function') out.push(k + '(函数/' + (v.length || 0) + '参)');
+      else if (v && t === 'object') {
+        var m = [];
+        try {
+          for (var p in v) {
+            if (typeof v[p] === 'function') m.push(p + '/' + (v[p].length || 0) + '参');
+          }
+        } catch (e) { /* 忽略 */ }
+        out.push(k + '{' + (m.join(',') || '空对象') + '}');
+      }
+    });
+    return out.join('  ·  ') || '（window 上没有发现桥接对象）';
+  }
+
+  async function shAny(cmd) {
+    // 供诊断用：不管选没选中都试一遍
+    var apis = shellApis();
+    if (!apis.length) return '';
+    var out = '';
+    for (var i = 0; i < apis.length; i++) {
+      for (var m = 0; m < EXEC_MODES.length; m++) {
+        out = await tryExec(apis[i].exec, cmd, EXEC_MODES[m], 1000);
+        if (out) return out;
+      }
+    }
+    return out;
+  }
+
+  function detectBridge() {
+    if (window.ksu && typeof window.ksu.exec === 'function') return 'ksu';
+    if (window.kernelsu && typeof window.kernelsu.exec === 'function') return 'ksu';
+    if (window.apatch && typeof window.apatch.exec === 'function') return 'apatch';
+    if (window.mmrl && typeof window.mmrl.exec === 'function') return 'mmrl';
+    return null;
+  }
+
+  /* ---------------- cache ---------------- */
+  function loadCache() {
+    try { state.cache = JSON.parse(localStorage.getItem(LS_CACHE) || '{}') || {}; }
+    catch (e) { state.cache = {}; }
+  }
+  function saveCache() {
+    try {
+      var keys = Object.keys(state.cache);
+      if (keys.length > 120) {
+        keys.sort(function (a, b) { return (state.cache[a].t || 0) - (state.cache[b].t || 0); })
+            .slice(0, keys.length - 120)
+            .forEach(function (k) { delete state.cache[k]; });
+      }
+      localStorage.setItem(LS_CACHE, JSON.stringify(state.cache));
+    } catch (e) { /* 忽略 */ }
+  }
+
+  async function fetchJson(url, force) {
+    var now = Date.now();
+    var hit = state.cache[url];
+    if (!force && hit && now - hit.t < CACHE_TTL) return hit.v;
+
+    var v = null, firstError = null;
+    try {
+      var headers = { 'Accept': 'application/vnd.github+json' };
+      if (state.token && url.indexOf(API) === 0) headers['Authorization'] = 'Bearer ' + state.token;
+      var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var tmo = ctrl ? setTimeout(function () { ctrl.abort(); }, 8000) : null;
+      var res;
+      try {
+        res = await fetch(url, { headers: headers, cache: 'no-store', signal: ctrl ? ctrl.signal : undefined });
+      } finally { if (tmo) clearTimeout(tmo); }
+      if (res.status === 401) throw new Error('Token 无效或已过期，请到设置里更新');
+      if (res.status === 403 || res.status === 429) throw new Error('GitHub 接口限流，可在设置里配置 Token 提高额度');
+      if (res.status === 404) throw new Error('仓库或文件不存在');
+      if (!res.ok) throw new Error('请求失败 HTTP ' + res.status);
+      v = await res.json();
+    } catch (e) {
+      firstError = e;
+    }
+
+    if (firstError) {
+      var txt = await curlGet(url);
+      if (!txt || !txt.trim()) throw firstError;
+      try { v = JSON.parse(txt); } catch (e2) { throw firstError; }
+    }
+
+    state.cache[url] = { t: now, v: v };
+    saveCache();
+    return v;
+  }
+
+  function gh(path, force) { return fetchJson(API + path, force); }
+
+  // 有 Shell 桥接（KernelSU / APatch / MMRL）时用系统 curl 直连，
+  // 可以绕开 WebView 的跨域限制，读那些没开 CORS 的 updateJson / changelog。
+  async function curlGet(url) {
+    if (!state.bridge) return '';
+    // exec 是同步桥接，执行期间整个界面会卡住；
+    // 后台批量检测一律不走 curl，只有用户主动发起的动作才开这个开关
+    if (!state.curlAllow) return '';
+    // exec 是同步桥接，会占住 JS 线程；每次刷新给个额度，别让整页卡死
+    if ((state.curlUsed || 0) >= 2) return '';
+    state.curlUsed = (state.curlUsed || 0) + 1;
+    var safe = String(url).replace(/["'`$\\\n\r]/g, '');
+    if (!/^https?:\/\//i.test(safe)) return '';
+    var auth = '';
+    if (state.token && safe.indexOf(API) === 0 && /^[A-Za-z0-9_-]+$/.test(state.token)) {
+      auth = '-H "Authorization: Bearer ' + state.token + '" ';
+    }
+    return await sh("curl -fsSL --max-time 8 " + auth + "'" + safe + "' 2>/dev/null");
+  }
+
+  /* ---------------- 版本比较 ---------------- */
+  function num(v) {
+    var n = parseInt(v, 10);
+    return Number.isFinite(n) ? n : null;
+  }
+  function cmpVer(a, b) {
+    var pa = String(a || '').match(/\d+/g) || [];
+    var pb = String(b || '').match(/\d+/g) || [];
+    var len = Math.max(pa.length, pb.length);
+    for (var i = 0; i < len; i++) {
+      var x = +(pa[i] || 0), y = +(pb[i] || 0);
+      if (x !== y) return x - y;
+    }
+    return 0;
+  }
+  function isNewer(curCode, newCode, curVer, newVer) {
+    var a = num(curCode), b = num(newCode);
+    if (a !== null && b !== null) return b > a;
+    return cmpVer(newVer, curVer) > 0;
+  }
+
+  /* ---------------- 已安装模块扫描 ---------------- */
+  var SCAN_CMD =
+    'for f in /data/adb/modules/*/module.prop; do ' +
+    '[ -f "$f" ] || continue; ' +
+    'd="${f%/module.prop}"; ' +
+    'echo "@@FILE:$f"; ' +
+    '[ -e "$d/disable" ] && echo "@@DISABLED"; ' +
+    '[ -e "$d/update" ] && echo "@@UPDATE"; ' +
+    'cat "$f"; ' +
+    'echo "@@END"; ' +
+    'done 2>/dev/null';
+
+  // 备用扫描：先 cd 再相对路径，个别 shell 对绝对通配不展开时兜底
+  var SCAN_CMD2 =
+    'cd /data/adb/modules 2>/dev/null || exit 0; ' +
+    'for d in */; do ' +
+    '[ -f "$d/module.prop" ] || continue; ' +
+    'echo "@@FILE:/data/adb/modules/${d%/}/module.prop"; ' +
+    '[ -e "$d/disable" ] && echo "@@DISABLED"; ' +
+    '[ -e "$d/update" ] && echo "@@UPDATE"; ' +
+    'cat "$d/module.prop"; ' +
+    'echo "@@END"; ' +
+    'done';
+
+  function parseScan(out) {
+    var mods = [], cur = null, lines = String(out).split('\n');
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i];
+      var t = line.trim();
+      if (line.indexOf('@@FILE:') === 0) {
+        cur = { path: line.slice(7).trim(), disabled: false, pending: false, props: {} };
+        mods.push(cur);
+        continue;
+      }
+      if (!cur) continue;
+      if (t === '@@END') { cur = null; continue; }
+      if (t === '@@DISABLED') { cur.disabled = true; continue; }
+      if (t === '@@UPDATE') { cur.pending = true; continue; }
+      var m = line.match(/^([A-Za-z0-9_.-]+)\s*=\s*(.*)$/);
+      if (m) cur.props[m[1]] = m[2].trim();
+    }
+    return mods;
+  }
+
+  function demoInstalled() {
+    return [
+      { path: '/data/adb/modules/lsposed', disabled: false, pending: false, demo: true,
+        props: { id: 'lsposed', name: 'LSPosed', version: 'v1.8.6', versionCode: '6900',
+                 author: 'LSPosed', description: 'Xposed 框架实现（Riru / Zygisk）',
+                 updateJson: 'https://lsposed.zip/update.json' } },
+      { path: '/data/adb/modules/zygisksu', disabled: false, pending: false, demo: true,
+        props: { id: 'zygisksu', name: 'Zygisk Next', version: 'v1.5.3', versionCode: '880',
+                 author: 'Dr-TSNG', description: '为 KernelSU / APatch 提供 Zygisk 支持',
+                 updateJson: 'apm-demo:Dr-TSNG/ZygiskNext' } },
+      { path: '/data/adb/modules/nomount', disabled: false, pending: false, demo: true,
+        props: { id: 'nomount', name: 'NoMount', version: 'v2.2.0', versionCode: '770',
+                 author: 'maxsteeel', description: '隐藏模块挂载痕迹',
+                 updateJson: 'apm-demo:maxsteeel/nomount' } }
+    ];
+  }
+
+  function firstZip(rel) {
+    var assets = (rel && rel.assets) || [];
+    for (var i = 0; i < assets.length; i++) {
+      if (/\.zip$/i.test(assets[i].name || '')) return assets[i];
+    }
+    return null;
+  }
+
+  // 检测单个模块是否有更新：读取 module.prop 里的 updateJson
+  async function checkModuleUpdate(m, force) {
+    var url = m.props.updateJson;
+    if (!url) { m.hasUpdate = false; m.noUpdateJson = true; return; }
+    m.checking = true;
+    try {
+      var info;
+      if (url.indexOf('apm-demo:') === 0) {
+        // 演示模式：用 GitHub 最新 Release 模拟 updateJson 的内容
+        var parts = url.slice(9).split('/');
+        var rel = await gh('/repos/' + parts[0] + '/' + parts[1] + '/releases/latest', force);
+        var z = firstZip(rel);
+        info = { version: rel.tag_name, zipUrl: z ? z.browser_download_url : rel.html_url, changelog: rel.body || '' };
+      } else {
+        info = await fetchJson(url, force);
+      }
+      if (info && !info.changelog && /lsposed\.zip/i.test(url)) {
+        info.changelog = LSPOSED_CHANGELOG;
+      }
+      m.latest = info;
+      m.hasUpdate = isNewer(m.props.versionCode, info.versionCode, m.props.version, info.version);
+      m.updateError = null;
+    } catch (e) {
+      m.hasUpdate = false;
+      m.updateError = e.message || '检测失败';
+    }
+    m.checking = false;
+  }
+
+  async function loadInstalled(force) {
+    state.curlUsed = 0;
+    if (force) state.readmeCache = null;
+    renderInstalled();
+    if (state.bridge) {
+      var out = await sh(SCAN_CMD);
+      if (out == null) state.bridge = null;
+      else {
+        state.installed = parseScan(out);
+        if (!state.installed.length) {
+          var out2 = await sh(SCAN_CMD2);
+          if (out2) state.installed = parseScan(out2);
+        }
+        if (!state.installed.length) {
+          // 一条模块都没读到：把 exec 探测结果和真实输出摊给用户看
+          var probe = await shAny('echo "@@A"; id; echo "@@B"; ls -1 /data/adb/modules 2>&1 | head -20');
+          var lines = [];
+          if (state.execLog && state.execLog.length) {
+            lines.push('exec 探测：' + state.execLog.join('  ·  '));
+          }
+          lines.push('接口：' + describeBridge());
+          lines.push(probe && probe.trim()
+            ? '命令输出：' + probe.trim()
+            : '（命令没有任何输出：多半是没拿到 root，或 WebUI 权限被拒）');
+          state.shellInfo = lines.join('\n');
+        }
+      }
+    }
+    if (!state.bridge) {
+      state.demo = true;
+      state.installed = demoInstalled();
+    }
+    state.installed.sort(function (a, b) {
+      var an = (a.props.name || a.props.id || '').toLowerCase();
+      var bn = (b.props.name || b.props.id || '').toLowerCase();
+      return an < bn ? -1 : an > bn ? 1 : 0;
+    });
+    state.loaded.installed = true;
+    renderInstalled();
+    renderStats();
+
+    // 逐个检测更新（并发 4）
+    await pool(state.installed, 4, function (m) { return checkModuleUpdate(m, force); });
+    renderInstalled();
+    renderStats();
+    state.autoLastRun = Date.now();
+  }
+
+  async function pool(items, limit, fn) {
+    var idx = 0;
+    async function worker() {
+      while (idx < items.length) {
+        var i = idx++;
+        try { await fn(items[i], i); } catch (e) { console.warn(e); }
+      }
+    }
+    var ws = [];
+    for (var k = 0; k < Math.min(limit, items.length); k++) ws.push(worker());
+    await Promise.all(ws);
+  }
+
+  /* ---------------- 自动监测更新 ---------------- */
+  // 手动启动代理（sing-box for Android）：MainActivity + MAIN action
+  async function launchSfa() {
+    if (!state.bridge) { toast('没有 Shell 桥接，无法启动代理'); return false; }
+    var cmd = 'am start -a android.intent.action.MAIN -n ' +
+      SFA_PKG + '/' + SFA_ACTIVITY + ' 2>&1';
+    var out = '';
+    try { out = await sh(cmd) || ''; } catch (e) { out = ''; }
+    var failed = /Error|Exception|does not exist|Unable|Permission Denial|not found/i.test(String(out));
+    if (failed) {
+      toast('启动sign-box代理失败');
+      return false;
+    }
+    toast('已启动sign-box代理');
+    return true;
+  }
+
+  // 轻量复查：重新扫描已安装模块并检查更新，不改动“已安装”页的滚动/展开状态，
+  // 只有状态真的变化时才重绘列表。
+  async function autoCheckInstalled() {
+    if (!PREFS.autoCheck || !state.bridge) return;
+    if (state.autoBusy || state.busy) return;
+    if (document.visibilityState === 'hidden') return;
+    state.autoBusy = true;
+    try {
+      var out = await sh(SCAN_CMD);
+      if (!out || !parseScan(out).length) out = await sh(SCAN_CMD2);
+      var mods = parseScan(out || '');
+      if (!mods.length) return;
+      var before = state.installed.map(function (m) {
+        return String((m.props && m.props.id) || m.path || '') + '|' +
+          (m.hasUpdate ? '1' : '0') + '|' +
+          String((m.latest && m.latest.version) || '');
+      }).join(',');
+      await pool(mods, 4, function (m) { return checkModuleUpdate(m, false); });
+      mods.sort(function (a, b) {
+        var an = (a.props.name || a.props.id || '').toLowerCase();
+        var bn = (b.props.name || b.props.id || '').toLowerCase();
+        return an < bn ? -1 : an > bn ? 1 : 0;
+      });
+      var after = mods.map(function (m) {
+        return String((m.props && m.props.id) || m.path || '') + '|' +
+          (m.hasUpdate ? '1' : '0') + '|' +
+          String((m.latest && m.latest.version) || '');
+      }).join(',');
+      state.installed = mods;
+      state.loaded.installed = true;
+      if (before !== after) renderInstalled();
+      renderStats();
+      state.autoLastRun = Date.now();
+    } catch (e) {
+      /* 网络不通时等下次 */
+    } finally {
+      state.autoBusy = false;
+    }
+  }
+
+  function startAutoCheck() {
+    if (state.autoTimer) clearInterval(state.autoTimer);
+    state.autoTimer = setInterval(function () {
+      if (document.visibilityState === 'hidden') return;
+      if (Date.now() - (state.autoLastRun || 0) < AUTO_CHECK_MS - 1000) return;
+      autoCheckInstalled();
+    }, AUTO_CHECK_MS);
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible' &&
+          Date.now() - (state.autoLastRun || 0) >= AUTO_CHECK_MS) {
+        autoCheckInstalled();
+      }
+    });
+  }
+
+  /* ---------------- 订阅列表 ---------------- */
+  function seedSubs() {
+    return SEED.map(function (s) {
+      if (s.type === 'updatejson') {
+        return { type: 'updatejson', url: s.url, name: s.name, tag: s.tag, seed: true,
+                 changelog: s.changelog || '', addedAt: Date.now() };
+      }
+      return { type: 'github', owner: s.owner, repo: s.repo, tag: s.tag, seed: true, addedAt: Date.now() };
+    });
+  }
+
+  async function loadSubs() {
+    var raw = null;
+    if (state.bridge) raw = await sh('cat /data/adb/apm/subscriptions.json 2>/dev/null');
+    var list = null;
+    if (raw && raw.trim()) {
+      try { list = JSON.parse(raw); } catch (e) { list = null; }
+    }
+    if (!list) {
+      try { list = JSON.parse(localStorage.getItem(LS_SUBS) || 'null'); } catch (e) { list = null; }
+    }
+    if (!Array.isArray(list) || !list.length) list = seedSubs();
+
+    // 旧的 LSPosed GitHub 订阅统一迁到官方 update.json（更新说明用 changelog.md）
+    list = list.map(function (x) {
+      if (!x) return x;
+      if (x.type === 'github' && String(x.owner || '').toLowerCase() === 'lsposed' &&
+          String(x.repo || '').toLowerCase() === 'lsposed') {
+        return { type: 'updatejson', url: LSPOSED_UPDATE_JSON, name: 'LSPosed', tag: 'Xposed 框架',
+                 changelog: LSPOSED_CHANGELOG, seed: true, addedAt: x.addedAt || Date.now() };
+      }
+      if (x.type === 'updatejson' && x.url && /lsposed\.zip/i.test(x.url)) {
+        x.url = LSPOSED_UPDATE_JSON;
+        x.changelog = LSPOSED_CHANGELOG;
+      }
+      return x;
+    });
+
+    state.subs = list.filter(function (x) {
+      if (!x) return false;
+      if (x.type === 'updatejson') return !!x.url;
+      return !!x.owner && !!x.repo;
+    }).map(function (x) {
+      if (x.type === 'updatejson') return x;
+      return { type: 'github', owner: x.owner, repo: x.repo, addedAt: x.addedAt, seed: !!x.seed };
+    }).slice(0, MAX_SUBS);
+
+    // 保证预置项存在
+    var has = {};
+    state.subs.forEach(function (s) { has[subKey(s)] = true; });
+    SEED.forEach(function (s) {
+      if (state.subs.length >= MAX_SUBS) return;
+      var k = subKey(s);
+      if (!has[k]) {
+        if (s.type === 'updatejson') {
+          state.subs.push({ type: 'updatejson', url: s.url, name: s.name, tag: s.tag, seed: true,
+                            changelog: s.changelog || '', addedAt: Date.now() });
+        } else {
+          state.subs.push({ type: 'github', owner: s.owner, repo: s.repo, tag: s.tag, seed: true, addedAt: Date.now() });
+        }
+        has[k] = true;
+      }
+    });
+    state.loaded.subs = true;
+    renderSubs();
+    renderStats();
+  }
+
+  async function persistSubs() {
+    var list = state.subs.map(function (s) {
+      if (s.type === 'updatejson') return { type: 'updatejson', url: s.url, name: s.name,
+        changelog: s.changelog || '', addedAt: s.addedAt || Date.now() };
+      return { type: 'github', owner: s.owner, repo: s.repo, addedAt: s.addedAt || Date.now() };
+    });
+    var json = JSON.stringify(list);
+    try { localStorage.setItem(LS_SUBS, json); } catch (e) { /* 忽略 */ }
+    if (state.bridge) {
+      var b64 = b64enc(json);
+      if (b64) await sh("mkdir -p /data/adb/apm 2>/dev/null; echo '" + b64 + "' | base64 -d > /data/adb/apm/subscriptions.json 2>/dev/null");
+    }
+  }
+
+  function b64enc(str) {
+    try {
+      var bytes = new TextEncoder().encode(str);
+      var bin = '';
+      for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    } catch (e) { return ''; }
+  }
+
+  async function refreshSub(s, force) {
+    if (s.type === 'updatejson') return refreshUpdateJsonSub(s, force);
+    s.loading = true;
+    renderSubs();
+    try {
+      var meta = await gh('/repos/' + s.owner + '/' + s.repo, force);
+      s.meta = meta;
+      s.title = meta.name || s.repo;
+      s.desc = meta.description || '';
+      s.author = (meta.owner && meta.owner.login) || s.owner;
+      s.avatar = meta.owner && meta.owner.avatar_url;
+      s.stars = meta.stargazers_count || 0;
+      s.archived = !!meta.archived;
+      s.error = null;
+
+      try {
+        var rel = await gh('/repos/' + s.owner + '/' + s.repo + '/releases/latest', force);
+        s.release = rel;
+        s.version = rel.tag_name;
+        s.published = rel.published_at;
+        s.zip = firstZip(rel);
+        s.changelogRef = rel.body ? 'body' : '';
+        s.changelogText = rel.body || '';
+        s.releaseError = null;
+      } catch (e) {
+        s.release = null;
+        s.releaseError = e.message;
+      }
+    } catch (e) {
+      // 接口限流 / 网络不通时退回读发布页重定向，至少拿到版本号
+      var tag = await latestTagViaRedirect(s.owner, s.repo);
+      if (tag) {
+        s.version = tag;
+        s.releasePage = 'https://github.com/' + s.owner + '/' + s.repo + '/releases/tag/' + tag;
+        s.note = '接口限流，版本取自发布页';
+        s.error = null;
+      } else {
+        s.error = e.message || '获取失败';
+      }
+    }
+    s.loading = false;
+    renderSubs();
+    renderStats();
+  }
+
+  // 直接读某个 update.json 作为更新源（例如 lsposed.zip）
+  async function refreshUpdateJsonSub(s, force) {
+    s.loading = true;
+    renderSubs();
+    try {
+      var info = await fetchJson(s.url, force);
+      if (!info || typeof info !== 'object' || (!info.version && !info.zipUrl)) {
+        throw new Error('不是有效的 updateJson');
+      }
+      s.info = info;
+      s.version = info.version || '';
+      s.title = s.name || hostOf(s.url);
+      s.author = s.author || hostOf(s.url);
+      s.desc = info.zipUrl ? '下载地址：' + info.zipUrl : '更新源：' + s.url;
+      s.zip = info.zipUrl ? { browser_download_url: info.zipUrl } : null;
+      var cl = info.changelog || s.changelog || '';
+      if (!cl && /lsposed\.zip/i.test(s.url || '')) cl = LSPOSED_CHANGELOG;
+      s.changelogRef = cl;
+      s.changelogText = /^https?:/i.test(cl) ? '' : cl;
+      s.error = null;
+    } catch (e) {
+      s.error = e.message || '获取失败';
+    }
+    s.loading = false;
+    renderSubs();
+    renderStats();
+  }
+
+  async function refreshAllSubs(force) {
+    await pool(state.subs, 3, function (s) { return refreshSub(s, force); });
+  }
+
+  /* ---------------- 添加模块 ---------------- */
+  function parseRepo(input) {
+    var s = String(input || '').trim().replace(/\s+/g, '');
+    if (!s) return null;
+    s = s.replace(/\.git$/i, '').replace(/\/+$/, '');
+    var m = s.match(/^(?:https?:\/\/)?(?:www\.)?github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)/i);
+    if (!m) m = s.match(/^([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)$/);
+    if (!m) return null;
+    return { owner: m[1], repo: m[2].replace(/\.git$/i, '') };
+  }
+
+  async function addByRepo(input) {
+    var raw = String(input || '').trim();
+    if (/^https?:\/\/\S+\.json(\?\S*)?$/i.test(raw)) { return addByUpdateJson(raw); }
+    var p = parseRepo(input);
+    var msg = $('#sheetMsg');
+    msg.className = 'sheet-msg';
+
+    if (!p) { msg.textContent = '链接格式不对，示例：https://github.com/owner/repo'; return; }
+    if (state.subs.length >= MAX_SUBS) { msg.textContent = '最多只能添加 ' + MAX_SUBS + ' 个模块'; return; }
+
+    var key = (p.owner + '/' + p.repo).toLowerCase();
+    var exist = state.subs.some(function (s) { return (s.owner + '/' + s.repo).toLowerCase() === key; });
+    if (exist) { msg.textContent = '这个仓库已经在列表里了'; return; }
+
+    // 先入列、关窗、跳到订阅页：界面立刻能看到这一条，详情后台再补
+    var sub = {
+      type: 'github', owner: p.owner, repo: p.repo, addedAt: Date.now(),
+      title: p.repo, author: p.owner, desc: '', stars: 0, loading: true
+    };
+    state.subs.push(sub);
+    renderSubs();
+    renderStats();
+    closeSheet();
+    switchTab('subs');
+    toast('已添加 ' + p.owner + '/' + p.repo);
+    persistSubs();
+
+    try {
+      var meta = await gh('/repos/' + p.owner + '/' + p.repo, true);
+      sub.meta = meta;
+      sub.title = meta.name || p.repo;
+      sub.desc = meta.description || '';
+      sub.author = (meta.owner && meta.owner.login) || p.owner;
+      sub.avatar = meta.owner && meta.owner.avatar_url;
+      sub.stars = meta.stargazers_count || 0;
+      sub.archived = !!meta.archived;
+      try {
+        var rel = await gh('/repos/' + p.owner + '/' + p.repo + '/releases/latest', true);
+        sub.release = rel;
+        sub.version = rel.tag_name;
+        sub.published = rel.published_at;
+        sub.zip = firstZip(rel);
+        sub.changelogRef = 'body';
+        sub.changelogText = rel.body || '';
+      } catch (e) { sub.releaseError = e.message; }
+    } catch (e) {
+      // 接口限流 / 网络不通：退回读 GitHub 发布页的重定向，至少能拿到最新版本号
+      var tag = await latestTagViaRedirect(p.owner, p.repo);
+      if (tag) {
+        sub.version = tag;
+        sub.releasePage = 'https://github.com/' + p.owner + '/' + p.repo + '/releases/tag/' + tag;
+        sub.note = '接口限流，版本取自发布页；下载请点 Release';
+      } else {
+        sub.error = e.message || '获取失败';
+      }
+    }
+    sub.loading = false;
+    persistSubs();
+    renderSubs();
+    renderStats();
+  }
+
+  // 不走 API（不受限流影响）：读 releases/latest 的重定向地址拿到 tag
+  async function latestTagViaRedirect(owner, repo) {
+    if (!state.bridge) return '';
+    var out = await sh("curl -sSL -o /dev/null -w '%{url_effective}' --max-time 15 'https://github.com/" +
+      owner + '/' + repo + "/releases/latest'");
+    var m = /\/releases\/tag\/([^\/?#\s]+)$/.exec(String(out || '').trim());
+    return m ? decodeURIComponent(m[1]) : '';
+  }
+
+  // 通过 update.json 链接添加更新源（例如 https://lsposed.zip/update.json）
+  async function addByUpdateJson(url) {
+    var msg = $('#sheetMsg');
+    msg.className = 'sheet-msg';
+    if (state.subs.length >= MAX_SUBS) { msg.textContent = '最多只能添加 ' + MAX_SUBS + ' 个模块'; return; }
+    if (state.subs.some(function (s) { return s.type === 'updatejson' && s.url === url; })) {
+      msg.textContent = '这个更新源已经在列表里了';
+      return;
+    }
+
+    // 同样先入列、关窗、跳转，再去读 update.json；读不到就在行上标错误
+    var host = hostOf(url);
+    var sub = {
+      type: 'updatejson', url: url, name: host, title: host, author: host,
+      addedAt: Date.now(), loading: true
+    };
+    state.subs.push(sub);
+    renderSubs();
+    renderStats();
+    closeSheet();
+    switchTab('subs');
+    toast('已添加 ' + host);
+    persistSubs();
+
+    try {
+      var info = await fetchJson(url, true);
+      if (!info || typeof info !== 'object' || (!info.version && !info.zipUrl)) {
+        throw new Error('不是有效的 updateJson 格式');
+      }
+      var cl = info.changelog || '';
+      sub.info = info;
+      sub.version = info.version || '';
+      sub.desc = info.zipUrl ? '下载地址：' + info.zipUrl : '更新源：' + url;
+      sub.zip = info.zipUrl ? { browser_download_url: info.zipUrl } : null;
+      sub.changelogRef = cl;
+      sub.changelogText = /^https?:/i.test(cl) ? '' : cl;
+    } catch (e) {
+      sub.error = e.message || '获取失败';
+    }
+    sub.loading = false;
+    persistSubs();
+    renderSubs();
+    renderStats();
+  }
+
+  /* ---------------- 配置（GitHub Token） ---------------- */
+  var LS_CFG = 'apm.cfg.v1';
+
+  /* ---------------- 外观 / 语言偏好 ---------------- */
+  var PREFS = {
+    theme: 'auto', font: 'system', fs: 'm', lang: 'zh-CN',
+    blur: true, zoom: 100, dock: 'pill', badge: true,
+    swipeBack: true, trans: 'cross', descLines: 4, autoCheck: true
+  };
+  var FS_ZOOM = { s: 0.92, m: 1, l: 1.08, xl: 1.16 };
+  var DOCK_OPTS = [['pill', '胶囊'], ['full', '全宽']];
+  var TRANS_OPTS = [['cross', '跨轴拦截'], ['slide', '水平滑动'], ['none', '无动画']];
+
+  function applyPrefsFrom(cfg) {
+    if (!cfg || typeof cfg !== 'object') return;
+    if (cfg.theme === 'light' || cfg.theme === 'dark' || cfg.theme === 'auto') PREFS.theme = cfg.theme;
+    if (cfg.font === 'system' || cfg.font === 'serif' || cfg.font === 'mono' || cfg.font === 'round') PREFS.font = cfg.font;
+    if (cfg.fs === 's' || cfg.fs === 'm' || cfg.fs === 'l' || cfg.fs === 'xl') PREFS.fs = cfg.fs;
+    if (typeof cfg.lang === 'string' && cfg.lang) PREFS.lang = cfg.lang;
+    if (typeof cfg.blur === 'boolean') PREFS.blur = cfg.blur;
+    if (typeof cfg.badge === 'boolean') PREFS.badge = cfg.badge;
+    if (typeof cfg.swipeBack === 'boolean') PREFS.swipeBack = cfg.swipeBack;
+    if (typeof cfg.zoom === 'number' && cfg.zoom >= 70 && cfg.zoom <= 140) PREFS.zoom = cfg.zoom;
+    if (typeof cfg.descLines === 'number' && cfg.descLines >= 1 && cfg.descLines <= 8) PREFS.descLines = cfg.descLines;
+    if (cfg.dock === 'default' || cfg.dock === 'pill') PREFS.dock = 'pill';
+    if (cfg.dock === 'float' || cfg.dock === 'full') PREFS.dock = 'full';
+    if (cfg.trans === 'cross' || cfg.trans === 'slide' || cfg.trans === 'none') PREFS.trans = cfg.trans;
+    if (typeof cfg.autoCheck === 'boolean') PREFS.autoCheck = cfg.autoCheck;
+  }
+
+  function applyZoom() {
+    var z = (PREFS.zoom / 100) * (FS_ZOOM[PREFS.fs] || 1);
+    document.documentElement.style.setProperty('--zoom', String(Math.round(z * 1000) / 1000));
+  }
+
+  function syncPrefPage() {
+    var h = document.documentElement;
+    h.setAttribute('data-blur', PREFS.blur ? 'on' : 'off');
+    h.setAttribute('data-dock', PREFS.dock);
+    h.setAttribute('data-badge', PREFS.badge ? 'on' : 'off');
+    h.setAttribute('data-trans', PREFS.trans);
+    h.style.setProperty('--desc-lines', String(PREFS.descLines));
+    Array.prototype.forEach.call(document.querySelectorAll('[data-sw]'), function (b) {
+      var k = b.getAttribute('data-sw');
+      b.classList.toggle('on', !!PREFS[k]);
+    });
+    var zv = $('#zoomVal'); if (zv) zv.textContent = PREFS.zoom + '%';
+    var zr = $('#zoomRange'); if (zr) zr.value = PREFS.zoom;
+    var zf = $('#zoomFill'); if (zf) zf.style.width = ((PREFS.zoom - 80) / 40 * 100) + '%';
+    var dv = $('#descVal'); if (dv) dv.textContent = PREFS.descLines + ' 行';
+    var dr = $('#descRange'); if (dr) dr.value = PREFS.descLines;
+    var df = $('#descFill'); if (df) df.style.width = ((PREFS.descLines - 2) / 4 * 100) + '%';
+    var dkv = $('#dockVal'); if (dkv) dkv.textContent = labelOf(DOCK_OPTS, PREFS.dock);
+    var tv = $('#transVal'); if (tv) tv.textContent = labelOf(TRANS_OPTS, PREFS.trans);
+    Array.prototype.forEach.call(document.querySelectorAll('#dockList [data-dock-opt]'), function (b) {
+      b.classList.toggle('on', b.getAttribute('data-dock-opt') === PREFS.dock);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#transList [data-trans-opt]'), function (b) {
+      b.classList.toggle('on', b.getAttribute('data-trans-opt') === PREFS.trans);
+    });
+  }
+
+  function labelOf(list, v) {
+    for (var i = 0; i < list.length; i++) if (list[i][0] === v) return list[i][1];
+    return v;
+  }
+
+  function applyPrefs(rerender) {
+    var h = document.documentElement;
+    if (PREFS.theme === 'auto') h.removeAttribute('data-theme');
+    else h.setAttribute('data-theme', PREFS.theme);
+    h.setAttribute('data-font', PREFS.font);
+    h.setAttribute('data-fs', PREFS.fs);
+    h.setAttribute('lang', PREFS.lang);
+    applyZoom();
+    syncPrefPage();
+    buildI18n(PREFS.lang);
+    syncPickers();
+    syncSeg('#segTheme', 'data-theme-opt', 'theme');
+    syncSeg('#segFs', 'data-fs-opt', 'fs');
+    if (rerender) render();
+    localizeTree(document.body);
+  }
+
+  function syncSeg(sel, attr, key) {
+    var box = $(sel);
+    if (!box) return;
+    Array.prototype.forEach.call(box.querySelectorAll('button'), function (b) {
+      b.classList.toggle('on', b.getAttribute(attr) === PREFS[key]);
+    });
+  }
+
+  var FONT_OPTS = [['system', '系统默认'], ['serif', '衬线'], ['mono', '等宽'], ['round', '圆体']];
+
+  function buildPickers() {
+    var lw = $('#langList');
+    if (lw && !lw.childElementCount) {
+      I18N_LANGS.forEach(function (l) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt';
+        b.setAttribute('data-lang', l[0]);
+        b.innerHTML = '<span>' + esc(l[1]) + '</span><span class="tick">✓</span>';
+        lw.appendChild(b);
+      });
+    }
+    var fw = $('#fontList');
+    if (fw && !fw.childElementCount) {
+      FONT_OPTS.forEach(function (f) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt';
+        b.setAttribute('data-font-opt', f[0]);
+        b.innerHTML = '<span>' + esc(f[1]) + '</span><span class="tick">✓</span>';
+        fw.appendChild(b);
+      });
+    }
+    syncPickers();
+  }
+
+  function syncPickers() {
+    var lw = $('#langList'), ln = $('#langNow');
+    if (ln) {
+      for (var i = 0; i < I18N_LANGS.length; i++) {
+        if (I18N_LANGS[i][0] === PREFS.lang) { ln.textContent = I18N_LANGS[i][1]; break; }
+      }
+    }
+    if (lw) Array.prototype.forEach.call(lw.querySelectorAll('[data-lang]'), function (b) {
+      b.classList.toggle('on', b.getAttribute('data-lang') === PREFS.lang);
+    });
+    var fw = $('#fontList'), fn = $('#fontNow');
+    if (fn) {
+      for (var j = 0; j < FONT_OPTS.length; j++) {
+        if (FONT_OPTS[j][0] === PREFS.font) { fn.textContent = FONT_OPTS[j][1]; break; }
+      }
+    }
+    if (fw) Array.prototype.forEach.call(fw.querySelectorAll('[data-font-opt]'), function (b) {
+      b.classList.toggle('on', b.getAttribute('data-font-opt') === PREFS.font);
+    });
+  }
+
+  // 内联展开：从行里长出来，收回时缩回去
+  function toggleEx(listId, rowId) {
+    var wrap = document.getElementById(listId);
+    var row = document.getElementById(rowId);
+    if (!wrap) return;
+    var isOpen = wrap.classList.contains('open');
+    Array.prototype.forEach.call(document.querySelectorAll('.ex.open'), function (w) {
+      w.classList.remove('open');
+      w.style.maxHeight = '0px';
+      var r = document.getElementById(w.getAttribute('data-row'));
+      if (r) r.classList.remove('open');
+    });
+    if (!isOpen) {
+      wrap.classList.add('open');
+      var h = wrap.scrollHeight || (wrap.childElementCount * 46 + 8);
+      wrap.style.maxHeight = h + 'px';
+      if (row) row.classList.add('open');
+    }
+  }
+
+  function bindPrefs() {
+    var segT = $('#segTheme');
+    if (segT) segT.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-theme-opt]');
+      if (!b) return;
+      PREFS.theme = b.getAttribute('data-theme-opt');
+      applyPrefs(false);
+      saveConfig();
+    });
+    var segF = $('#segFs');
+    if (segF) segF.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-fs-opt]');
+      if (!b) return;
+      PREFS.fs = b.getAttribute('data-fs-opt');
+      applyPrefs(false);
+      saveConfig();
+    });
+    var fontList = $('#fontList');
+    if (fontList) fontList.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-font-opt]');
+      if (!b) return;
+      PREFS.font = b.getAttribute('data-font-opt');
+      applyPrefs(false);
+      toggleEx('fontList', 'fontRow');
+      saveConfig();
+    });
+    var langList = $('#langList');
+    if (langList) langList.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-lang]');
+      if (!b) return;
+      PREFS.lang = b.getAttribute('data-lang');
+      closeAllEx();
+      restoreTree(document.body);   // 先回到原文，否则翻不回别的语言
+      applyPrefs(true);
+      buildPickers();
+      saveConfig();
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ex-toggle]'), function (row) {
+      row.addEventListener('click', function () {
+        toggleEx(row.getAttribute('data-ex-toggle'), row.id);
+      });
+    });
+  }
+
+  function buildPrefPage() {
+    var dl = $('#dockList');
+    if (dl && !dl.childElementCount) {
+      DOCK_OPTS.forEach(function (o) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt';
+        b.setAttribute('data-dock-opt', o[0]);
+        b.innerHTML = '<span>' + esc(o[1]) + '</span><span class="tick">✓</span>';
+        dl.appendChild(b);
+      });
+    }
+    var tl = $('#transList');
+    if (tl && !tl.childElementCount) {
+      TRANS_OPTS.forEach(function (o) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt';
+        b.setAttribute('data-trans-opt', o[0]);
+        b.innerHTML = '<span>' + esc(o[1]) + '</span><span class="tick">✓</span>';
+        tl.appendChild(b);
+      });
+    }
+    // 滑块刻度
+    [['#zoomTrack', 80, 120, 5], ['#descTrack', 2, 6, 1]].forEach(function (c) {
+      var trk = $(c[0]);
+      if (!trk || trk.querySelector('.dot')) return;
+      var n = Math.round((c[2] - c[1]) / c[3]);
+      for (var i = 0; i <= n; i++) {
+        var d = document.createElement('i');
+        d.className = 'dot';
+        d.style.left = (n ? (i / n * 100) : 0) + '%';
+        trk.appendChild(d);
+      }
+    });
+    syncPrefPage();
+  }
+
+  function openPrefPage() {
+    var pg = $('#prefPage');
+    if (!pg || pg.classList.contains('open')) return;
+    syncPrefPage();
+    pg.classList.add('open');
+  }
+  function closePrefPage() {
+    var pg = $('#prefPage');
+    if (!pg || !pg.classList.contains('open')) return;
+    pg.classList.remove('open');
+  }
+  function bindPrefPage() {
+    var open = $('#openPrefPage');
+    if (open) open.addEventListener('click', openPrefPage);
+    var back = $('#prefBack');
+    if (back) back.addEventListener('click', closePrefPage);
+
+    document.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      var sw = t.closest('[data-sw]');
+      if (sw) {
+        var k = sw.getAttribute('data-sw');
+        PREFS[k] = !PREFS[k];
+        syncPrefPage();
+        saveConfig();
+        return;
+      }
+      var dk = t.closest('[data-dock-opt]');
+      if (dk) {
+        PREFS.dock = dk.getAttribute('data-dock-opt');
+        syncPrefPage();
+        toggleEx('dockList', 'dockRow');
+        saveConfig();
+        return;
+      }
+      var tr = t.closest('[data-trans-opt]');
+      if (tr) {
+        PREFS.trans = tr.getAttribute('data-trans-opt');
+        syncPrefPage();
+        toggleEx('transList', 'transRow');
+        saveConfig();
+        return;
+      }
+    });
+
+    var zr = $('#zoomRange');
+    if (zr) {
+      zr.addEventListener('input', function () {
+        PREFS.zoom = parseInt(zr.value, 10) || 100;
+        applyZoom();
+        syncPrefPage();
+      });
+      zr.addEventListener('change', function () { saveConfig(); });
+    }
+    var dr = $('#descRange');
+    if (dr) {
+      dr.addEventListener('input', function () {
+        PREFS.descLines = parseInt(dr.value, 10) || 4;
+        document.documentElement.style.setProperty('--desc-lines', String(PREFS.descLines));
+        syncPrefPage();
+      });
+      dr.addEventListener('change', function () { saveConfig(); });
+    }
+
+    // 横移返回手势（左右边缘都可触发，与系统返回共用关闭逻辑）
+    var pg = $('#prefPage');
+    if (pg) {
+      var sx = 0, sy = 0, tracking = false, edge = 0;
+      pg.addEventListener('touchstart', function (e) {
+        if (!PREFS.swipeBack || !e.touches || !e.touches.length) return;
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+        tracking = false;
+        if (sx < 44) { edge = -1; tracking = true; }
+        else if (sx > window.innerWidth - 44) { edge = 1; tracking = true; }
+      }, { passive: true });
+      pg.addEventListener('touchend', function (e) {
+        if (!tracking) return;
+        tracking = false;
+        var t = e.changedTouches && e.changedTouches[0];
+        if (!t) return;
+        var dx = t.clientX - sx;
+        var dy = Math.abs(t.clientY - sy);
+        if (dy < 70 && ((edge < 0 && dx > 80) || (edge > 0 && dx < -80))) closePrefPage();
+      }, { passive: true });
+    }
+  }
+
+  function closeAllEx() {
+    Array.prototype.forEach.call(document.querySelectorAll('.ex.open'), function (w) {
+      w.classList.remove('open');
+      w.style.maxHeight = '0px';
+      var r = document.getElementById(w.getAttribute('data-row'));
+      if (r) r.classList.remove('open');
+    });
+  }
+
+  async function loadConfig() {
+    var raw = null;
+    if (state.bridge) raw = await sh('cat /data/adb/apm/config.json 2>/dev/null');
+    var cfg = null;
+    if (raw && raw.trim()) { try { cfg = JSON.parse(raw); } catch (e) { cfg = null; } }
+    if (!cfg) { try { cfg = JSON.parse(localStorage.getItem(LS_CFG) || 'null'); } catch (e) { cfg = null; } }
+    if (cfg && typeof cfg.token === 'string') state.token = cfg.token.trim();
+    if (cfg) applyPrefsFrom(cfg);
+  }
+
+  async function saveConfig() {
+    var json = JSON.stringify({
+      token: state.token || '',
+      theme: PREFS.theme, font: PREFS.font, fs: PREFS.fs, lang: PREFS.lang,
+      blur: PREFS.blur, zoom: PREFS.zoom, dock: PREFS.dock, badge: PREFS.badge,
+      swipeBack: PREFS.swipeBack, trans: PREFS.trans,
+      descLines: PREFS.descLines, autoCheck: PREFS.autoCheck
+    });
+    try { localStorage.setItem(LS_CFG, json); } catch (e) { /* 忽略 */ }
+    if (state.bridge) {
+      var b64 = b64enc(json);
+      if (b64) {
+        await sh("mkdir -p /data/adb/apm 2>/dev/null; echo '" + b64 +
+                 "' | base64 -d > /data/adb/apm/config.json 2>/dev/null");
+      }
+    }
+  }
+
+  function maskToken(t) {
+    if (!t) return '';
+    if (t.length <= 10) return '••••';
+    return t.slice(0, 4) + '••••••' + t.slice(-4);
+  }
+
+  function renderSettings() {
+    var has = !!state.token;
+    var st = $('#tokenState');
+    if (st) {
+      st.textContent = has ? '已配置' : '未配置';
+      st.className = 'badge ' + (has ? 'ok' : 'off');
+    }
+    var input = $('#tokenInput');
+    if (input) {
+      input.value = '';
+      input.placeholder = has ? ('已保存：' + maskToken(state.token)) : 'ghp_xxxxxxxxxxxxxxxx';
+    }
+    var hint = $('#tokenHint');
+    if (hint) {
+      hint.innerHTML = has
+        ? 'Token 已保存在本机，请求 GitHub 接口时会带上 <code>Authorization</code> 头。'
+        : '配置后 GitHub API 额度从 60 次/小时提到 5000 次/小时；只存在本机 <code>/data/adb/apm/config.json</code>，且只用于 GitHub 接口。';
+    }
+  }
+
+  async function refreshRate() {
+    try {
+      var r = await gh('/rate_limit', true);
+      var c = r && r.resources && r.resources.core;
+      if (c && $('#tokenRate')) {
+        $('#tokenRate').textContent = '剩余 ' + c.remaining + ' / ' + c.limit + ' 次';
+      }
+    } catch (e) {
+      if ($('#tokenRate')) {
+        $('#tokenRate').textContent = state.token ? 'Token 已配置' : '未登录限流 60 次/小时';
+      }
+    }
+  }
+
+  function bindSettings() {
+    $('#tokenSave').onclick = async function () {
+      var v = ($('#tokenInput').value || '').trim();
+      if (!v) { toast('先粘贴一个 Token'); return; }
+      if (!/^[A-Za-z0-9_-]{20,}$/.test(v)) { toast('Token 格式看起来不对'); return; }
+      state.token = v;
+      await saveConfig();
+      state.cache = {};
+      saveCache();
+      renderSettings();
+      toast('Token 已保存');
+      refreshRate();
+    };
+    $('#tokenClear').onclick = async function () {
+      if (!state.token) { toast('当前没有 Token'); return; }
+      state.token = '';
+      await saveConfig();
+      state.cache = {};
+      saveCache();
+      renderSettings();
+      toast('已清除 Token');
+      refreshRate();
+    };
+  }
+
+  /* ---------------- 下载与安装 ---------------- */
+  var DL_DIR = '/sdcard/Download/ModuleAutoDownload';
+
+  function safeName(x) {
+    var t = String(x == null ? '' : x).replace(/[\\/:*?"<>|'\s]+/g, '_').replace(/^_+|_+$/g, '');
+    return t.slice(0, 60) || 'module';
+  }
+
+  // GitHub Release 资源 → 清华镜像地址（未收录的仓库会 404，调用方自动回退）
+  function tunaMirror(u) {
+    var m = String(u).match(/^https?:\/\/github\.com\/([^\/]+)\/([^\/]+)\/releases\/download\/([^\/]+)\/([^\/?#]+)/);
+    if (!m) return '';
+    // 清华镜像按「仓库 / LatestRelease / 文件名」存放，只覆盖被收录的仓库
+    return 'https://mirrors.tuna.tsinghua.edu.cn/github-release/' + m[1] + '/' + m[2] +
+           '/LatestRelease/' + encodeURIComponent(m[4]);
+  }
+
+  function showEl(sel) { $(sel).classList.remove('hidden'); }
+  function hideEl(sel) { $(sel).classList.add('hidden'); }
+
+  function fmtSize(n) {
+    n = Number(n) || 0;
+    if (n >= 1048576) return (n / 1048576).toFixed(1) + ' MB';
+    if (n >= 1024) return (n / 1024).toFixed(0) + ' KB';
+    return n + ' B';
+  }
+
+  // 后台下载脚本：curl 在后台跑，把状态写进文件，WebUI 轮询显示进度条
+  var DL_SCRIPT = '/data/local/tmp/apm-dl.sh';
+  var DL_STATUS = '/data/local/tmp/apm-dl.status';
+  var DL_SH = [
+    '#!/system/bin/sh',
+    'path="$1"; mirror="$2"; url="$3"',
+    'status=' + DL_STATUS,
+    'total=0',
+    'echo "running 0 0 tuna" > "$status"',
+    'rm -f "$path"',
+    'get_total() {',
+    "  curl -sIL --max-time 20 \"$1\" 2>/dev/null | tr -d \"$(printf '\\r')\" | grep -i \"^content-length:\" | tail -n 1 | cut -d: -f2 | tr -d \" \\n\"",
+    '}',
+    'if [ -n "$mirror" ]; then',
+    '  total=$(get_total "$mirror")',
+    '  case "$total" in ""|*[!0-9]*) total=0 ;; esac',
+    '  if [ "$total" -lt 2048 ]; then total=$(get_total "$url"); fi',
+    'else',
+    '  total=$(get_total "$url")',
+    'fi',
+    'case "$total" in ""|*[!0-9]*) total=0 ;; esac',
+    'if [ "$total" -lt 2048 ]; then total=0; fi',
+    'echo "running 0 $total tuna" > "$status"',
+    'if [ -n "$mirror" ]; then',
+    '  curl -fsSL --max-time 300 -o "$path" "$mirror" >/dev/null 2>&1',
+    '  if [ -s "$path" ]; then echo "done $(stat -c %s "$path") $total tuna" > "$status"; exit 0; fi',
+    '  rm -f "$path"',
+    'fi',
+    'echo "running 0 $total direct" > "$status"',
+    'curl -fsSL --max-time 300 -o "$path" "$url" >/dev/null 2>&1',
+    'if [ -s "$path" ]; then echo "done $(stat -c %s "$path") $total direct" > "$status"; exit 0; fi',
+    'echo "fail 0 $total none" > "$status"',
+    'exit 1'
+  ].join('\n');
+
+  function shq(s) {
+    return "'" + String(s == null ? '' : s).replace(/'/g, "'\\''") + "'";
+  }
+
+  function sleep(ms) {
+    return new Promise(function (resolve) { setTimeout(resolve, ms); });
+  }
+
+  function setDlProgress(downloaded, total) {
+    var bar = document.querySelector('#dlSheet .dlbar');
+    var fill = bar ? bar.querySelector('i') : null;
+    var pct = $('#dlPct');
+    if (!bar || !fill) return;
+    downloaded = Number(downloaded) || 0;
+    total = Number(total) || 0;
+    // 大小异常（比已下载还小，如镜像返回 404 页的 Content-Length）时按未知处理
+    if (total >= 2048 && downloaded <= total + 2048) {
+      var p = Math.max(1, Math.min(100, Math.floor(downloaded / total * 100)));
+      bar.classList.remove('indet');
+      fill.style.width = p + '%';
+      if (pct) pct.textContent = '已下载 ' + fmtSize(downloaded) + ' / ' + fmtSize(total) + ' · ' + p + '%';
+    } else {
+      bar.classList.add('indet');
+      fill.style.width = '';
+      if (pct) pct.textContent = downloaded > 0 ? '已下载 ' + fmtSize(downloaded) : '正在连接下载源…';
+    }
+  }
+
+  async function startDownload(title, version, url) {
+    if (!url) return;
+    if (!state.bridge) { openLink(url); toast('没有 Shell 桥接，已改用浏览器下载'); return; }
+
+    var file = safeName(title) + (version ? '-' + safeName(version) : '') + '.zip';
+    var path = DL_DIR + '/' + file;
+    var mirror = tunaMirror(url);
+
+    $('#dlName').textContent = title + (version ? ' ' + version : '');
+    $('#dlHint').innerHTML = '保存到：' + esc(DL_DIR) + '/' + esc(file) + '<br>' +
+      (mirror ? '优先走清华镜像，失败自动回退 GitHub 直连' : '直接走 GitHub 直连');
+    var bar0 = document.querySelector('#dlSheet .dlbar');
+    if (bar0) {
+      bar0.classList.add('indet');
+      var fill0 = bar0.querySelector('i');
+      if (fill0) fill0.style.width = '';
+    }
+    if ($('#dlPct')) $('#dlPct').textContent = '正在连接下载源…';
+    showEl('#dlSheet');
+    await sleep(50);   // 先让下载弹窗和进度条动画画出来，再发起 Shell 调用
+
+    // 写好后台脚本后异步启动，避免同步 Shell 阻塞 WebView 把动画卡住
+    var scriptB64 = b64enc(DL_SH);
+    await sh('mkdir -p /data/local/tmp; echo ' + shq(scriptB64) + ' | base64 -d > ' +
+             shq(DL_SCRIPT) + ' 2>/dev/null; chmod 755 ' + shq(DL_SCRIPT) + '; rm -f ' + shq(DL_STATUS));
+    var dlArgs = shq(DL_SCRIPT) + ' ' + shq(path) + ' ' + shq(mirror) + ' ' + shq(url);
+    await sh('( if command -v nohup >/dev/null 2>&1; then nohup sh ' + dlArgs +
+             ' >/dev/null 2>&1 & else sh ' + dlArgs +
+             ' >/dev/null 2>&1 & fi ); echo started');
+
+    var startedAt = Date.now();
+    var finalState = 'fail', finalSrc = 'none', finalSize = 0;
+    while (true) {
+      await sleep(20);
+      var probe = await sh('st=$(cat ' + DL_STATUS + ' 2>/dev/null); ' +
+        'sz=$(stat -c %s ' + shq(path) + ' 2>/dev/null || echo 0); echo "$st|$sz"');
+      var line = String(probe || '').trim().split('\n').pop();
+      var bits = line.split('|');
+      var stParts = (bits[0] || '').trim().split(/\s+/);
+      var dlState = stParts[0] || '';
+      var statusSize = Number(stParts[1]) || 0;
+      var total = Number(stParts[2]) || 0;
+      var curSize = Math.max(Number(bits[1]) || 0, statusSize);
+      var src = stParts[3] || 'none';
+      if (dlState === 'done' || dlState === 'fail') {
+        finalState = dlState;
+        finalSrc = src;
+        finalSize = curSize;
+        break;
+      }
+      setDlProgress(curSize, total);
+      if (Date.now() - startedAt > 330000) break;
+    }
+    if (finalState === 'done' && finalSize > 0) setDlProgress(finalSize, finalSize);
+    hideEl('#dlSheet');
+
+    if (finalState !== 'done' || finalSize < 2048) {
+      toast('下载失败，改用浏览器打开');
+      openLink(url);
+      return;
+    }
+
+    state.pending = { path: path, size: finalSize, title: title, version: version, src: finalSrc, installed: false };
+    showDoneSheet();
+  }
+
+  function showDoneSheet() {
+    var p = state.pending;
+    if (!p) return;
+    var srcLabel = p.src === 'tuna'
+      ? '<span class="srcchip on">清华镜像</span>'
+      : '<span class="srcchip">GitHub 直连</span>';
+    $('#doneTitle').textContent = '模块已下载完成';
+    $('#doneTip').textContent = '模块已下载完成，请问您是否选择现在安装？';
+    $('#doneMeta').innerHTML = '<b>' + esc(p.title) + (p.version ? ' ' + esc(p.version) : '') + '</b><br>' +
+      esc(p.path) + '<br>大小：' + fmtSize(p.size) + ' · 来源：' + srcLabel;
+    var btn = $('#doneInstall');
+    btn.disabled = false;
+    btn.textContent = '现在安装';
+    $('#doneCancel').textContent = '取消';
+    $('#doneHint').textContent = '取消不会做任何事，文件会保留在下载目录';
+    showEl('#doneSheet');
+  }
+
+  async function runInstall() {
+    var p = state.pending;
+    if (!p) return;
+    if (!state.bridge) { toast('没有 Shell 桥接，无法自动安装'); return; }
+
+    var btn = $('#doneInstall');
+    btn.disabled = true;
+    btn.textContent = '安装中…';
+    $('#doneHint').textContent = '正在调用模块安装程序，请稍候…';
+
+    var cmd =
+      'if [ -x /data/adb/ksud ]; then echo "@@MGR:KernelSU"; /data/adb/ksud module install "' + p.path + '" 2>&1; ' +
+      'elif command -v magisk >/dev/null 2>&1; then echo "@@MGR:Magisk"; magisk --install-module "' + p.path + '" 2>&1; ' +
+      'elif [ -x /data/adb/apd ]; then echo "@@MGR:APatch"; /data/adb/apd module install "' + p.path + '" 2>&1; ' +
+      'else echo "@@MGR:none"; fi; echo "@@RC:$?"';
+
+    var out = await sh(cmd) || '';
+    var mgr = (out.match(/@@MGR:(\w+)/) || [])[1] || 'none';
+    var rc = (out.match(/@@RC:(\d+)/) || [])[1];
+    var log = out.replace(/@@MGR:\w+/g, '').replace(/@@RC:\d+/g, '').trim();
+    p.installed = true;
+
+    var ok = mgr !== 'none' && rc === '0';
+    var label = mgr === 'none' ? '未检测到 KernelSU / Magisk / APatch 的命令行' : mgr;
+
+    var p2 = state.pending;
+    $('#doneMeta').innerHTML = '<b>' + esc(p2.title) + (p2.version ? ' ' + esc(p2.version) : '') + '</b><br>' +
+      esc(p2.path) + '<br>大小：' + fmtSize(p2.size) + '<br><br><b>安装结果</b><br>' +
+      (mgr === 'none'
+        ? '这台机器上没有可调用的模块安装程序，请到管理器里手动安装上面这个文件。'
+        : (ok ? '已通过 ' + esc(label) + ' 安装完成，重启后生效。'
+              : '调用 ' + esc(label) + ' 返回失败，日志见下。')) +
+      (log ? '<br><br><span style="opacity:.8">' + esc(log.slice(-500)) + '</span>' : '');
+
+    $('#doneTitle').textContent = ok ? '安装完成' : (mgr === 'none' ? '无法自动安装' : '安装失败');
+    $('#doneTip').textContent = ok ? '模块已经装好，建议重启一次手机让改动完全生效。' : '';
+    btn.textContent = '完成';
+    btn.disabled = false;
+    $('#doneCancel').classList.add('hidden');
+    $('#doneHint').textContent = ok ? '可以点“完成”关闭' : '文件仍然保留在下载目录';
+
+    if (ok) toast('安装完成，重启后生效');
+  }
+
+  function bindDownloadSheet() {
+    $('#doneCancel').onclick = function () {
+      hideEl('#doneSheet');
+      state.pending = null;
+    };
+    $('#doneInstall').onclick = function () {
+      if (state.pending && state.pending.installed) {
+        hideEl('#doneSheet');
+        state.pending = null;
+        return;
+      }
+      runInstall();
+    };
+    $('#doneSheet').querySelector('.sheet-bd').onclick = function () {
+      if (state.pending && state.pending.installed) {
+        hideEl('#doneSheet');
+        state.pending = null;
+      }
+    };
+  }
+
+  /* ---------------- 渲染 ---------------- */
+  function isZipUrl(u) {
+    try { return /\.zip$/i.test(new URL(u).pathname); }
+    catch (e) { return /\.zip(\?|$)/i.test(String(u)); }
+  }
+
+  function hostOf(url) {
+    try { return new URL(url).hostname; } catch (e) { return String(url).slice(0, 40); }
+  }
+
+  function moduleCard(m) {
+    var p = m.props || {};
+    var name = p.name || p.id || '未命名模块';
+    var ver = p.version || (p.versionCode ? 'code ' + p.versionCode : '未知版本');
+    var author = p.author || '未知作者';
+    var initial = String(name).trim().charAt(0).toUpperCase() || 'M';
+
+    var badge = m.disabled
+      ? '<span class="badge off">已禁用</span>'
+      : (m.hasUpdate ? '<span class="badge upd">可更新</span>'
+        : (m.updateError ? '<span class="badge off">检测失败</span>'
+          : (m.noUpdateJson ? '<span class="badge off">无更新源</span>' : '<span class="badge ok">已最新</span>')));
+
+    var upd = '';
+    if (m.hasUpdate && m.latest) {
+      upd = '<div class="updline">↑ 新版本 <span>' + esc(m.latest.version || '未知') + '</span></div>';
+    } else if (m.updateError) {
+      upd = '<div class="updline err">! ' + esc(m.updateError) + '</div>';
+    } else if (m.noUpdateJson) {
+      upd = '<div class="meta dim" style="margin-top:6px">module.prop 未声明 updateJson，无法检测更新</div>';
+    }
+
+    var actions = [];
+    if (m.hasUpdate && m.latest && m.latest.zipUrl) {
+      actions.push('<button class="btn warn" data-dl="' + esc(m.latest.zipUrl) + '" data-name="' + esc(name) +
+        '" data-ver="' + esc(m.latest.version || '') + '">下载更新</button>');
+    }
+    if (p.updateJson && p.updateJson.indexOf('apm-demo:') !== 0) {
+      actions.push('<button class="btn" data-copy="' + esc(p.updateJson) + '">复制 updateJson</button>');
+    }
+    if (m.latest && m.latest.changelog) {
+      actions.push('<button class="btn" data-clm="' + esc(p.id || '') + '">更新说明</button>');
+    }
+
+    var src = p.updateJson
+      ? (p.updateJson.indexOf('apm-demo:') === 0 ? 'GitHub Releases（演示）' : hostOf(p.updateJson))
+      : '';
+
+    return '' +
+      '<article class="card' + (m.hasUpdate ? ' upd' : '') + '">' +
+        '<div class="card-main">' +
+          '<div class="avatar">' + esc(initial) + '</div>' +
+          '<div class="info">' +
+            '<div class="l1"><h3>' + esc(name) + '</h3>' + badge + '</div>' +
+            '<div class="meta">' + esc(ver) + ' · ' + esc(author) + '</div>' +
+            (src ? '<div class="meta dim">' + esc(src) + '</div>' : '') +
+            upd +
+          '</div>' +
+        '</div>' +
+        (actions.length ? '<div class="actions">' + actions.join('') + '</div>' : '') +
+        '<details><summary>模块详情</summary><dl class="kv">' +
+          '<dt>模块 ID</dt><dd>' + esc(p.id || 'unknown') + '</dd>' +
+          '<dt>版本号</dt><dd>' + esc(p.version || '?') + ' (' + esc(p.versionCode || '?') + ')</dd>' +
+          '<dt>最新版本</dt><dd>' + esc(m.latest ? (m.latest.version || '?') : '未检测') + '</dd>' +
+          '<dt>作者</dt><dd>' + esc(author) + '</dd>' +
+          '<dt>路径</dt><dd>' + esc(m.path || '') + '</dd>' +
+          '<dt>描述</dt><dd>' + esc(p.description || '无') + '</dd>' +
+          '<dt>updateJson</dt><dd>' + esc(p.updateJson || '未声明') + '</dd>' +
+        '</dl></details>' +
+        '<details class="rd" data-kind="installed" data-ref="' + esc(m.path || '') + '">' +
+          '<summary>功能说明（README）</summary><div class="rd-body"></div></details>' +
+      '</article>';
+  }
+
+  function subCard(s, idx) {
+    var isU = s.type === 'updatejson';
+    var title = s.title || (isU ? hostOf(s.url) : s.repo);
+    var initial = String(title).charAt(0).toUpperCase() || 'G';
+    var avatar = s.avatar
+      ? '<img src="' + esc(s.avatar) + '" alt="" loading="lazy" onerror="this.remove()">'
+      : esc(initial);
+
+    var verLine;
+    if (s.loading) verLine = '正在获取…';
+    else if (s.error) verLine = '获取失败：' + s.error;
+    else if (isU) {
+      verLine = s.version
+        ? '最新 ' + s.version + (s.info && s.info.versionCode ? ' · code ' + s.info.versionCode : '')
+        : '未获取';
+    } else if (s.releaseError) verLine = '暂无 Release（' + s.releaseError + '）';
+    else if (s.version) verLine = '最新 ' + s.version + (s.published ? ' · ' + fmtDate(s.published) : '');
+    else verLine = '未获取';
+
+    var badge = '';
+    if (isU) {
+      if (s.version) badge = '<span class="badge ok">更新源正常</span>';
+      else if (s.error) badge = '<span class="badge bad">错误</span>';
+    } else if (s.archived) badge = '<span class="badge off">已归档</span>';
+    else if (s.zip) badge = '<span class="badge ok">有 Release</span>';
+    else if (s.error) badge = '<span class="badge bad">错误</span>';
+
+    var noteLine = s.note ? '<div class="meta dim">' + esc(s.note) + '</div>' : '';
+
+    var meta1 = isU
+      ? hostOf(s.url) + ' · update.json'
+      : s.owner + '/' + s.repo + ' · ⭐' + (s.stars || 0);
+
+    var dl = s.zip ? s.zip.browser_download_url : '';
+
+    var actions = '';
+    if (dl) actions += '<button class="btn primary" data-dl="' + esc(dl) + '" data-name="' + esc(title) +
+      '" data-ver="' + esc(s.version || '') + '">下载</button>';
+    if (s.changelogRef) actions += '<button class="btn" data-cl="' + idx + '">更新说明</button>';
+    if (isU) {
+      actions += '<button class="btn" data-open="' + esc(s.url) + '">update.json</button>';
+    } else {
+      if (s.release && s.release.html_url) actions += '<button class="btn" data-open="' + esc(s.release.html_url) + '">Release</button>';
+      else if (s.releasePage) actions += '<button class="btn primary" data-open="' + esc(s.releasePage) + '">打开 Release</button>';
+      actions += '<button class="btn" data-open="https://github.com/' + esc(s.owner + '/' + s.repo) + '">仓库</button>';
+    }
+    if (!s.seed) actions += '<button class="btn ghost" data-del="' + idx + '">移除</button>';
+
+    return '' +
+      '<article class="card">' +
+        '<div class="card-main">' +
+          '<div class="avatar">' + avatar + '</div>' +
+          '<div class="info">' +
+            '<div class="l1"><h3>' + esc(title) + '</h3>' + badge + '</div>' +
+            '<div class="meta">' + esc(meta1) + '</div>' +
+            '<div class="meta" style="color:' + (s.error ? 'var(--bad)' : 'var(--dim)') + '">' + esc(verLine) + '</div>' +
+            noteLine +
+            (s.desc ? '<div class="meta dim desc" style="margin-top:4px">' + esc(s.desc) + '</div>' : '') +
+          '</div>' +
+        '</div>' +
+        '<div class="actions">' + actions + '</div>' +
+        (isU ? '' :
+          '<details class="rd" data-kind="github" data-ref="' + esc(s.owner + '/' + s.repo) + '">' +
+            '<summary>功能说明（README）</summary><div class="rd-body"></div></details>') +
+      '</article>';
+  }
+
+  /* ---------------- 功能说明（README） ---------------- */
+  function b64dec(str) {
+    try {
+      var bin = atob(String(str).replace(/\s+/g, ''));
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    } catch (e) { return ''; }
+  }
+
+  /* ---------------- Markdown / 受限 HTML 渲染（README） ---------------- */
+  function mdAbsUrl(u) {
+    u = String(u || '').trim();
+    if (/^\/\//.test(u)) return 'https:' + u;
+    if (/^https?:\/\//i.test(u)) return u;
+    return '';
+  }
+
+  function mdEncodePath(p) {
+    return String(p || '').split('/').map(encodeURIComponent).join('/');
+  }
+
+  function mdNormPath(base, rel) {
+    rel = String(rel || '').replace(/\\/g, '/').replace(/^<|>$/g, '').trim();
+    if (!rel) return '';
+    if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(rel) || rel.indexOf('//') === 0) return '';
+    var full = rel.charAt(0) === '/' ? rel : ((base ? base + '/' : '') + rel);
+    var parts = full.split('/');
+    var out = [];
+    for (var i = 0; i < parts.length; i++) {
+      var seg = parts[i];
+      if (!seg || seg === '.') continue;
+      if (seg === '..') {
+        if (!out.length) return '';
+        out.pop();
+        continue;
+      }
+      out.push(seg);
+    }
+    return out.join('/');
+  }
+
+  function mdAttrMap(rest) {
+    var map = {};
+    var re = /([a-zA-Z_:][-a-zA-Z0-9_:.]*)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/g;
+    var m;
+    while ((m = re.exec(rest))) {
+      map[m[1].toLowerCase()] = m[2] != null ? m[2] : (m[3] != null ? m[3] : m[4]);
+    }
+    return map;
+  }
+
+  function mdLinkAttrs(href, opts) {
+    var raw = String(href == null ? '' : href).trim().replace(/^<|>$/g, '');
+    if (!raw) return '';
+    if (/^(javascript|data|vbscript):/i.test(raw)) return '';
+    var abs = mdAbsUrl(raw);
+    if (abs) return 'href="' + esc(abs) + '" data-href="' + esc(abs) + '" rel="noopener"';
+    if (raw.charAt(0) === '#') return 'href="' + esc(raw) + '"';
+    var rel = mdNormPath(opts && opts.base ? opts.base : '', raw.split('#')[0].split('?')[0]);
+    if (!rel) return '';
+    if (/\.(md|markdown)$/i.test(rel) && opts && (opts.kind === 'github' || opts.kind === 'installed')) {
+      return 'href="#" data-rdopen="' + esc(rel) + '"';
+    }
+    if (opts && opts.kind === 'github' && opts.linkBase) {
+      var url = opts.linkBase + mdEncodePath(rel);
+      return 'href="' + esc(url) + '" data-href="' + esc(url) + '" rel="noopener"';
+    }
+    return '';
+  }
+
+  function mdImageHtml(alt, url, opts) {
+    var raw = String(url == null ? '' : url).trim().replace(/^<|>$/g, '');
+    if (!raw) return '';
+    if (/^(javascript|data|vbscript):/i.test(raw)) return '';
+    var abs = mdAbsUrl(raw);
+    if (abs) return '<img src="' + esc(abs) + '" alt="' + esc(alt) + '" loading="lazy">';
+    var rel = mdNormPath(opts && opts.base ? opts.base : '', raw.split('#')[0].split('?')[0]);
+    if (!rel) return esc(alt);
+    if (opts && opts.kind === 'installed') {
+      return '<img data-local="' + esc(rel) + '" alt="' + esc(alt) + '" loading="lazy">';
+    }
+    if (opts && opts.kind === 'github' && opts.rawBase) {
+      return '<img src="' + esc(opts.rawBase + mdEncodePath(rel)) + '" alt="' + esc(alt) + '" loading="lazy">';
+    }
+    return esc(alt);
+  }
+
+  function mdLinkHtml(labelHtml, href, opts) {
+    var a = mdLinkAttrs(href, opts);
+    return a ? ('<a ' + a + '>' + labelHtml + '</a>') : labelHtml;
+  }
+
+  var MD_TAGS = {
+    a: 1, img: 1, b: 1, strong: 1, i: 1, em: 1, code: 1, br: 1, hr: 1, p: 1, div: 1,
+    h1: 1, h2: 1, h3: 1, h4: 1, h5: 1, h6: 1, ul: 1, ol: 1, li: 1, blockquote: 1,
+    pre: 1, span: 1, small: 1, sub: 1, sup: 1, table: 1, thead: 1, tbody: 1, tr: 1,
+    td: 1, th: 1, del: 1, details: 1, summary: 1
+  };
+
+  function mdHtmlTag(raw, opts) {
+    var m = /^<\s*(\/?)\s*([a-zA-Z][a-zA-Z0-9]*)([\s\S]*?)>$/.exec(raw);
+    if (!m) return '';
+    var close = !!m[1];
+    var tag = m[2].toLowerCase();
+    var rest = m[3] || '';
+    if (tag === 'center') tag = 'div';
+    if (!MD_TAGS[tag]) return '';
+    if (close) return '</' + tag + '>';
+    if (tag === 'br') return '<br>';
+    if (tag === 'hr') return '<hr>';
+    if (tag === 'img') {
+      var im = mdAttrMap(rest);
+      return mdImageHtml(im.alt || '', im.src || im['data-src'] || '', opts);
+    }
+    if (tag === 'a') {
+      var am = mdAttrMap(rest);
+      var attrs = mdLinkAttrs(am.href || am['data-href'] || '', opts);
+      return attrs ? ('<a ' + attrs + '>') : '<a>';
+    }
+    if (tag === 'div' || tag === 'p') {
+      var dm = mdAttrMap(rest);
+      var centered = String(dm.align || '').toLowerCase() === 'center' ||
+                     /text-align\s*:\s*center/i.test(String(dm.style || ''));
+      return '<' + tag + (centered ? ' class="rd-center"' : '') + '>';
+    }
+    return '<' + tag + '>';
+  }
+
+  function mdText(s) {
+    var x = esc(s);
+    x = x.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    x = x.replace(/__([^_]+)__/g, '<strong>$1</strong>');
+    x = x.replace(/~~([^~]+)~~/g, '<del>$1</del>');
+    x = x.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+    x = x.replace(/(^|[^_])_([^_\n]+)_/g, '$1<em>$2</em>');
+    return x;
+  }
+
+  function mdFindClose(s, start, openCh, closeCh) {
+    var depth = 0;
+    for (var i = start; i < s.length; i++) {
+      var ch = s.charAt(i);
+      if (ch === '\\') { i++; continue; }
+      if (ch === openCh) depth++;
+      else if (ch === closeCh) {
+        depth--;
+        if (depth === 0) return i;
+      }
+    }
+    return -1;
+  }
+
+  function mdParseLink(s, start, isImage, opts) {
+    if (s.charAt(start) !== '[') return null;
+    var end = mdFindClose(s, start, '[', ']');
+    if (end < 0) return null;
+    var after = end + 1;
+    while (after < s.length && /\s/.test(s.charAt(after))) after++;
+    if (s.charAt(after) !== '(') return null;
+    var pclose = mdFindClose(s, after, '(', ')');
+    if (pclose < 0) return null;
+    var inner = s.slice(after + 1, pclose).trim();
+    var url = inner;
+    var tm = /^<?([^\s>]+)>?(?:\s+(?:"[^"]*"|'[^']*'|\([^)]*\)))?$/.exec(inner);
+    if (tm) url = tm[1];
+    var label = s.slice(start + 1, end);
+    var html;
+    if (isImage) html = mdImageHtml(label, url, opts) || esc(label);
+    else html = mdLinkHtml(mdInline(label, opts), url, opts);
+    return { html: html, end: pclose + 1 };
+  }
+
+  function mdInline(src, opts) {
+    var s = String(src == null ? '' : src);
+    var out = '', buf = '';
+    function flush() {
+      if (buf) { out += mdText(buf); buf = ''; }
+    }
+    var i = 0;
+    while (i < s.length) {
+      var c = s.charAt(i);
+      if (c === '`') {
+        var e = s.indexOf('`', i + 1);
+        if (e > i) {
+          flush();
+          out += '<code>' + esc(s.slice(i + 1, e)) + '</code>';
+          i = e + 1;
+          continue;
+        }
+      }
+      if (c === '!' && s.charAt(i + 1) === '[') {
+        var im = mdParseLink(s, i + 1, true, opts);
+        if (im) { flush(); out += im.html; i = im.end; continue; }
+      }
+      if (c === '[') {
+        var lk = mdParseLink(s, i, false, opts);
+        if (lk) { flush(); out += lk.html; i = lk.end; continue; }
+      }
+      if (c === '<') {
+        var rest = s.slice(i);
+        var am = rest.match(/^<((?:https?:\/\/)[^>\s]+)>/i);
+        if (am) {
+          flush();
+          out += mdLinkHtml(esc(am[1]), am[1], opts);
+          i += am[0].length;
+          continue;
+        }
+        var tm = rest.match(/^<\/?[a-zA-Z][^>]*>/);
+        if (tm) {
+          flush();
+          out += mdHtmlTag(tm[0], opts);
+          i += tm[0].length;
+          continue;
+        }
+      }
+      if ((c === 'h' || c === 'H') && (i === 0 || /[\s(（\[:：]/.test(s.charAt(i - 1)))) {
+        var um = s.slice(i).match(/^https?:\/\/[^\s<>()]+/i);
+        if (um) {
+          var url = um[0].replace(/[.,;:!?，。；：！？、]+$/, '');
+          flush();
+          out += mdLinkHtml(esc(url), url, opts);
+          i += url.length;
+          continue;
+        }
+      }
+      buf += c;
+      i++;
+    }
+    flush();
+    return out;
+  }
+
+  function mdToHtml(src, opts) {
+    var s = String(src == null ? '' : src).replace(/\r\n?/g, '\n');
+    s = s.replace(/<!--[\s\S]*?-->/g, '');
+    s = s.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '');
+    var lines = s.split('\n');
+    var out = [], para = [];
+    function flushPara() {
+      if (para.length) {
+        out.push('<p>' + mdInline(para.join('\n'), opts) + '</p>');
+        para = [];
+      }
+    }
+    var i = 0;
+    while (i < lines.length) {
+      var line = lines[i], t = line.trim();
+      if (!t) { flushPara(); i++; continue; }
+      if (/^```/.test(t)) {
+        flushPara();
+        i++;
+        var code = [];
+        while (i < lines.length && !/^```/.test(lines[i].trim())) {
+          code.push(lines[i]);
+          i++;
+        }
+        i++;
+        out.push('<pre><code>' + esc(code.join('\n')) + '</code></pre>');
+        continue;
+      }
+      var bm = /^<(div|p|table|details|blockquote|pre|ul|ol|center)\b/i.exec(t);
+      if (bm) {
+        flushPara();
+        var tagName = bm[1].toLowerCase();
+        var block = [], depth = 0;
+        while (i < lines.length) {
+          var ln = lines[i];
+          depth += (ln.match(new RegExp('<' + tagName + '\\b', 'ig')) || []).length;
+          depth -= (ln.match(new RegExp('</' + tagName + '>', 'ig')) || []).length;
+          block.push(ln);
+          i++;
+          if (depth <= 0) break;
+        }
+        out.push(mdInline(block.join('\n'), opts));
+        continue;
+      }
+      var hm = /^(#{1,6})\s+(.*)$/.exec(t);
+      if (hm) {
+        flushPara();
+        var lv = hm[1].length;
+        out.push('<h' + lv + '>' + mdInline(hm[2], opts) + '</h' + lv + '>');
+        i++;
+        continue;
+      }
+      if (/^\s*([-*_])\s*(?:\1\s*){2,}$/.test(t)) {
+        flushPara();
+        out.push('<hr>');
+        i++;
+        continue;
+      }
+      var lm = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/.exec(line);
+      if (lm) {
+        flushPara();
+        var ordered = /\d/.test(lm[2]);
+        var items = [];
+        while (i < lines.length) {
+          var lm2 = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/.exec(lines[i]);
+          if (!lm2 || /\d/.test(lm2[2]) !== ordered) break;
+          var itemText = lm2[3];
+          i++;
+          while (i < lines.length && /^\s+\S/.test(lines[i]) &&
+                 !/^(\s*)([-*+]|\d+[.)])\s+/.test(lines[i])) {
+            itemText += '\n' + lines[i].trim();
+            i++;
+          }
+          items.push('<li>' + mdInline(itemText, opts) + '</li>');
+        }
+        out.push('<' + (ordered ? 'ol' : 'ul') + '>' + items.join('') + '</' + (ordered ? 'ol' : 'ul') + '>');
+        continue;
+      }
+      if (/^\s*>\s?/.test(line)) {
+        flushPara();
+        var q = [];
+        while (i < lines.length && /^\s*>\s?/.test(lines[i])) {
+          q.push(lines[i].replace(/^\s*>\s?/, ''));
+          i++;
+        }
+        out.push('<blockquote>' + mdToHtml(q.join('\n'), opts) + '</blockquote>');
+        continue;
+      }
+      para.push(line);
+      i++;
+    }
+    flushPara();
+    return out.join('\n');
+  }
+
+  var README_NAMES = ['README.md', 'readme.md', 'Readme.md', 'README.MD', 'README.txt', 'README'];
+
+  async function readLocalReadmeFile(fullPath) {
+    if (!state.bridge) return '';
+    var safe = String(fullPath).replace(/["'`$\\\n\r]/g, '');
+    if (safe.indexOf('/data/adb/modules/') !== 0) return '';
+    return String(await sh('head -c 20000 ' + shq(safe) + ' 2>/dev/null') || '');
+  }
+
+  async function readmeForInstalled(path) {
+    if (!state.bridge || !path) return '';
+    var safe = String(path).replace(/["'`$\\\n\r]/g, '').replace(/\/module\.prop$/, '');
+    if (safe.indexOf('/data/adb/modules/') !== 0) return '';
+    if (state.readmeCache && state.readmeCache[safe] != null) return state.readmeCache[safe];
+    // 只跑一次 shell：在同一个进程里挨个试文件名，命中就停
+    var cmd = 'd=' + shq(safe) + '; for f in ' + README_NAMES.map(shq).join(' ') + '; do ' +
+              '[ -f "$d/$f" ] && { head -c 20000 "$d/$f"; break; }; done 2>/dev/null';
+    var out = await sh(cmd);
+    out = String(out || '');
+    state.readmeCache = state.readmeCache || {};
+    if (out.trim()) state.readmeCache[safe] = out;
+    return out;
+  }
+
+  async function fetchGithubRaw(owner, repo, rel) {
+    var url = 'https://raw.githubusercontent.com/' + owner + '/' + repo + '/HEAD/' + mdEncodePath(rel);
+    var txt = '';
+    var prevAllow = state.curlAllow;
+    if (state.bridge) { state.curlAllow = 1; state.curlUsed = 0; }
+    try {
+      txt = await curlGet(url);
+      if (!txt) {
+        var res = await fetch(url, { cache: 'no-store' });
+        if (res.ok) txt = await res.text();
+      }
+    } catch (e) { txt = ''; }
+    finally { state.curlAllow = prevAllow; }
+    return String(txt || '');
+  }
+
+  async function readmeForGithub(ref, file) {
+    var p = String(ref || '').split('/');
+    if (p.length < 2 || !p[0] || !p[1]) return '';
+    var rel = file ? String(file) : '';
+    var txt = '';
+    if (!rel) {
+      try {
+        var j = await gh('/repos/' + p[0] + '/' + p[1] + '/readme');
+        if (j && j.content) txt = b64dec(j.content);
+      } catch (e) { /* 限流或没有 README */ }
+      if (!txt) txt = await fetchGithubRaw(p[0], p[1], 'README.md');
+    } else {
+      txt = await fetchGithubRaw(p[0], p[1], rel);
+    }
+    return String(txt || '');
+  }
+
+  function readmeCtx(el) {
+    if (el.__rdCtx) return el.__rdCtx;
+    var kind = el.dataset.kind || '';
+    var ref = el.dataset.ref || '';
+    var ctx = { kind: kind, ref: ref, file: '', dir: '', rawBase: '', linkBase: '' };
+    if (kind === 'github') {
+      var p = String(ref).split('/');
+      if (p.length >= 2) {
+        ctx.rawBase = 'https://raw.githubusercontent.com/' + p[0] + '/' + p[1] + '/HEAD/';
+        ctx.linkBase = 'https://github.com/' + p[0] + '/' + p[1] + '/blob/HEAD/';
+      }
+    } else {
+      ctx.dir = String(ref).replace(/\/module\.prop$/, '');
+    }
+    el.__rdCtx = ctx;
+    return ctx;
+  }
+
+  function readmeOpts(ctx) {
+    var base = '';
+    if (ctx.file) {
+      var idx = ctx.file.lastIndexOf('/');
+      base = idx >= 0 ? ctx.file.slice(0, idx) : '';
+    }
+    return { kind: ctx.kind, base: base, rawBase: ctx.rawBase, linkBase: ctx.linkBase };
+  }
+
+  async function fetchReadmeFile(ctx, file) {
+    if (ctx.kind === 'github') return readmeForGithub(ctx.ref, file);
+    if (!file) return readmeForInstalled(ctx.ref);
+    if (!ctx.dir || !state.bridge) return '';
+    var rel = mdNormPath('', file);
+    if (!rel) return '';
+    var full = ctx.dir + '/' + rel;
+    if (full.indexOf(ctx.dir + '/') !== 0) return '';
+    return readLocalReadmeFile(full);
+  }
+
+  var MD_IMG_MIME = {
+    svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg',
+    gif: 'image/gif', webp: 'image/webp', bmp: 'image/bmp', ico: 'image/x-icon'
+  };
+
+  async function hydrateLocalImages(root, ctx) {
+    if (!state.bridge || !ctx.dir) return;
+    var imgs = root.querySelectorAll('img[data-local]');
+    for (var i = 0; i < imgs.length; i++) {
+      var img = imgs[i];
+      var rel = img.getAttribute('data-local') || '';
+      var ext = rel.split('.').pop().toLowerCase();
+      var mime = MD_IMG_MIME[ext];
+      if (!mime) continue;
+      var full = ctx.dir + '/' + rel;
+      if (full.indexOf(ctx.dir + '/') !== 0) continue;
+      try {
+        var sz = Number(String(await sh('stat -c %s ' + shq(full) + ' 2>/dev/null || echo 0') || '').trim()) || 0;
+        if (sz <= 0 || sz > 800000) continue;
+        var b64 = await sh('base64 ' + shq(full) + " 2>/dev/null | tr -d '\\n'");
+        var data = String(b64 || '').replace(/\s+/g, '');
+        if (data) {
+          img.src = 'data:' + mime + ';base64,' + data;
+          img.removeAttribute('data-local');
+        }
+      } catch (e) { /* 单张图片失败不影响其余内容 */ }
+    }
+  }
+
+  /* ---------------- 微软翻译（仅英文 README） ---------------- */
+  // Edge 免费翻译端点，无需令牌
+  var MS_TRANSLATE_URL = 'https://edge.microsoft.com/translate/translatetext?to=zh-Hans&isEnterpriseClient=false';
+
+  function readmeIsEnglishOnly(raw) {
+    var text = String(raw || '')
+      .replace(/```[\s\S]*?```/g, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/https?:\/\/[^\s)>"']+/g, ' ');
+    var cjk = (text.match(/[\u3400-\u9fff]/g) || []).length;
+    var latin = (text.match(/[A-Za-z]/g) || []).length;
+    return latin >= 60 && cjk <= 2;
+  }
+
+  async function msTranslateBatch(texts) {
+    var body = JSON.stringify(texts);
+    var data = null;
+    try {
+      var r = await fetch(MS_TRANSLATE_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: body,
+        cache: 'no-store'
+      });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      data = await r.json();
+    } catch (e) {
+      // WebView fetch 被跨域/网络挡住时，用 Shell 的 curl 直连
+      if (!state.bridge) throw e;
+      var b64 = b64enc(body);
+      var cmd = "echo '" + b64 + "' | base64 -d > /data/local/tmp/apm-ms.json; " +
+        "curl -fsSL --max-time 30 -H 'Content-Type: application/json' " +
+        "--data-binary @/data/local/tmp/apm-ms.json '" + MS_TRANSLATE_URL + "' 2>/dev/null";
+      var out = await sh(cmd);
+      data = JSON.parse(String(out || '{}'));
+    }
+    if (!Array.isArray(data)) throw new Error('微软翻译返回异常');
+    return data.map(function (x) {
+      return (x && x.translations && x.translations[0] && x.translations[0].text) || '';
+    });
+  }
+
+  function readmeTextNodes(root) {
+    var items = [];
+    if (!document.createTreeWalker) return items;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var n;
+    while ((n = walker.nextNode())) {
+      var p = n.parentNode;
+      if (!p) continue;
+      var tag = String(p.nodeName || '').toUpperCase();
+      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'CODE' || tag === 'PRE') continue;
+      if (p.closest && p.closest('.rd-tools, .rd-nav')) continue;
+      var v = String(n.nodeValue || '');
+      var m = /^(\s*)([\s\S]*?)(\s*)$/.exec(v);
+      if (!m || !m[2]) continue;
+      var core = m[2];
+      if (core.length < 2 || !/[A-Za-z]/.test(core)) continue;
+      if (/^(https?:\/\/|www\.)/i.test(core)) continue;
+      if ((core.match(/[\u3400-\u9fff]/g) || []).length > 2) continue;
+      items.push({ node: n, lead: m[1], core: core, tail: m[3] });
+    }
+    return items;
+  }
+
+  function splitForTranslate(text, max) {
+    if (text.length <= max) return [text];
+    var out = [], rest = text;
+    while (rest.length > max) {
+      var cut = rest.lastIndexOf(' ', max);
+      if (cut < max * 0.5) cut = max;
+      out.push(rest.slice(0, cut));
+      rest = rest.slice(cut + 1);
+    }
+    if (rest) out.push(rest);
+    return out;
+  }
+
+  async function translateReadmeText(rd, ctx) {
+    var body = rd.querySelector('.rd-body');
+    if (!body) throw new Error('没有 README 内容');
+    var items = readmeTextNodes(body);
+    if (!items.length) throw new Error('没有可翻译的文本');
+    var units = [];
+    for (var i = 0; i < items.length; i++) {
+      var parts = splitForTranslate(items[i].core, 1000);
+      items[i].trans = new Array(parts.length);
+      for (var k = 0; k < parts.length; k++) {
+        units.push({ item: items[i], index: k, text: parts[k] });
+      }
+    }
+    var batches = [];
+    var cur = [], curLen = 0;
+    for (var u = 0; u < units.length; u++) {
+      var t = units[u].text;
+      if (cur.length >= 20 || (cur.length && curLen + t.length > 3200)) {
+        batches.push(cur);
+        cur = [];
+        curLen = 0;
+      }
+      cur.push(units[u]);
+      curLen += t.length;
+    }
+    if (cur.length) batches.push(cur);
+    for (var b = 0; b < batches.length; b++) {
+      var batch = batches[b];
+      var out = await msTranslateBatch(batch.map(function (it) { return it.text; }));
+      for (var j = 0; j < batch.length; j++) {
+        if (!out[j]) continue;
+        batch[j].item.trans[batch[j].index] = out[j];
+      }
+    }
+    for (var m = 0; m < items.length; m++) {
+      var it = items[m];
+      var joined = (it.trans || []).join('');
+      if (!joined) continue;
+      if (it.node.__apmOrig == null) it.node.__apmOrig = it.node.nodeValue;
+      it.node.__apmTrans = it.lead + joined + it.tail;
+      it.node.nodeValue = it.node.__apmTrans;
+    }
+    ctx.textNodes = items;
+  }
+
+  function applyReadmeTranslation(ctx) {
+    if (!ctx.textNodes) return;
+    for (var i = 0; i < ctx.textNodes.length; i++) {
+      var node = ctx.textNodes[i].node;
+      if (node && node.__apmTrans != null) node.nodeValue = node.__apmTrans;
+    }
+  }
+
+  function restoreReadmeTranslation(ctx) {
+    if (!ctx.textNodes) return;
+    for (var i = 0; i < ctx.textNodes.length; i++) {
+      var node = ctx.textNodes[i].node;
+      if (node && node.__apmOrig != null) node.nodeValue = node.__apmOrig;
+    }
+  }
+
+  async function toggleReadmeTranslation(rd, btn) {
+    var ctx = readmeCtx(rd);
+    if (ctx.translating) return;
+    if (ctx.translated) {
+      restoreReadmeTranslation(ctx);
+      ctx.translated = false;
+      btn.textContent = '微软翻译';
+      return;
+    }
+    if (ctx.textNodes && ctx.textNodes.length) {
+      applyReadmeTranslation(ctx);
+      ctx.translated = true;
+      btn.textContent = '显示原文';
+      return;
+    }
+    ctx.translating = true;
+    btn.disabled = true;
+    btn.textContent = '翻译中…';
+    try {
+      await translateReadmeText(rd, ctx);
+      ctx.translated = true;
+      btn.textContent = '显示原文';
+      toast('已通过微软翻译完成');
+    } catch (e) {
+      btn.textContent = '微软翻译';
+      toast('微软翻译失败：' + ((e && e.message) || '网络错误'));
+    } finally {
+      btn.disabled = false;
+      ctx.translating = false;
+    }
+  }
+
+  async function loadReadme(el, file) {
+    var body = el.querySelector('.rd-body');
+    if (!body) return;
+    var ctx = readmeCtx(el);
+    ctx.file = file || '';
+    ctx.textNodes = null;
+    ctx.translated = false;
+    ctx.translating = false;
+    body.className = 'rd-body';
+    body.textContent = '正在读取…';
+    var raw = '';
+    try { raw = await fetchReadmeFile(ctx, ctx.file); } catch (e) { raw = ''; }
+    if (!String(raw || '').trim()) {
+      body.className = 'rd-body empty';
+      body.textContent = ctx.kind === 'installed'
+        ? (state.bridge ? '这个模块没有 README 文件。' : '看不到说明：需要 KernelSU / MMRL 等 Shell 桥接才能读模块目录。')
+        : '没读到 README（可能没有该文件，或接口被限流）。';
+      return;
+    }
+    var html = mdToHtml(raw, readmeOpts(ctx));
+    if (!html) {
+      body.className = 'rd-body empty';
+      body.textContent = '没有可显示的内容。';
+      return;
+    }
+    var nav = ctx.file ? '<div class="rd-nav"><a href="#" data-rdback="1">← 返回 README</a></div>' : '';
+    var tools = readmeIsEnglishOnly(raw)
+      ? '<div class="rd-tools"><button type="button" class="btn" data-rdtrans="1">微软翻译</button>' +
+        '<span class="rd-tip">仅英文 README</span></div>'
+      : '';
+    body.className = 'rd-body';
+    body.innerHTML = nav + tools + html;
+    body.scrollTop = 0;
+    if (ctx.kind === 'installed') hydrateLocalImages(body, ctx);
+  }
+
+  // 展开时才加载，避免一次请求一大堆 README
+  document.addEventListener('toggle', async function (ev) {
+    var el = ev.target;
+    if (!el || !el.classList || !el.classList.contains('rd') || !el.open) return;
+    if (el.dataset.loaded === '1') return;
+    var body = el.querySelector('.rd-body');
+    if (!body) return;
+    el.dataset.loaded = '1';
+    loadReadme(el, '');
+  }, true);
+
+  document.addEventListener('click', function (ev) {
+    var tb = ev.target && ev.target.closest ? ev.target.closest('[data-rdtrans]') : null;
+    if (tb) {
+      var rdT = tb.closest('details.rd');
+      if (rdT) { ev.preventDefault(); toggleReadmeTranslation(rdT, tb); return; }
+    }
+    var t = ev.target && ev.target.closest
+      ? ev.target.closest('a[data-href],a[data-rdopen],a[data-rdback]') : null;
+    if (!t) return;
+    var rd = t.closest('details.rd');
+    if (!rd) return;
+    ev.preventDefault();
+    if (t.hasAttribute('data-rdback')) { loadReadme(rd, ''); return; }
+    if (t.hasAttribute('data-rdopen')) { loadReadme(rd, t.getAttribute('data-rdopen')); return; }
+    var href = t.getAttribute('data-href');
+    if (href) openLink(href);
+  });
+
+  function fmtDate(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return (d.getMonth() + 1) + '月' + d.getDate() + '日';
+  }
+
+  function renderStats() {
+    var upd = state.installed.filter(function (m) { return m.hasUpdate; }).length;
+    $('#stInstalled').textContent = state.installed.length || 0;
+    $('#stUpdates').textContent = upd;
+    $('#stSubs').textContent = state.subs.length || 0;
+    setDockBadge('installed', state.installed.length || 0);
+    setDockBadge('subs', state.subs.length || 0);
+    setDockBadge('settings', upd);
+
+
+    var sub = [];
+    sub.push(state.bridge ? '已连接 Shell（' + state.bridge + '）' : '未检测到 Shell 桥接 · 演示数据');
+    if (upd > 0) sub.push(upd + ' 个模块可更新');
+    $('#subtitle').textContent = sub.join(' · ');
+  }
+
+  function renderBanner() {
+    var el = $('#banner');
+    if (state.bridge) { el.innerHTML = ''; return; }
+    el.innerHTML = '<div class="banner"><span>⚠️</span><div>' +
+      '<b>当前没有 Shell 桥接</b>，已安装列表为演示数据。' +
+      '请用 KernelSU、APatch、MMRL 或 KsuWebUI 打开本模块的 WebUI，才能读取 <code>/data/adb/modules</code> 里的真实模块。</div></div>';
+  }
+
+  function setDockBadge(tab, n) {
+    var btn = document.querySelector('.dock-btn[data-tab="' + tab + '"]');
+    if (!btn) return;
+    var c = btn.querySelector('.cnt');
+    if (!c) {
+      c = document.createElement('span');
+      c.className = 'cnt';
+      btn.appendChild(c);
+    }
+    c.textContent = n > 0 ? (n > 99 ? '99+' : String(n)) : '';
+  }
+
+  function renderInstalled() {
+    var el = $('#panel-installed');
+    if (!state.loaded.installed) {
+      el.innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+      return;
+    }
+    if (!state.installed.length) {
+      var info = state.shellInfo
+        ? '<pre class="probe">' + esc(state.shellInfo.slice(0, 800)) + '</pre>'
+        : '';
+      el.innerHTML = '<div class="empty"><span class="big">📦</span>没有找到已安装模块<br>' +
+        (state.bridge
+          ? 'Shell 有响应，但没读到 /data/adb/modules 下的 module.prop'
+          : '未连接 Shell，请用 KernelSU / APatch / MMRL 的 WebUI 打开本模块') +
+        '<div style="margin-top:14px"><button class="btn primary" id="retryScan">重新检测</button></div>' +
+        info + '</div>';
+      return;
+    }
+    el.innerHTML = state.installed.map(moduleCard).join('');
+  }
+
+  function renderSubs() {
+    var el = $('#panel-subs');
+    if (!state.loaded.subs) {
+      el.innerHTML = '<div class="skel"></div><div class="skel"></div>';
+      return;
+    }
+    el.innerHTML = state.subs.map(function (s, i) { return subCard(s, i); }).join('');
+  }
+
+  function render() {
+    renderStats();
+    renderBanner();
+    renderInstalled();
+    renderSubs();
+  }
+
+  /* ---------------- 交互 ---------------- */
+  function switchTab(tab) {
+    state.tab = tab;
+    document.querySelectorAll('.dock-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-tab') === tab);
+    });
+    $('#panel-installed').classList.toggle('hidden', tab !== 'installed');
+    $('#panel-subs').classList.toggle('hidden', tab !== 'subs');
+    $('#panel-settings').classList.toggle('hidden', tab !== 'settings');
+    $('#fab').classList.toggle('hidden', tab === 'settings');
+    if (tab === 'settings') { renderSettings(); refreshRate(); }
+  }
+
+  function openSheet() {
+    $('#sheet').classList.remove('hidden');
+    $('#sheetMsg').textContent = '';
+    setTimeout(function () { $('#repoInput').focus(); }, 120);
+  }
+  function closeSheet() {
+    $('#sheet').classList.add('hidden');
+    $('#repoInput').value = '';
+  }
+
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast('已复制');
+      return;
+    } catch (e) { /* 落回下面的方案 */ }
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      toast('已复制');
+    } catch (e) {
+      toast('复制失败，链接：' + text.slice(0, 40) + '…');
+    }
+  }
+
+  function openLink(url) {
+    if (!url) return;
+    var u = String(url).replace(/[\n\r]/g, '');
+    if (!/^(https?:|tg:|mailto:)/i.test(u)) {
+      toast('链接格式不支持');
+      return;
+    }
+    if (state.bridge) {
+      var safe = u.replace(/["'`$\\]/g, '');
+      sh('am start -a android.intent.action.VIEW -d "' + safe + '" >/dev/null 2>&1');
+      toast('已交给浏览器打开');
+    } else {
+      window.open(u, '_blank');
+    }
+  }
+
+  function findModuleByVersion(v) {
+    for (var i = 0; i < state.installed.length; i++) {
+      var m = state.installed[i];
+      if (m.latest && String(m.latest.version) === String(v)) return m;
+    }
+    return null;
+  }
+
+  document.addEventListener('click', function (ev) {
+    if (ev.target && ev.target.id === 'retryScan') {
+      resetExec();
+      loadInstalled(true);
+      return;
+    }
+    var t = ev.target.closest('[data-open],[data-dl],[data-copy],[data-del],[data-cl],[data-clm],[data-close],[data-tab]');
+    if (!t) return;
+
+    if (t.hasAttribute('data-open')) { openLink(t.getAttribute('data-open')); return; }
+    // 点卡片空白处：展开 / 收起长描述
+    var card = t.closest('.card');
+    if (card && card.querySelector('.meta.dim.desc') && !t.closest('button,details,summary')) {
+      card.classList.toggle('expanded');
+      return;
+    }
+    if (t.hasAttribute('data-dl')) {
+      startDownload(t.getAttribute('data-name') || '模块', t.getAttribute('data-ver') || '', t.getAttribute('data-dl'));
+      return;
+    }
+    if (t.hasAttribute('data-copy')) { copyText(t.getAttribute('data-copy')); return; }
+    if (t.hasAttribute('data-close')) { closeSheet(); return; }
+    if (t.hasAttribute('data-tab')) { switchTab(t.getAttribute('data-tab')); return; }
+
+    if (t.hasAttribute('data-del')) {
+      var idx = parseInt(t.getAttribute('data-del'), 10);
+      if (isFinite(idx) && state.subs[idx]) {
+        var removed = state.subs[idx];
+        state.subs.splice(idx, 1);
+        persistSubs();
+        renderSubs();
+        renderStats();
+        toast('已移除 ' + (removed.title || removed.repo || ''));
+      }
+      return;
+    }
+
+    if (t.hasAttribute('data-clm')) {
+      var id = t.getAttribute('data-clm');
+      var mod = null;
+      for (var i = 0; i < state.installed.length; i++) {
+        if (state.installed[i].props && state.installed[i].props.id === id) { mod = state.installed[i]; break; }
+      }
+      if (mod && mod.latest) {
+        showChangelog(mod.latest.changelog, mod.props.name || '更新说明', mod.latest.version || '');
+      }
+      return;
+    }
+
+    if (t.hasAttribute('data-cl')) {
+      var si = parseInt(t.getAttribute('data-cl'), 10);
+      var sub = state.subs[si];
+      if (sub) {
+        showChangelog(sub.changelogText || sub.changelogRef, sub.title || sub.repo || '', sub.version || '');
+      }
+      return;
+    }
+  });
+
+  async function fetchText(url, force) {
+    var key = 'TXT:' + url;
+    var now = Date.now();
+    var hit = state.cache[key];
+    if (!force && hit && now - hit.t < CACHE_TTL) return hit.v;
+    var text = await curlGet(url);
+    if (!text || !text.trim()) {
+      var res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      text = await res.text();
+    }
+    state.cache[key] = { t: now, v: text.slice(0, 6000) };
+    saveCache();
+    return text;
+  }
+
+  function openTextSheet(titleText, subText) {
+    var sheet = $('#sheet');
+    var old = sheet.querySelector('.sheet-panel').innerHTML;
+    sheet.querySelector('.sheet-panel').innerHTML =
+      '<div class="handle"></div><h2>' + esc(titleText || '更新说明') + '</h2>' +
+      (subText ? '<p class="sheet-tip">' + esc(subText) + '</p>' : '') +
+      '<div id="changelogBody" style="white-space:pre-wrap;font-size:13px;color:#c3cde0;max-height:52vh;' +
+      'overflow:auto;line-height:1.7;margin:10px 0 4px">加载中…</div>' +
+      '<div class="sheet-row"><button class="btn primary" data-close style="flex:1;justify-content:center;padding:12px">知道了</button></div>';
+    sheet.classList.remove('hidden');
+    var panel = sheet.querySelector('.sheet-panel');
+    function h(e) {
+      if (e.target.closest('[data-close]')) {
+        panel.innerHTML = old;
+        sheet.classList.add('hidden');
+        bindSheet();
+        panel.removeEventListener('click', h);
+      }
+    }
+    panel.addEventListener('click', h);
+    return sheet.querySelector('#changelogBody');
+  }
+
+  async function showChangelog(textOrUrl, titleText, subText) {
+    if (!textOrUrl) return;
+    var body = openTextSheet(titleText, subText);
+    var prevAllow = state.curlAllow;
+    try {
+      // 用户主动查看更新说明：允许走 Shell 的 curl（lsposed.zip 的 changelog.md 不允许跨域）
+      if (state.bridge) { state.curlAllow = 1; state.curlUsed = 0; }
+      var text = textOrUrl;
+      if (/^https?:\/\//i.test(String(textOrUrl))) text = await fetchText(textOrUrl);
+      body.textContent = String(text || '无更新说明').slice(0, 4000)
+        .replace(/^\s*#+\s*/gm, '').replace(/\*\*/g, '');
+    } catch (e) {
+      if (/^https?:\/\//i.test(String(textOrUrl))) {
+        body.innerHTML = '这个更新源不允许跨域读取更新说明。<br><br>' +
+          '<button class="btn primary" data-open="' + esc(textOrUrl) + '">在浏览器打开 changelog</button>';
+      } else {
+        body.textContent = '获取更新说明失败：' + (e.message || '未知错误');
+      }
+    } finally {
+      state.curlAllow = prevAllow;
+    }
+  }
+
+  function bindSheet() {
+    $('#addBtn').onclick = function () { addByRepo($('#repoInput').value); };
+    $('#repoInput').onkeydown = function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); addByRepo($('#repoInput').value); }
+    };
+  }
+
+  $('#fab').addEventListener('click', openSheet);
+  $('#sfaBtn').addEventListener('click', function () { launchSfa(); });
+  $('#refreshBtn').addEventListener('click', async function () {
+    if (state.busy) return;
+    state.busy = true;
+    var b = this;
+    b.classList.add('spin');
+    resetExec();               // 手动刷新时重新探测桥接
+    try {
+      await loadInstalled(true);
+      await refreshAllSubs(true);
+      toast('已刷新');
+    } finally {
+      b.classList.remove('spin');
+      state.busy = false;
+    }
+  });
+
+  /* ---------------- 启动 ---------------- */
+  // DOM 变化后自动本地化（渲染出来的动态文字也能翻）
+  function watchDom() {
+    if (!window.MutationObserver) return;
+    var timer = null;
+    new MutationObserver(function () {
+      if (timer) return;
+      timer = setTimeout(function () { timer = null; localizeTree(document.body); }, 60);
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+
+  async function boot() {
+    loadCache();
+    state.bridge = detectBridge();
+    try {
+      var cached = JSON.parse(localStorage.getItem(LS_CFG) || 'null');
+      if (cached) applyPrefsFrom(cached);
+    } catch (e) { /* 忽略 */ }
+    applyPrefs(false);
+    buildPickers();
+    bindPrefs();
+    buildPrefPage();
+    bindPrefPage();
+    bindSheet();
+    bindDownloadSheet();
+    bindSettings();
+    watchDom();
+    await loadConfig();
+    applyPrefs(false);
+    render();
+    renderSettings();
+
+    await loadSubs();
+    if (location.hash === '#subs') switchTab('subs');
+    else if (location.hash === '#settings') switchTab('settings');
+    renderBanner();
+    await loadInstalled();
+    await refreshAllSubs(false);
+    startAutoCheck();
+  }
+
+
+  boot();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+模块中心|Module center
+已安装|Installed
+可更新|Updates
+订阅|Sources
+设置|Settings
+刷新|Refresh
+已刷新|Refreshed
+添加模块|Add module
+输入 GitHub 仓库链接以获取模块信息|Paste a GitHub repo link to fetch module info
+获取并添加|Fetch and add
+取消|Cancel
+保存|Save
+清除|Clear
+知道了|Got it
+完成|Done
+现在安装|Install now
+移除|Remove
+下载更新|Get update
+下载|Download
+仓库|Repo
+复制 updateJson|Copy updateJson
+打开 Release|Open release
+更新说明|Changelog
+在浏览器打开 changelog|Open changelog in browser
+重新检测|Re-scan
+模块详情|Module details
+功能说明（README）|About (README)
+模块 ID|Module ID
+版本号|Version
+最新版本|Latest
+作者|Author
+路径|Path
+描述|Description
+模块版本|Module version
+下载目录|Download folder
+清华镜像|TUNA mirror
+GitHub 直连|GitHub direct
+GitHub API Token|GitHub API token
+未配置|Not set
+已配置|Set
+剩余 |Remaining 
+ 次| requests
+未登录限流 60 次/小时|60 requests/hour without a token
+优先尝试，失败自动回退|Try the mirror first, fall back automatically
+优先走清华镜像，失败自动回退 GitHub 直连|Mirror first, fall back to GitHub
+直接走 GitHub 直连|GitHub direct
+支持 github.com/owner/repo、owner/repo，或 update.json 链接 · 最多 999 个|Accepts github.com/owner/repo, owner/repo, or an update.json link · up to 999
+最多只能添加 |You can add at most 
+ 个模块| modules
+这个仓库已经在列表里了|This repo is already in the list
+这个更新源已经在列表里了|This source is already in the list
+链接格式不对，示例：|Bad link, for example: 
+获取失败：|Failed: 
+获取失败|Failed
+未知错误|Unknown error
+未知|Unknown
+未知作者|Unknown author
+未知版本|Unknown version
+未命名模块|Unnamed module
+未检测|Not checked
+未获取|Not fetched
+未声明|Not declared
+无|None
+已最新|Up to date
+检测失败|Check failed
+已禁用|Disabled
+已归档|Archived
+无更新源|No update source
+错误|Error
+更新源正常|Source OK
+有 Release|Has release
+新版本|New version
+暂无 Release（|No release (
+最新 |Latest 
+正在下载|Downloading
+正在获取…|Fetching…
+正在读取…|Reading…
+正在调用模块安装程序，请稍候…|Starting the module installer…
+准备中…|Preparing…
+模块已下载完成|Download complete
+模块已下载完成，请问您是否选择现在安装？|Download complete. Install it now?
+取消不会做任何事，文件会保留在下载目录|Cancel does nothing; the file stays in the download folder
+可以点“完成”关闭|Tap Done to close
+文件仍然保留在下载目录|The file stays in the download folder
+安装中…|Installing…
+安装完成|Installed
+安装完成，重启后生效|Installed. Reboot to take effect.
+安装失败|Install failed
+大小：|Size: 
+来源：|Source: 
+保存到：|Saving to: 
+已复制|Copied
+已添加 |Added 
+已移除 |Removed 
+已清除 Token|Token cleared
+Token 已保存|Token saved
+先粘贴一个 Token|Paste a token first
+Token 格式看起来不对|That token format looks wrong
+Token 无效或已过期，请到设置里更新|Token invalid or expired, update it in Settings
+这台机器上没有可调用的模块安装程序，请到管理器里手动安装上面这个文件。|No module installer available. Install this file manually in your manager.
+没有 Shell 桥接，无法自动安装|No shell bridge, cannot auto-install
+没有 Shell 桥接，已改用浏览器下载|No shell bridge, downloading in the browser instead
+下载失败，改用浏览器打开|Download failed, opening in the browser
+已交给浏览器打开|Opened in the browser
+未连接 Shell，请用 KernelSU / APatch / MMRL 的 WebUI 打开本模块|No shell bridge. Open this WebUI from KernelSU / APatch / MMRL.
+没有找到已安装模块|No installed modules found
+Shell 有响应，但没读到 /data/adb/modules 下的 module.prop|Shell responded, but no module.prop under /data/adb/modules
+未检测到 Shell 桥接 · 演示数据|No shell bridge · demo data
+ 个模块可更新| module(s) can update
+已连接 Shell（|Shell connected (
+接口限流，版本取自发布页|Rate-limited; version read from the release page
+这个模块没有 README 文件。|This module has no README.
+看不到说明：需要 KernelSU / MMRL 等 Shell 桥接才能读模块目录。|Cannot read it: a shell bridge (KernelSU / MMRL) is required.
+没读到 README（可能没有该文件，或接口被限流）。|No README (missing file, or the API is rate-limited).
+月|/
+日|
+外观|Appearance
+主题|Theme
+浅色|Light
+深色|Dark
+跟随系统|Follow system
+字体|Font
+字号|Text size
+语言|Language
+系统默认|System default
+衬线|Serif
+等宽|Monospace
+圆体|Rounded
+小|Small
+标准|Normal
+大|Large
+特大|Extra large
+数据来源：|Data from: 
+下载保存到 |Saved to 
+完成后可一键调起 |, then install with one tap via 
+下载地址：|Download: 
+更新源：|Source: 
+未检测到 KernelSU / Magisk / APatch 的命令行|KernelSU / Magisk / APatch CLI not found
+已通过 | via 
+安装结果|Install result

@@ -1,0 +1,140 @@
+模块中心|Centrum modulorum
+已安装|Installata
+可更新|Renovationes
+订阅|Fontes
+设置|Optiones
+刷新|Renovare
+已刷新|Renovatum
+添加模块|Modulum addere
+输入 GitHub 仓库链接以获取模块信息|Inserere nexum repositorii GitHub
+获取并添加|Petere et addere
+取消|Abrogare
+保存|Servare
+清除|Purgare
+知道了|Intellexi
+完成|Perfectum
+现在安装|Nunc installare
+移除|Removere
+下载更新|Renovationem deponere
+下载|Deponere
+仓库|Repositorium
+复制 updateJson|updateJson exscribere
+打开 Release|Release aperire
+更新说明|Notae renovationis
+在浏览器打开 changelog|Changelog in navigatro aperire
+重新检测|Iterum inspicere
+模块详情|Singula moduli
+功能说明（README）|Descriptio (README)
+模块 ID|ID moduli
+版本号|Versio
+最新版本|Novissima
+作者|Auctor
+路径|Iter
+描述|Descriptio
+模块版本|Versio moduli
+下载目录|Scrinium depositorium
+清华镜像|Speculum TUNA
+GitHub 直连|GitHub directe
+GitHub API Token|Signum API GitHub
+未配置|Non statutum
+已配置|Statutum
+剩余 |Reliqua: 
+ 次| postulationes
+未登录限流 60 次/小时|60 postulationes per horam sine signo
+优先尝试，失败自动回退|Speculum primum, deinde receptus
+优先走清华镜像，失败自动回退 GitHub 直连|Speculum primum, deinde GitHub directe
+直接走 GitHub 直连|GitHub directe
+支持 github.com/owner/repo、owner/repo，或 update.json 链接 · 最多 999 个|Accipit github.com/owner/repo, owner/repo vel nexum update.json · usque 999
+最多只能添加 |Adicere licet non plus 
+ 个模块| modulos
+这个仓库已经在列表里了|Hoc repositorium iam in indice est
+这个更新源已经在列表里了|Hic fons iam in indice est
+链接格式不对，示例：|Nexus malus, exempli gratia: 
+获取失败：|Defecit: 
+获取失败|Defecit
+未知错误|Error ignotus
+未知|Ignotum
+未知作者|Auctor ignotus
+未知版本|Versio ignota
+未命名模块|Modulus sine nomine
+未检测|Non inspectum
+未获取|Non petitum
+未声明|Non declaratum
+无|Nullum
+已最新|Recens
+检测失败|Inspectio defecit
+已禁用|Inactivum
+已归档|Archivatum
+无更新源|Fons renovationis nullus
+错误|Error
+更新源正常|Fons sanus
+有 Release|Release est
+新版本|Nova versio
+暂无 Release（|Nulla release (
+最新 |Novissima 
+正在下载|Deponitur
+正在获取…|Petitur…
+正在读取…|Legitur…
+正在调用模块安装程序，请稍候…|Installer moduli incipitur…
+准备中…|Praeparatur…
+模块已下载完成|Depositio perfecta
+模块已下载完成，请问您是否选择现在安装？|Depositio perfecta. Nunc installare vis?
+取消不会做任何事，文件会保留在下载目录|Abrogatio nihil facit; fasciculus in scrinio manet
+可以点“完成”关闭|Tange «Perfectum» ut claudas
+文件仍然保留在下载目录|Fasciculus in scrinio depositorio manet
+安装中…|Installatur…
+安装完成|Installatum
+安装完成，重启后生效|Installatum. Machinam rursus incipe.
+安装失败|Installatio defecit
+大小：|Magnitudo: 
+来源：|Origo: 
+保存到：|Servatur in: 
+已复制|Exscriptum
+已添加 |Additum: 
+已移除 |Remotum: 
+已清除 Token|Signum purgatum
+Token 已保存|Signum servatum
+先粘贴一个 Token|Prius signum inserere
+Token 格式看起来不对|Forma signi mala videtur
+Token 无效或已过期，请到设置里更新|Signum invalidum vel vetustum, in Optionibus renovas
+这台机器上没有可调用的模块安装程序，请到管理器里手动安装上面这个文件。|Installer moduli deest. Fasciculum in administro manu installa.
+没有 Shell 桥接，无法自动安装|Pons testae deest, installatio automatica non potest
+没有 Shell 桥接，已改用浏览器下载|Pons testae deest, in navigatro deponitur
+下载失败，改用浏览器打开|Depositio defecit, in navigatro aperitur
+已交给浏览器打开|In navigatro apertum
+未连接 Shell，请用 KernelSU / APatch / MMRL 的 WebUI 打开本模块|Pons testae deest. Hoc WebUI ex KernelSU / APatch / MMRL aperi.
+没有找到已安装模块|Nulli moduli installati inventi
+Shell 有响应，但没读到 /data/adb/modules 下的 module.prop|Testa respondit, sed module.prop in /data/adb/modules deest
+未检测到 Shell 桥接 · 演示数据|Pons testae non inventus · data exempli
+ 个模块可更新| moduli renovabiles
+已连接 Shell（|Testa conexa (
+接口限流，版本取自发布页|API limitata; versio ex pagina release
+这个模块没有 README 文件。|Hic modulus README non habet.
+看不到说明：需要 KernelSU / MMRL 等 Shell 桥接才能读模块目录。|Legi non potest: ponte testae opus est (KernelSU / MMRL).
+没读到 README（可能没有该文件，或接口被限流）。|README non lectum (fasciculus deest vel API limitata).
+月|/
+日|
+外观|Species
+主题|Thema
+浅色|Lucida
+深色|Obscura
+跟随系统|Systema sequi
+字体|Typus litterarum
+字号|Magnitudo textus
+语言|Lingua
+系统默认|Systema praedefinitum
+衬线|Serif
+等宽|Monospatium
+圆体|Rotundum
+小|Parvum
+标准|Normale
+大|Magnum
+特大|Maximum
+数据来源：|Data ex: 
+下载保存到 |Servatur in 
+完成后可一键调起 |, deinde uno tactu installa per 
+下载地址：|Depositio: 
+更新源：|Fons: 
+未检测到 KernelSU / Magisk / APatch 的命令行|Mandatum KernelSU / Magisk / APatch non inventum
+已通过 | per 
+安装结果|Eventus installationis
