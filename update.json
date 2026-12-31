@@ -1,6 +1,6 @@
 {
-  "version": "v1.2.0",
-  "versionCode": 5,
-  "zipUrl": "https://github.com/lxndigvdnxihvs-maker/apm-manager/releases/download/v1.2.0/apm-v1.2.0.zip",
-  "changelog": "按 compose-miuix-ui/miuix 重写 WebUI：32sp 大标题顶栏、Miuix 配色/字号/16dp 卡片、悬浮胶囊 Tab 导航、偏好设置行、Miuix 按钮/开关/输入框/底部弹层；已安装页新增模块搜索。"
+  "version": "v1.2.1",
+  "versionCode": 6,
+  "zipUrl": "https://github.com/lxndigvdnxihvs-maker/apm-manager/releases/download/v1.2.1/apm-v1.2.1.zip",
+  "changelog": "LSPosed 的已安装模块和订阅卡片使用专属图标替换首字母 L。"
 }

@@ -2628,12 +2628,16 @@ function localizeTree(root) {
     try { return new URL(url).hostname; } catch (e) { return String(url).slice(0, 40); }
   }
 
+  var LSPOSED_ICON = 'data:image/webp;base64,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';
+
   function moduleCard(m) {
     var p = m.props || {};
     var name = p.name || p.id || '未命名模块';
     var ver = p.version || (p.versionCode ? 'code ' + p.versionCode : '未知版本');
     var author = p.author || '未知作者';
     var initial = String(name).trim().charAt(0).toUpperCase() || 'M';
+    var lsposedAvatar = /lsposed/i.test([p.id, p.name, p.updateJson, m.path].join(' '))
+      ? '<img src="' + LSPOSED_ICON + '" alt="">' : esc(initial);
 
     var badge = m.disabled
       ? '<span class="badge off">已禁用</span>'
@@ -2669,7 +2673,7 @@ function localizeTree(root) {
     return '' +
       '<article class="card' + (m.hasUpdate ? ' upd' : '') + '">' +
         '<div class="card-main">' +
-          '<div class="avatar">' + esc(initial) + '</div>' +
+          '<div class="avatar">' + lsposedAvatar + '</div>' +
           '<div class="info">' +
             '<div class="l1"><h3>' + esc(name) + '</h3>' + badge + '</div>' +
             '<div class="meta">' + esc(ver) + ' · ' + esc(author) + '</div>' +
@@ -2699,6 +2703,9 @@ function localizeTree(root) {
     var avatar = s.avatar
       ? '<img src="' + esc(s.avatar) + '" alt="" loading="lazy" onerror="this.remove()">'
       : esc(initial);
+    if (/lsposed/i.test([title, s.name, s.url, s.owner, s.repo].join(' '))) {
+      avatar = '<img src="' + LSPOSED_ICON + '" alt="">';
+    }
 
     var verLine;
     if (s.loading) verLine = '正在获取…';
