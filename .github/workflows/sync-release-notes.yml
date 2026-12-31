@@ -1,0 +1,32 @@
+name: Sync Release notes
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - CHANGELOG.md
+      - module.prop
+      - .github/workflows/release.yml
+      - .github/workflows/sync-release-notes.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sync CHANGELOG to existing release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ver=$(sed -n 's/^version=//p' module.prop | head -n 1 | tr -d '\r')
+          if gh release view "$ver" >/dev/null 2>&1; then
+            awk -v h="## $ver" 'BEGIN{f=0} $0==h{f=1;next} f && /^## /{exit} f{print}' CHANGELOG.md > release-notes.md
+            if [ ! -s release-notes.md ]; then cp CHANGELOG.md release-notes.md; fi
+            gh release edit "$ver" --notes-file release-notes.md
+          else
+            echo "Release $ver not found, skipped"
+          fi
