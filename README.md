@@ -2,6 +2,8 @@
 
 Magisk / KernelSU / APatch 通用的模块更新检测 + WebUI 模块商店。
 
+> **AI 辅助生成声明**：本模块的代码与文档（包括 WebUI、action.sh、构建脚本及本 README）由 AI 辅助生成和编写，并在用户指导下进行调整与测试。请自行审查代码后再使用或分发。
+
 ## 功能
 
 - **自动读取已安装模块**：扫描 `/data/adb/modules/*/module.prop`，显示名称、版本、作者、状态。
