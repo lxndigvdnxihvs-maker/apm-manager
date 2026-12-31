@@ -3,7 +3,7 @@
 
 SKIPUNZIP=0
 
-ui_print "- APM 模块中心 v1.1.2"
+ui_print "- APM 模块中心 v1.2.0"
 ui_print "- 正在校验文件..."
 
 if [ ! -f "$MODPATH/webroot/index.html" ]; then

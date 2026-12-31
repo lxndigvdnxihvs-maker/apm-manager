@@ -6,6 +6,7 @@ Magisk / KernelSU / APatch 通用的模块更新检测 + WebUI 模块商店。
 
 ## 功能
 
+- **Miuix 风格界面**：界面按 [compose-miuix-ui/miuix](https://github.com/compose-miuix-ui/miuix) 的配色、圆角、字号、卡片与悬浮 TabRow 导航重写，支持模块搜索。
 - **自动读取已安装模块**：扫描 `/data/adb/modules/*/module.prop`，显示名称、版本、作者、状态。
 - **版本检测**：读取每个模块 `module.prop` 里的 `updateJson`，拉取其中的 `version / versionCode / zipUrl`，与本地版本比对，较新就标记「可更新」。
 - **WebUI 商店**：预置 LSPosed、Zygisk Next、HMA-OSS、NoMount 四个模块。LSPosed 已不在 GitHub 发版，直接读官方更新源 `https://lsposed.zip/update.json`；其余三个走 GitHub Releases。点右下角 `+` 输入 GitHub 仓库链接（或 `update.json` 链接）即可添加，最多 999 个。
@@ -16,7 +17,7 @@ Magisk / KernelSU / APatch 通用的模块更新检测 + WebUI 模块商店。
 
 ## 安装
 
-1. 下载 Release 里的 `apm-v1.1.2.zip`。
+1. 下载 Release 里的 `apm-v1.2.0.zip`。
 2. Magisk：模块 → 从本地安装；KernelSU / APatch：模块 → 安装。
 3. 重启（本模块没有常驻脚本，其实不重启也能用，重启只是让状态栏干净些）。
 
