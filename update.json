@@ -1,6 +1,6 @@
 {
-  "version": "v1.1.1",
-  "versionCode": 3,
-  "zipUrl": "https://github.com/lxndigvdnxihvs-maker/apm-manager/releases/download/v1.1.1/apm-v1.1.1.zip",
-  "changelog": "修复 action.sh 在 sing-box 已经运行时仍重复拉起 SFA 的问题；检测到 SFA 进程后直接跳过启动，不切换当前前台应用。"
+  "version": "v1.1.2",
+  "versionCode": 4,
+  "zipUrl": "https://github.com/lxndigvdnxihvs-maker/apm-manager/releases/download/v1.1.2/apm-v1.1.2.zip",
+  "changelog": "README 增加 AI 辅助生成声明。"
 }
