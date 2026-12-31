@@ -96,9 +96,29 @@ download_file() {
     fi
 }
 
+sfa_running() {
+    # sing-box 已经在运行时不要再次拉起，避免把用户从当前界面切走
+    if command -v pidof >/dev/null 2>&1; then
+        pidof io.nekohasekai.sfa >/dev/null 2>&1 && return 0
+    fi
+    for _proc_file in /proc/[0-9]*/cmdline; do
+        [ -r "$_proc_file" ] || continue
+        _proc_cmd=$(tr '\0' ' ' < "$_proc_file" 2>/dev/null)
+        case "$_proc_cmd" in
+            *io.nekohasekai.sfa*) return 0 ;;
+        esac
+    done
+    return 1
+}
+
 launch_sfa() {
     if [ "$SFA_STARTED" = "1" ]; then return 0; fi
     SFA_STARTED=1
+    if sfa_running; then
+        echo
+        echo ">>> sing-box 已在运行，跳过启动"
+        return 0
+    fi
     echo
     echo ">>> 正在启动 sing-box (SFA) 代理..."
     if command -v am >/dev/null 2>&1; then

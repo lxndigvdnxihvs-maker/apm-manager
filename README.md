@@ -14,7 +14,7 @@ Magisk / KernelSU / APatch 通用的模块更新检测 + WebUI 模块商店。
 
 ## 安装
 
-1. 下载 Release 里的 `apm-v1.1.0.zip`。
+1. 下载 Release 里的 `apm-v1.1.1.zip`。
 2. Magisk：模块 → 从本地安装；KernelSU / APatch：模块 → 安装。
 3. 重启（本模块没有常驻脚本，其实不重启也能用，重启只是让状态栏干净些）。
 
